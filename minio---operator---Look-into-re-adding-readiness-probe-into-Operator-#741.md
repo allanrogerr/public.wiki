@@ -405,3 +405,137 @@ readiness:
   initialDelaySeconds: 1
   periodSeconds: 1
 ```
+
+## Failed Attempt: Curl test object layer
+
+In cmd/healthcheck-handler.go in minio, modify:
+```
+// ReadinessCheckHandler Checks if the process is up. Always returns success.
+func ReadinessCheckHandler(w http.ResponseWriter, r *http.Request) {
+	ctx := newContext(r, w, "ReadinessCheckHandler")
+	if shouldProxy() {
+		// Service not initialized yet
+		w.Header().Set(xhttp.MinIOServerStatus, unavailable)
+	}
+
+	objLayer := newObjectLayerFn()
+
+	// Borrowed from
+	// https://github.com/etcd-io/etcd/blob/main/etcdctl/ctlv3/command/ep_command.go#L118
+	ctx, cancel := context.WithTimeout(r.Context(), defaultContextTimeout)
+	defer cancel()
+	
+	result := objLayer.ReadHealth(ctx)
+	if !result {
+		writeResponse(w, http.StatusServiceUnavailable, nil, mimeNone)
+		return
+	}
+
+	writeResponse(w, http.StatusOK, nil, mimeNone)
+}
+```
+
+To non-TLS tenant add probe:
+```
+  readiness:
+    httpGet:
+      port: 9000
+      path: /minio/health/ready
+      scheme: HTTPS
+    initialDelaySeconds: 5
+    periodSeconds: 1
+```
+
+Observe that pods become ready after 5 seconds and testing the object layer. However, minio still sees the pods as unavailable even though an internal curl works. e.g. 
+```
+k -n tenant-lite exec -it storage-lite-pool-0-0 -- /bin/sh
+curl http://localhost:9000/minio/health/ready --insecure -v
+```
+
+Same with a public resource. e.g.
+From same pod
+```
+k -n tenant-lite delete pod/storage-lite-pool-0-0
+k -n tenant-lite exec -it storage-lite-pool-0-0 -- /bin/sh
+curl http://localhost:9000/minio/health/ready --insecure -v
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 9000 (#0)
+> GET /minio/health/ready HTTP/1.1
+> Host: localhost:9000
+> User-Agent: curl/7.61.1
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Accept-Ranges: bytes
+< Content-Length: 0
+< Content-Security-Policy: block-all-mixed-content
+< Server: MinIO
+< Strict-Transport-Security: max-age=31536000; includeSubDomains
+< Vary: Origin
+< X-Amz-Request-Id: 173D6BCB755A4797
+< X-Content-Type-Options: nosniff
+< X-Xss-Protection: 1; mode=block
+< Date: Wed, 25 Jan 2023 02:19:18 GMT
+< 
+* Connection #0 to host localhost left intact
+
+```
+
+or
+
+```
+k -n tenant-lite delete pod/storage-lite-pool-0-0
+k -n tenant-lite exec -it storage-lite-pool-0-0 -- /bin/sh
+curl http://localhost:9000/test/156157869_9e929563d3_o.jpg
+Warning: Binary output can mess up your terminal. Use "--output -" to tell 
+Warning: curl to output it to your terminal anyway, or consider "--output 
+Warning: <FILE>" to save to a file.
+
+```
+
+From another pod:
+```
+k -n tenant-lite delete pod/storage-lite-pool-0-1
+k -n tenant-lite exec -it storage-lite-pool-0-0 -- /bin/sh
+curl http://localhost:9000/minio/health/ready --insecure -v
+*   Trying ::1...
+* TCP_NODELAY set
+* Connected to localhost (::1) port 9000 (#0)
+> GET /minio/health/ready HTTP/1.1
+> Host: localhost:9000
+> User-Agent: curl/7.61.1
+> Accept: */*
+> 
+< HTTP/1.1 200 OK
+< Accept-Ranges: bytes
+< Content-Length: 0
+< Content-Security-Policy: block-all-mixed-content
+< Server: MinIO
+< Strict-Transport-Security: max-age=31536000; includeSubDomains
+< Vary: Origin
+< X-Amz-Request-Id: 173D6BCB755A4797
+< X-Content-Type-Options: nosniff
+< X-Xss-Protection: 1; mode=block
+< Date: Wed, 25 Jan 2023 02:19:18 GMT
+< 
+* Connection #0 to host localhost left intact
+
+```
+
+or
+
+```
+k -n tenant-lite delete pod/storage-lite-pool-0-1
+k -n tenant-lite exec -it storage-lite-pool-0-0 -- /bin/sh
+curl http://localhost:9000/test/156157869_9e929563d3_o.jpg
+.
+.
+long timeout...
+.
+.
+Warning: Binary output can mess up your terminal. Use "--output -" to tell 
+Warning: curl to output it to your terminal anyway, or consider "--output 
+Warning: <FILE>" to save to a file.
+
+```
