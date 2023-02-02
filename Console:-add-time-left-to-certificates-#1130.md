@@ -176,7 +176,7 @@ openssl x509 -req \
     -sha256 -extfile cert.conf
 ```
 #### In Console
-<img width="454" alt="image" src="https://user-images.githubusercontent.com/16472240/216237711-c5102511-255c-4d17-b105-e52a47685579.png">
+<img width="456" alt="image" src="https://user-images.githubusercontent.com/16472240/216349944-31dea670-e301-486e-a75d-46c06f99f79e.png">
 
 
 ## Create 29 day-to-expiry certificate and key
@@ -189,7 +189,7 @@ openssl x509 -req \
     -sha256 -extfile cert.conf
 ```
 #### In Console
-<img width="455" alt="image" src="https://user-images.githubusercontent.com/16472240/216237912-b71e3d23-844f-4432-9520-e79f2f321c25.png">
+<img width="460" alt="image" src="https://user-images.githubusercontent.com/16472240/216350005-734d8c33-65c7-404e-befa-0bbbc3986fda.png">
 
 
 
@@ -203,4 +203,4 @@ openssl x509 -req \
     -sha256 -extfile cert.conf
 ```
 #### In Console
-<img width="464" alt="image" src="https://user-images.githubusercontent.com/16472240/216237997-20e1ba6c-fef9-4ef3-972d-9cbe88141dc7.png">
+<img width="459" alt="image" src="https://user-images.githubusercontent.com/16472240/216350051-2a96620e-e32f-4ec1-9e8a-ff3552964bf5.png">
