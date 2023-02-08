@@ -1,5 +1,5 @@
 # Pull Request
-None
+https://github.com/minio/console/pull/2628
 
 # Issues
 https://github.com/miniohq/engineering/issues/1130
