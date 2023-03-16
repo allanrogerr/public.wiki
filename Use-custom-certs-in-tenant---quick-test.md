@@ -1,0 +1,66 @@
+# Get certgen
+```
+wget https://github.com/minio/certgen/releases/latest/download/certgen-darwin-arm64
+chmod +x certgen-darwin-arm64 
+```
+
+# Create private key/public cert
+```
+./certgen-darwin-arm64 -host "127.0.0.1,localhost"
+```
+
+# Export sample tls secret from running tenant
+```
+k -n tenant-lite get secret/storage-lite-tls -o yaml > storage-lite-tls.yaml
+cat public.crt | base64
+cat private.key | base64
+LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUI3VENDQVpLZ0F3SUJBZ0lSQUlVT0ZpZGRhd2RIUjVjWEZab3pkYkF3Q2dZSUtvWkl6ajBFQXdJd1BURWMKTUJvR0ExVUVDaE1UUTJWeWRHZGxiaUJFWlhabGJHOXdiV1Z1ZERFZE1Cc0dBMVVFQ3d3VVlXeHNZVzV5WldsawpRRUZzYkdGdWN5MU5RbEF3SGhjTk1qTXdNekUyTVRjME56SXpXaGNOTWpRd016RTFNVGMwTnpJeldqQTlNUnd3CkdnWURWUVFLRXhORFpYSjBaMlZ1SUVSbGRtVnNiM0J0Wlc1ME1SMHdHd1lEVlFRTERCUmhiR3hoYm5KbGFXUkEKUVd4c1lXNXpMVTFDVURCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkJITE9BTWU1RWFBaGl2QQpYTysySzhoRFc3bjQ2KzZOdWEwc3ByNzhCV21rdGk4Vi91QVlrU3h3ekpsVWt6dnhtU1R0S1dSUlRNZTQwUU9MCmJ5S2JUV3VqY3pCeE1BNEdBMVVkRHdFQi93UUVBd0lDcERBVEJnTlZIU1VFRERBS0JnZ3JCZ0VGQlFjREFUQVAKQmdOVkhSTUJBZjhFQlRBREFRSC9NQjBHQTFVZERnUVdCQlJzSlZYSmdKSXorSSt4dGR1S1dVb0NKS2dTL1RBYQpCZ05WSFJFRUV6QVJnZ2xzYjJOaGJHaHZjM1NIQkg4QUFBRXdDZ1lJS29aSXpqMEVBd0lEU1FBd1JnSWhBSkc4CmxmdGpyQjRsTG9QbDR4VDM5dE04R3JBQ3BsUGVMelNKVFZtWWhFS29BaUVBek5FTno4Uk41S0FHRVU1NWhOY1IKMXhaa1hlbWdZZlJYeFlFSEs3RXcvZk09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JR0hBZ0VBTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEJHMHdhd0lCQVFRZ1c4eXpmbDAvdUROTzY1ZzAKSi9VdkdhUVByQ2xzbm8yeTJZazFuR0VzckVpaFJBTkNBQVFSeXpnREh1UkdnSVlyd0Z6dnRpdklRMXU1K092dQpqYm10TEthKy9BVnBwTFl2RmY3Z0dKRXNjTXlaVkpNNzhaa2s3U2xrVVV6SHVORURpMjhpbTAxcgotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0tCg==
+
+```
+# Modify storage-lite-tls.yaml with above base64 values
+```
+k -n tenant-lite delete secret storage-lite-tls-custom
+k apply -f storage-lite-tls.yaml
+k -n tenant-lite get secrets
+```
+
+```
+apiVersion: v1
+data:
+  tls.key: LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1JR0hBZ0VBTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEJHMHdhd0lCQVFRZ1c4eXpmbDAvdUROTzY1ZzAKSi9VdkdhUVByQ2xzbm8yeTJZazFuR0VzckVpaFJBTkNBQVFSeXpnREh1UkdnSVlyd0Z6dnRpdklRMXU1K092dQpqYm10TEthKy9BVnBwTFl2RmY3Z0dKRXNjTXlaVkpNNzhaa2s3U2xrVVV6SHVORURpMjhpbTAxcgotLS0tLUVORCBQUklWQVRFIEtFWS0tLS0tCg==
+  tls.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUI3VENDQVpLZ0F3SUJBZ0lSQUlVT0ZpZGRhd2RIUjVjWEZab3pkYkF3Q2dZSUtvWkl6ajBFQXdJd1BURWMKTUJvR0ExVUVDaE1UUTJWeWRHZGxiaUJFWlhabGJHOXdiV1Z1ZERFZE1Cc0dBMVVFQ3d3VVlXeHNZVzV5WldsawpRRUZzYkdGdWN5MU5RbEF3SGhjTk1qTXdNekUyTVRjME56SXpXaGNOTWpRd016RTFNVGMwTnpJeldqQTlNUnd3CkdnWURWUVFLRXhORFpYSjBaMlZ1SUVSbGRtVnNiM0J0Wlc1ME1SMHdHd1lEVlFRTERCUmhiR3hoYm5KbGFXUkEKUVd4c1lXNXpMVTFDVURCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkJITE9BTWU1RWFBaGl2QQpYTysySzhoRFc3bjQ2KzZOdWEwc3ByNzhCV21rdGk4Vi91QVlrU3h3ekpsVWt6dnhtU1R0S1dSUlRNZTQwUU9MCmJ5S2JUV3VqY3pCeE1BNEdBMVVkRHdFQi93UUVBd0lDcERBVEJnTlZIU1VFRERBS0JnZ3JCZ0VGQlFjREFUQVAKQmdOVkhSTUJBZjhFQlRBREFRSC9NQjBHQTFVZERnUVdCQlJzSlZYSmdKSXorSSt4dGR1S1dVb0NKS2dTL1RBYQpCZ05WSFJFRUV6QVJnZ2xzYjJOaGJHaHZjM1NIQkg4QUFBRXdDZ1lJS29aSXpqMEVBd0lEU1FBd1JnSWhBSkc4CmxmdGpyQjRsTG9QbDR4VDM5dE04R3JBQ3BsUGVMelNKVFZtWWhFS29BaUVBek5FTno4Uk41S0FHRVU1NWhOY1IKMXhaa1hlbWdZZlJYeFlFSEs3RXcvZk09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+kind: Secret
+metadata:
+  creationTimestamp: "2023-03-16T17:38:45Z"
+  labels:
+    v1.min.io/tenant: storage-lite
+  name: storage-lite-tls-custom
+  namespace: tenant-lite
+  ownerReferences:
+  - apiVersion: minio.min.io/v2
+    blockOwnerDeletion: true
+    controller: true
+    kind: Tenant
+    name: storage-lite
+    uid: 4b1fe8fd-e2da-4e03-ad7e-004203fd67cf
+  resourceVersion: "1344"
+  uid: e3955433-fd7a-4cba-81f8-18084afacb2d
+type: kubernetes.io/tls
+
+```
+
+# Modify tenant yaml
+```
+spec:
+  externalCertSecret:
+    - name: storage-lite-tls-custom
+      type: kubernetes.io/tls
+
+```
+# Disable auto TLS in UI, and restart service. 
+
+# Observe public certs being used
+```
+k -n tenant-lite edit tenant/storage-lite
+```
