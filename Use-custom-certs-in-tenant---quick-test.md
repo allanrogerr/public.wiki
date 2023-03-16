@@ -58,6 +58,10 @@ spec:
 
 ```
 # Disable auto TLS in UI, and restart service. 
+Tenant pods may need to be deleted
+```
+k -n tenant-lite delete pod/storage-lite-pool-0-{0..3}
+```
 
 # Observe public certs being used
 ```
