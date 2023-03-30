@@ -119,11 +119,14 @@ On control plane, run
 ```
 $SCRIPT_DIR/check-helm.sh
 ```
-# On control plane, access from outside
+# On control plane, access minio console from outside. Access using the JWT:
 ```
-kubectl port-forward svc/console -n minio-operator 9090
+kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 -d
 ```
-# On local machine, login to tenant e.g. http://192.168.64.50:9090/. Register tenant:
+```
+kubectl port-forward svc/console -n minio-operator 9090:9090 --address 0.0.0.0
+```
+# On local machine, navigate to tenant e.g. http://192.168.64.50:9090/. Register tenant:
 Note cluster is registered:
 ![image](https://user-images.githubusercontent.com/16472240/228926208-698112b0-cdab-455d-b992-e72f1239e183.png)
 
