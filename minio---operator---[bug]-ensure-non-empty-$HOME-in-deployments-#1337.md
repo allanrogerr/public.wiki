@@ -153,6 +153,7 @@ kubectl get nodes -o wide
 m. Install Helm
 ```
 sudo apt install snap
+sudo snap install helm --classic
 ```
 or
 ```
