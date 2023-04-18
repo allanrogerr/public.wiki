@@ -23,7 +23,7 @@ multipass delete --purge kind-worker3
 multipass delete --purge kind-worker4
 
 multipass find
-multipass launch --name control-plane-k3s --cpus 2 --mem 2048M --disk 5G focal
+multipass launch --name control-plane-k3s --cpus 2 --mem 2048M --disk 20G focal
 multipass launch --name kind-worker --cpus 2 --mem 2048M --disk 5G focal
 multipass launch --name kind-worker2 --cpus 2 --mem 2048M --disk 5G focal
 multipass launch --name kind-worker3 --cpus 2 --mem 2048M --disk 5G focal
