@@ -186,7 +186,8 @@ git clone https://github.com/minio/operator.git
 change operator image to
 quay.io/minio/operator:v4.5.5 in common.sh
 ```
-    yq -i '.operator.image.tag = "quay.io/minio/operator:v4.5.5"' "${SCRIPT_DIR}/../helm/operator/values.yaml"
+sudo snap install yq
+yq -i '.operator.image.tag = "quay.io/minio/operator:v4.5.5"' "${SCRIPT_DIR}/../helm/operator/values.yaml"
 ```
 OR modify deployment after
 ```
@@ -201,6 +202,7 @@ kubectl apply -f https://raw.githubusercontent.com/rancher/local-path-provisione
 Comment out kind functions (since these steps don't use kind)
 ```
 vi /home/ubuntu/operator/testing/check-helm.sh
+vi /home/ubuntu/operator/testing/common.sh
 ```
 ```
 sudo apt install make -y
