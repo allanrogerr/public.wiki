@@ -15,7 +15,7 @@ openssl req -x509 \
             -sha256 -days 300 \
             -nodes \
             -newkey rsa:2048 \
-            -subj "/CN=min.io/C=US/L=San Fransisco" \
+            -subj "/CN=min.io/C=US/L=San Francisco" \
             -keyout rootCA.key -out rootCA.crt 
 ```
 
@@ -37,7 +37,7 @@ distinguished_name = dn
 [ dn ]
 C = US
 ST = California
-L = San Fransisco
+L = San Francisco
 O = MinIO Inc.
 OU = HQ
 CN = min.io
@@ -98,7 +98,7 @@ Certificate:
         Validity
             Not Before: Jan  1 00:00:00 2000 GMT
             Not After : Jan  2 00:00:00 2000 GMT
-        Subject: C = US, ST = California, L = San Fransisco, O = MinIO Inc., OU = HQ, CN = min.io
+        Subject: C = US, ST = California, L = San Francisco, O = MinIO Inc., OU = HQ, CN = min.io
         Subject Public Key Info:
             Public Key Algorithm: rsaEncryption
                 Public-Key: (2048 bit)
