@@ -28,8 +28,23 @@ Create an instance for testing. See https://github.com/allanrogerr/public/wiki/m
 Use the switch to stop the instance.
 ![image](https://github.com/allanrogerr/public/assets/16472240/13199eb8-7ae0-43f5-8cb0-48e12ce5b33a)
 
-### Navigate to Accesses. Add or remove public key for SSH access.
+***
+
+### Navigate to Accesses. Add or remove public key for SSH access. 
+Note: the command to access the instance is on the Edit page.
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/73e90687-beaf-4d2b-8142-2af1cda8b261">
+
+***
+
+### Navigate to Audit.
+Observe all the actions taken on the instance.
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b8551cee-5144-482e-983b-b67b7473a552">
+
+***
+
+### Navigate to Backups.
+Observe all the backups taken on the instance. Create a backup by clicking on **Create Backup +**. Refresh and delete using the respective buttons.
+![image](https://github.com/allanrogerr/public/assets/16472240/6e438382-7c84-466b-8134-8bf0205cfc98)
 
 ***
 
