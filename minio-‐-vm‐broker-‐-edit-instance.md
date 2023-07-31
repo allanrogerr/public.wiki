@@ -38,4 +38,6 @@ Refresh the page by clicking the Refresh icon. Observe the status changes to **S
 
 ### Click the delete icon on the record. Confirm deletion.
 ![image](https://github.com/allanrogerr/public/assets/16472240/ad8a146c-3794-48a3-beed-a1bf90a35270)
+<img width="1727" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/0f5bc5a3-2951-45b0-9869-a4dfe1b23c26">
+
 
