@@ -8,8 +8,6 @@ Create an instance for testing. See https://github.com/allanrogerr/public/wiki/m
 Add or remove columns by clicking the Columns icon.
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e2c2b9ab-6560-485e-a923-22e180d98327">
 
-Refresh the page by clicking the Refresh icon. This has no effect for this walkthru since there are no changes to see.
-
 Select the instance and delete it by clicking the Delete icon. Cancel the Delete action.
 ![image](https://github.com/allanrogerr/public/assets/16472240/97b8d697-daf2-45cd-bfb1-ed548b63801e)
 
@@ -18,9 +16,10 @@ Click on the instance record. Observe a Summary of the instance details.
 
 Navigate to Edit
 Use the switch to stop the instance.
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/2d014bba-a78b-49a5-a966-7e8270d0f9b1">
+![image](https://github.com/allanrogerr/public/assets/16472240/13199eb8-7ae0-43f5-8cb0-48e12ce5b33a)
 
 Navigate back to Instances
+Refresh the page by clicking the Refresh icon. Observe the status changes to **Stopped**
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/9e6a73c2-8892-48ea-b19b-bd25303b2506">
 
-
-Scroll through the instances available. Click the delete icon on the record. Confirm deletion.
+Click the delete icon on the record. Confirm deletion.
