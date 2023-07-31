@@ -2,24 +2,40 @@
 
 Create an instance for testing. See https://github.com/allanrogerr/public/wiki/minio-%E2%80%90-vm%E2%80%90broker-%E2%80%90-create-instance
 
+***
+
 ### Click the Filter icon. Chose several example filter as in the example. Click Filter to see the results. Click Reset to see all instances again.
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c3c82622-9ff6-432d-adc4-0edfe7b73a18">
 
-Add or remove columns by clicking the Columns icon.
+***
+
+### Add or remove columns by clicking the Columns icon.
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e2c2b9ab-6560-485e-a923-22e180d98327">
 
-Select the instance and delete it by clicking the Delete icon. Cancel the Delete action.
+***
+
+### Select the instance and delete it by clicking the Delete icon. Cancel the Delete action.
 ![image](https://github.com/allanrogerr/public/assets/16472240/97b8d697-daf2-45cd-bfb1-ed548b63801e)
 
-Click on the instance record. Observe a Summary of the instance details.
+***
+
+### Click on the instance record. Observe a Summary of the instance details.
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/12e539da-c5b0-4c81-99c9-89fbdacc5143">
 
-Navigate to Edit
+***
+
+### Navigate to Edit
 Use the switch to stop the instance.
 ![image](https://github.com/allanrogerr/public/assets/16472240/13199eb8-7ae0-43f5-8cb0-48e12ce5b33a)
 
-Navigate back to Instances
+***
+
+### Navigate back to Instances
 Refresh the page by clicking the Refresh icon. Observe the status changes to **Stopped**
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/9e6a73c2-8892-48ea-b19b-bd25303b2506">
 
-Click the delete icon on the record. Confirm deletion.
+***
+
+### Click the delete icon on the record. Confirm deletion.
+![image](https://github.com/allanrogerr/public/assets/16472240/ad8a146c-3794-48a3-beed-a1bf90a35270)
+
