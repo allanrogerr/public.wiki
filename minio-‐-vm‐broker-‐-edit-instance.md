@@ -28,6 +28,9 @@ Create an instance for testing. See https://github.com/allanrogerr/public/wiki/m
 Use the switch to stop the instance.
 ![image](https://github.com/allanrogerr/public/assets/16472240/13199eb8-7ae0-43f5-8cb0-48e12ce5b33a)
 
+### Navigate to Accesses. Add or remove public key for SSH access.
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/73e90687-beaf-4d2b-8142-2af1cda8b261">
+
 ***
 
 ### Navigate back to Instances
