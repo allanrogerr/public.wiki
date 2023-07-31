@@ -51,8 +51,8 @@ On the first instance run the following:
 MINIO_CI_CD=1 MINIO_SERVER_URL="https://test.lab.min.dev:9000" ./minio server https://127.0.0.1/tmp/data https://test1.lab.min.dev:9000/tmp/data  --address :9000 --console-address :9090 --certs-dir $HOME/.minio/certs
 ```
 
-```
 On the second instance run the following:
+```
 MINIO_CI_CD=1 MINIO_SERVER_URL="https://test.lab.min.dev:9000" ./minio server https://test0.lab.min.dev/tmp/data https://127.0.0.1/tmp/data  --address :9000 --console-address :9090 --certs-dir $HOME/.minio/certs
 ```
 
