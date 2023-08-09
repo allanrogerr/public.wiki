@@ -5,6 +5,7 @@ Each vm broker server contains its own lxmin service as a means of reducing load
 In turn the lxmin services connect to a single minio endpoint which, in this example, allows access to a multinode multidrive minio cluster.
 
 Sample implementation in vm broker:
+![image](https://github.com/allanrogerr/public/assets/16472240/a7d03357-d970-4e3e-afde-d7826d959075)
 
 *** 
 
