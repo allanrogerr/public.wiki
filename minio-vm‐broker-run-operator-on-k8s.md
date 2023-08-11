@@ -1,0 +1,123 @@
+This walkthru shows how to setup a minio operator using k8s
+
+Note: First, create an instance using steps in https://github.com/allanrogerr/public/wiki/minio-vm%E2%80%90broker-backup-instance
+
+***
+
+### From the Instance > Summary page, obtain the ssh command and access the instance
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/13da364d-8aff-428a-ab10-5f7c9a59ed1a">
+
+e.g.
+```
+ssh -p 30086 ubuntu@65.49.37.22 
+```
+
+***
+
+### Install kubectl
+```
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl" && \
+curl -LO "https://dl.k8s.io/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl.sha256" && \
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check && \
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl && \
+kubectl version --client && \
+kubectl version --client --output=yaml
+```
+
+***
+
+### Install kind
+[ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.20.0/kind-linux-amd64 && \
+chmod +x ./kind && \
+sudo mv ./kind /usr/local/bin/kind
+
+***
+
+### Install podman
+sudo apt-get update && \
+sudo apt-get -y install podman
+
+***
+
+### Symlink podman to replace docker commands
+sudo ln -s /usr/bin/podman /usr/bin/docker
+
+***
+
+### Create basic kind cluster template
+```
+vi kind-config.yaml
+```
+```
+# four node (two workers) cluster config
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+  - role: worker
+  - role: worker
+  - role: worker
+  - role: worker
+
+```
+
+***
+
+### Delete and recreate kind cluster
+```
+kind delete cluster
+```
+```
+kind create cluster --config kind-config.yaml
+```
+
+***
+
+### Apply operator
+kubectl apply -k github.com/minio/operator/
+
+***
+
+### You may need to set ephemeral storage to `0Mi` if the minio-operator pods stay in Pending
+<img width="190" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/21417544-8214-429f-afe4-165ec20bd39b">
+
+```
+kubectl -n minio-operator edit deployments/minio-operator
+```
+```
+spec:
+  template:
+    spec:
+      containers:
+      - args:
+        resources:
+          requests:
+            ephemeral-storage: 0Mi
+```
+
+***
+
+### Obtain the ip4 address using `ip a`
+Then port forward
+ip a | grep inet
+```
+    inet 127.0.0.1/8 scope host lo
+    inet6 ::1/128 scope host 
+    inet 10.212.97.114/24 metric 100 brd 10.212.97.255 scope global dynamic eth0
+    inet6 fd42:4487:a176:5c8f:216:3eff:fe77:892c/64 scope global mngtmpaddr 
+    inet6 fe80::216:3eff:fe77:892c/64 scope link 
+```
+
+```
+kubectl port-forward svc/console -n minio-operator 9090 --address 10.212.97.114
+```
+
+```
+Forwarding from 10.76.176.97:9090 -> 9090
+Handling connection for 9090
+```
+
+***
+
+### Access minio operator on k8s
+https://subnet-8657.lab.min.dev:9090/login
