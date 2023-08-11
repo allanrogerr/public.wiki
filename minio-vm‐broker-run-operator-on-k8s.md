@@ -27,20 +27,26 @@ kubectl version --client --output=yaml
 ***
 
 ### Install kind
+```
 [ $(uname -m) = x86_64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.20.0/kind-linux-amd64 && \
 chmod +x ./kind && \
 sudo mv ./kind /usr/local/bin/kind
+```
 
 ***
 
 ### Install podman
+```
 sudo apt-get update && \
 sudo apt-get -y install podman
+```
 
 ***
 
 ### Symlink podman to replace docker commands
+```
 sudo ln -s /usr/bin/podman /usr/bin/docker
+```
 
 ***
 
