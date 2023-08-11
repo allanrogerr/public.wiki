@@ -97,6 +97,27 @@ spec:
 
 ***
 
+### Access minio operator on k8s
+Create and echo secret for jwt
+```
+kubectl apply -f - <<EOF
+apiVersion: v1
+kind: Secret
+metadata:
+  name: console-sa-secret
+  namespace: minio-operator
+  annotations:
+    kubernetes.io/service-account.name: console-sa
+type: kubernetes.io/service-account-token
+EOF
+
+
+SA_TOKEN=$(kubectl -n minio-operator  get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
+echo $SA_TOKEN
+```
+
+***
+
 ### Obtain the ip4 address using `ip a`
 Then port forward
 ip a | grep inet
@@ -109,15 +130,17 @@ ip a | grep inet
 ```
 
 ```
-kubectl port-forward svc/console -n minio-operator 9090 --address 10.212.97.114
+kubectl port-forward svc/console -n minio-operator 9091:9090 --address 10.212.97.114
 ```
 
 ```
-Forwarding from 10.76.176.97:9090 -> 9090
-Handling connection for 9090
+Forwarding from 10.212.97.114:9091 -> 9090
+Handling connection for 9091
 ```
 
 ***
 
-### Access minio operator on k8s
-https://subnet-8657.lab.min.dev:9090/login
+### Use jwt to access operator
+https://subnet-8657.lab.min.dev:9091/login
+
+
