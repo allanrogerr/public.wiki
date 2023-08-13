@@ -80,7 +80,9 @@ kind create cluster --config kind-config.yaml
 ***
 
 ### Apply operator
+```
 kubectl apply -k github.com/minio/operator/
+```
 
 ***
 
