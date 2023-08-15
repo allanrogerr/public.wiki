@@ -151,4 +151,18 @@ Handling connection for 9091
 ### Use jwt to access operator
 https://subnet-8657.lab.min.dev:9091/login
 
+***
 
+### Spin up a tenant
+To prevent this sort of error do the following steps: `Error: Drive http://test-pool-0-3.test-hl.tenant-lite.svc.cluster.local:9000/export is part of root drive, will not be used (*errors.errorString)`
+1.- Add env variable
+```
+kubectl -n tenant-lite edit tenant/test
+```
+Add:
+```
+spec:
+  env:
+    - name: MINIO_CI_CD
+      value: "on"
+```
