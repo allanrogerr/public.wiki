@@ -148,7 +148,7 @@ Handling connection for 9091
 
 ***
 
-### Use jwt to access operator
+### Use jwt to access operator (see above `echo $SA_TOKEN`)
 https://subnet-8657.lab.min.dev:9091/login
 
 ***
