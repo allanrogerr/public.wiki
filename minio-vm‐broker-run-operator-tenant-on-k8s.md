@@ -166,3 +166,5 @@ spec:
     - name: MINIO_CI_CD
       value: "on"
 ```
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/088e77fd-d647-4c18-99d9-f76c68ebb3cd">
+
