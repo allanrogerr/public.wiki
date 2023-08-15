@@ -4,12 +4,14 @@ Note: First, create an instance using steps in https://github.com/allanrogerr/pu
 
 ***
 
-### From the Instance > Summary page, obtain the ssh command and access the instance
+### From the Instance > Summary page, obtain the ssh command, access the instance, set `linger` and reboot
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/13da364d-8aff-428a-ab10-5f7c9a59ed1a">
 
 e.g.
 ```
 ssh -p 30086 ubuntu@65.49.37.22 
+loginctl enable-linger ubuntu
+sudo reboot -h now
 ```
 
 ***
