@@ -10,6 +10,8 @@ ssh: 20000..20099
 Note: As seen above, nodeports for k8s on http/s can be taken from the range 30000..30099, 31000..31099
 
 
+
+
 Issue: podman-compose does not respect the networks directive
 This means that for example in the IAM lab, the ldap server in its docker container will not be able to communicate with the minio server process running on its respective container.
 
