@@ -14,6 +14,9 @@ Note: As seen above, nodeports for k8s on http/s can be taken from the range 300
 ## Issues
 **Issue**: `podman-compose` does not respect the networks directive
 This means that for example in the IAM lab, the ldap server in its docker container will not be able to communicate with the minio server process running on its respective container.
+More info:
+https://www.redhat.com/sysadmin/container-networking-podman
+https://github.com/containers/podman-compose/issues/288
 
 
 **Solution**: use the host LXC container ip address to communicate between the ldap server and the minio server. To do this:
