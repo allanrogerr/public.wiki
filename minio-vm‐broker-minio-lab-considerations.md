@@ -11,6 +11,12 @@ Note: As seen above, nodeports for k8s on http/s can be taken from the range 300
 
 ![](https://github.com/allanrogerr/public/blob/main/vm-broker.drawio.svg)
 
+3. `linger` needs to be enabled to persist between reboots or session logouts. 
+This allows users who are not logged in to run long-running services such as with kubernetes. e.g.
+```
+loginctl enable-linger ubuntu
+```
+
 ## Issues
 **Issue**: `podman-compose` does not respect the networks directive
 This means that for example in the IAM lab, the ldap server in its docker container will not be able to communicate with the minio server process running on its respective container.
