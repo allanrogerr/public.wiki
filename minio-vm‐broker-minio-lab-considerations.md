@@ -17,6 +17,22 @@ This allows users who are not logged in to run long-running services such as wit
 loginctl enable-linger ubuntu
 ```
 
+4. Issue with `podman`
+```
+➜ docker run -itd \                                                                                               
+   -p 10050:9000 \
+   -p 10051:9090 \
+   --name minio1 \
+   -v /mnt/data/minio1:/data \
+   -e "MINIO_ROOT_USER=minioadmin" \
+   -e "MINIO_ROOT_PASSWORD=minioadmin" \
+   -e "MINIO_PROMETHEUS_URL=http://prom.training0.minio.training:10070" \
+   -e "MINIO_PROMETHEUS_JOB_ID=minio-job" \
+   quay.io/minio/minio server /data --console-address ":9090"
+Error: creating container storage: creating read-write layer with ID "f018abe30704d95279f60d7ddf52bfeba241506974b498717b872c0fa1d1df41": Stat /home/ubuntu/.local/share/containers/storage/vfs/dir/a8dfe82502f73a5b521f8b09573c6cabfaedfd5f97384124150c5afd2eac1d3a: no such file or directory
+```
+Solution: Run `podman system prune --all --force && podman rmi --all`
+
 ## Issues
 **Issue**: `podman-compose` does not respect the networks directive
 This means that for example in the IAM lab, the ldap server in its docker container will not be able to communicate with the minio server process running on its respective container.
