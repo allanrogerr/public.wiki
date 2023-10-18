@@ -94,7 +94,7 @@ curl http://cert-test-minio-training.minio.training:80 -v
 
 ### *.*/*/bringYourOwnCertificates
 
-For *.minio.training: In UI, create instance `training` under the `minio.training` domain.
+#### For *.minio.training: In UI, create instance `training` under the `minio.training` domain.
 Add certificates, under **Instances > Accesses**:
 <img width="1701" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/bc7af9ce-7163-4f9b-ba72-6408045e9c2b">
 
@@ -189,7 +189,7 @@ Certificate:
         3a:9c:f3:e5
 ```
 
-#### 1. HTTP server on instance
+##### 1. HTTP server on instance
 Set **Use Specific TLS certificates** under **Instances > Edit**:
 <img width="853" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/f11dc3de-255b-469b-b8d8-70cd0443047b">
 
@@ -209,7 +209,7 @@ Curl and observe routing to correct page
 curl https://training3.minio.training:9090 -v
 ```
 
-#### 2. HTTPS server on instance
+##### 2. HTTPS server on instance
 Set **Use Specific TLS certificates** AND **Enable TLS** under **Instances > Edit**:
 <img width="560" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/4d8f2268-fba6-4e02-9016-3740894980fc">
 
@@ -240,7 +240,7 @@ Output:
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><base href="/"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#081C42" media="(prefers-color-scheme: light)" name="theme-color"/><meta content="#081C42" media="(prefers-color-scheme: dark)" name="theme-color"/><meta content="MinIO Console" name="description"/><meta name="minio-license" content="agpl" /><link href="./styles/root-styles.css" rel="stylesheet"/><link href="./apple-icon-180x180.png" rel="apple-touch-icon" sizes="180x180"/><link href="./favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./favicon-96x96.png" rel="icon" sizes="96x96" type="image/png"/><link href="./favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link href="./manifest.json" rel="manifest"/><link color="#3a4e54" href="./safari-pinned-tab.svg" rel="mask-icon"/><title>MinIO Console</title><script defer="defer" src="./static/js/main.ca749b3b.js"></script><link href="./static/css/main.e60e4760.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"><div id="preload"><img src="./images/background.svg"/> <img src="./images/background-wave-orig2.svg"/></div><div id="loader-block"><img src="./Loader.svg"/></div></div></body></html>%
 ```
 
-For *.lab.min.dev: In UI, create instance `cert-test` under the `lab.min.dev` domain.
+#### For *.lab.min.dev: In UI, create instance `cert-test` under the `lab.min.dev` domain.
 Create certificates for your instance e.g. for instance `cert-test.lab.min.dev`
 Check
 ```
@@ -334,7 +334,7 @@ Certificate:
 Add certificates, under **Instances > Accesses**:
 <img width="1711" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/ec119ea9-ee1e-4de3-a971-6c1c75b23bf4">
 
-#### 1. HTTP server on instance
+##### 1. HTTP server on instance
 Set **Use Specific TLS certificates** AND **SSL Required** under **Instances > Edit**:
 <img width="568" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/ff669eef-db98-4ed8-8e26-a58e709d9770">
 
@@ -354,7 +354,7 @@ Curl and observe routing to correct page
 curl https://cert-test.lab.min.dev:9090 -v
 ```
 
-#### 2. HTTPS server on instance
+##### 2. HTTPS server on instance
 Set **Use Specific TLS certificates** AND **Enable TLS** AND **SSL Required** under **Instances > Edit**:
 <img width="555" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b7bc08e8-d05e-42ae-ac66-b7d58cecec1c">
 
