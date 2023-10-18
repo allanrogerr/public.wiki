@@ -2,8 +2,8 @@
  
 ### *.*/SSL/passThru
 
-For *.lab.min.dev: In UI set `SSL Required` and `Enable TLS` only
-For *.minio.training: In UI set `Enable TLS` only
+#### For *.lab.min.dev: In UI set `SSL Required` and `Enable TLS` only
+#### For *.minio.training: In UI set `Enable TLS` only
 
 SSH to instance
 
@@ -65,7 +65,7 @@ curl https://cert-test-minio-training.minio.training:443 -v
 
 ### *.lab.min.dev/SSL/useOfficial
 
-For *.lab.min.dev: In UI set `SSL Required` only
+#### For *.lab.min.dev: In UI set `SSL Required` only
 
 Curl and observe routing to correct page
 ```
@@ -80,7 +80,7 @@ curl https://cert-test.lab.min.dev:443 -v
 
 ### *.minio.training/SSL/plainHTTP
 
-For *.minio.training: In UI set nothing
+#### For *.minio.training: In UI set nothing
 
 Curl and observe routing to correct page
 ```
