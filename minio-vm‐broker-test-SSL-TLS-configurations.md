@@ -175,7 +175,7 @@ Output:
 
 #### For *.lab.min.dev: In UI set `SSL Required` only
 
-Curl and observe routing to correct page
+Validate nginx is accessible **SECURELY**
 ```
 curl https://cert-test.lab.min.dev:443
 ```
@@ -212,9 +212,9 @@ Commercial support is available at
 
 ### *.minio.training/insecure
 
-#### For *.minio.training: In UI set nothing
+#### For *.minio.training: In UI unset all options
 
-Curl and observe routing to correct page
+Validate nginx is accessible **INSECURELY**
 ```
 curl http://cert-test-minio-training.minio.training:80
 ```
@@ -336,7 +336,7 @@ mkdir data
 ./minio server data --address :9000 --console-address :9090 &
 ```
 
-Curl and observe routing to correct page
+Validate minio is accessible **WITH OWN CERTIFICATES**
 ```
 curl https://training3.minio.training:9090
 ```
@@ -368,7 +368,7 @@ mkdir data
 ./minio server data --address :9000 --console-address :9090 --certs-dir .
 ```
 
-Curl and observe routing to correct page
+Validate minio is accessible **WITH OWN CERTIFICATES**
 ```
 curl https://training3.minio.training:9090
 ```
@@ -486,7 +486,7 @@ mkdir data
 ./minio server data --address :9000 --console-address :9090
 ```
 
-Curl and observe routing to correct page
+Validate minio is accessible **WITH OWN CERTIFICATES**
 ```
 curl https://cert-test.lab.min.dev:9090
 ```
@@ -518,7 +518,7 @@ mkdir data
 ./minio server data --address :9000 --console-address :9090 --certs-dir .
 ```
 
-Curl and observe routing to correct page
+Validate minio is accessible **WITH OWN CERTIFICATES**
 ```
 curl https://cert-test.lab.min.dev:9090
 ```
