@@ -39,7 +39,7 @@ cd $HOME && mkdir github && cd github && git clone https://github.com/allanroger
 CGO_ENABLED=0 /usr/local/go/bin/go build -tags kqueue -trimpath -o minio
 
 # Run minio
-MINIO_IS_LXC=1 MINIO_CI_CD=1 \
+_MINIO_REVERSE_PROXY=1 MINIO_CI_CD=1 \
 ./minio server \
 https://cluster{0...7}.lab.min.dev:9000/tmp/data{1...2} \
 --address :9000 --console-address :9090 --certs-dir $HOME/.minio/certs > /tmp/minio.log &
