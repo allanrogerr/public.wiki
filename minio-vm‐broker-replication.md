@@ -63,3 +63,26 @@ Source
 
 Target
 <img width="1471" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/829b50c6-114d-4bc4-9fff-166f782bdcdd">
+
+***
+
+## Try the same on clusters - create clusters `source` and `dest`. Load balance using the ui.
+<img width="1351" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/73cecf65-020a-47a7-89f6-208d0e0226a0">
+
+## On an instance in a cluster, e.g. `dest4.lab.min.dev`, download and run mc
+```
+cd $HOME
+mkdir mc
+cd mc
+wget https://dl.min.io/client/mc/release/linux-amd64/mc
+chmod +x mc
+./mc alias set myminio-source https://source.lab.min.dev:9000 minioadmin minioadmin
+./mc alias set myminio-dest https://dest.lab.min.dev:9000 minioadmin minioadmin
+```
+
+Review setup
+```
+./mc admin replicate add myminio-source myminio-dest
+./mc admin replicate info myminio-source
+./mc admin replicate status myminio-source
+```
