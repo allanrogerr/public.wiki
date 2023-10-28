@@ -66,7 +66,7 @@ Target
 
 ***
 
-## Try the same on clusters - create clusters `source`, `jump` and `dest`. Load balance using the ui.
+## Try the same on clusters - create clusters `source`, `jump` and `dest`. DO NOT Load balance using the ui.
 ```
 _MINIO_REVERSE_PROXY=1 MINIO_CI_CD=1 MINIO_BROWSER_REDIRECT_URL="https://source0.lab.min.dev:9090" MINIO_SERVER_URL="https://source0.lab.min.dev:9000" \
 ./minio server \
@@ -98,61 +98,62 @@ chmod +x mc
 ./mc alias set myminio-dest https://dest0.lab.min.dev:9000 minioadmin minioadmin
 ```
 
-Review setup
-```
+See https://min.io/docs/minio/linux/reference/minio-mc-admin/mc-admin-replicate.html
+# Create or expand a site replication configuration. The configuration uses asynchronous site replication by default, as MinIO recommends.
 ./mc admin replicate add myminio-source myminio-jump myminio-dest
-```
-Output
+#Output
 ```
 Requested sites were configured for replication successfully.
 ```
 
+# Returns information about the sites in the site replication configuration.
 ```
 ./mc admin replicate info myminio-source
 ```
-Output
 ```
 SiteReplication enabled for:
 
 Deployment ID                        | Site Name       | Endpoint                                       | Sync | Bandwidth 
                                      |                 |                                                |      | Per Bucket
-f263031e-502a-4638-9a66-aa3f274428df | myminio-dest    | https://dest0.lab.min.dev:9000                 |      | N/A       
-1ef46390-8b28-4d63-9e85-7b7d6ae4fbd5 | myminio-jump    | https://jump0.lab.min.dev:9000                 |      | N/A       
-d2d9fb4a-2760-4f54-a3fd-7a0d7b43693a | myminio-source  | https://source0.lab.min.dev:9000               |      | N/A    
+a9fd80db-8b35-47fc-a96f-4383172ed6fa | myminio-dest    | https://dest0.lab.min.dev:9000                 |      | N/A       
+b06782f7-7daf-4e6e-aa4b-5bacfbb48f7d | myminio-jump    | https://jump0.lab.min.dev:9000                 |      | N/A       
+1fd12738-4f91-43b3-aa7b-8bbaa6f7a10e | myminio-source  | https://source0.lab.min.dev:9000               |      | N/A     
+```
+# These give extra info
+```
+./mc admin replicate info myminio-jump
+./mc admin replicate info myminio-dest
 ```
 
+# Update configuration to enable synchronous replication
 ```
+./mc admin replicate update myminio-source --mode sync --deployment-id a9fd80db-8b35-47fc-a96f-4383172ed6fa --endpoint https://dest0.lab.min.dev:9000
+./mc admin replicate update myminio-source --mode sync --deployment-id b06782f7-7daf-4e6e-aa4b-5bacfbb48f7d --endpoint https://jump0.lab.min.dev:9000
+```
+
+# These are not needed
+```
+./mc admin replicate update myminio-jump --mode sync 
+./mc admin replicate update myminio-dest --mode sync 
+```
+
+#Displays the status of the sites, buckets, users, groups, or policies for a site replication configuration.
+```
+./mc admin replicate status myminio-source
 ./mc admin replicate status myminio-jump
-```
-Output
-```
-Bucket replication status:
-No Buckets present
-
-Policy replication status:
-●  5/5 Policies in sync
-
-User replication status:
-No Users present
-
-Group replication status:
-No Groups present
-
-Object replication status:
-Replication status since 7 minutes 
-Summary:
-Replicated:    0 objects (0 B)
-Queued:        ● 0 objects, (0 B) (avg: 0 objects, 0 B; max: 0 objects, 0 B)
-Received:      0 objects (0 B)
-```
-
-```
 ./mc admin replicate status myminio-dest
 ```
-Output
+
+#Upload data
+```
+./mc cp --recursive /Users/allanreid/Documents/MinIO/demo/ myminio-source/data
+```
+
+#Rerun status check
+./mc admin replicate status myminio-source
 ```
 Bucket replication status:
-No Buckets present
+●  1/1 Buckets in sync
 
 Policy replication status:
 ●  5/5 Policies in sync
@@ -164,9 +165,41 @@ Group replication status:
 No Groups present
 
 Object replication status:
-Replication status since 5 hours 
+Replication status since 19 minutes 
+dest0.lab.min.dev:9000
+Replicated:    23 objects (152 MiB)
+Transfer Rate: 0 B/s (avg: 904 kB/s; max 5.5 MB/s)
+Latency:       17ms (avg: 11ms; max 108ms)
+Link:          ● online (total downtime: 0 seconds)
+Errors:        0 in last 1 minute; 0 in last 1hr; 0 since uptime
+
+jump0.lab.min.dev:9000
+Replicated:    23 objects (152 MiB)
+Transfer Rate: 0 B/s (avg: 960 kB/s; max 5.5 MB/s)
+Latency:       17ms (avg: 10ms; max 111ms)
+Link:          ● online (total downtime: 0 seconds)
+Errors:        0 in last 1 minute; 0 in last 1hr; 0 since uptime
+
 Summary:
-Replicated:    0 objects (0 B)
+Replicated:    46 objects (304 MiB)
 Queued:        ● 0 objects, (0 B) (avg: 0 objects, 0 B; max: 0 objects, 0 B)
 Received:      0 objects (0 B)
 ```
+```
+./mc admin replicate status myminio-jump
+./mc admin replicate status myminio-dest
+```
+
+# Extra
+# Resynchronizes data from one site in the replication configuration to a second site in the replication configuration in the event of lost data.
+```
+./mc admin replicate resync start myminio-source myminio-jump
+./mc admin replicate resync status myminio-source myminio-jump
+./mc admin replicate resync cancel myminio-source myminio-jump
+```
+
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/33b21494-e7cd-488c-85c5-58a024671c04">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6804e190-06be-40a9-899e-fdf7b5207eac">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c404ccae-fd72-413c-98fa-ba1c63690ade">
+
+
