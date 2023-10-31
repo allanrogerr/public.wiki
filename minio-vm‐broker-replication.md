@@ -66,7 +66,7 @@ Target
 
 ***
 
-## Try the same on clusters - create clusters `source`, `jump` and `dest`. DO NOT Load balance using the ui.
+## Try the same on clusters - create clusters `source`, `jump` and `dest`. Note the environment variable `_MINIO_REVERSE_PROXY`
 ```
 _MINIO_REVERSE_PROXY=1 MINIO_CI_CD=1 MINIO_BROWSER_REDIRECT_URL="https://source0.lab.min.dev:9090" MINIO_SERVER_URL="https://source0.lab.min.dev:9000" \
 ./minio server \
@@ -196,6 +196,12 @@ Received:      0 objects (0 B)
 ./mc admin replicate resync start myminio-source myminio-jump
 ./mc admin replicate resync status myminio-source myminio-jump
 ./mc admin replicate resync cancel myminio-source myminio-jump
+```
+
+# Increase scanner speed. Check replication scanner status
+```
+./mc admin config set myminio-source api replication_priority=fast
+./mc admin scanner status myminio-alpha/ -n 5
 ```
 
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/33b21494-e7cd-488c-85c5-58a024671c04">
