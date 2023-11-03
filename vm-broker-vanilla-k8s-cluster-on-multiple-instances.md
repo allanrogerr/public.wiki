@@ -1,5 +1,13 @@
-### Create k8s-master and 4 k8s-slave[0-3] using UI - on the same node.
+### Create k8s-master and 4 k8s-slave[0-3] using UI - on the same node. 
 This is critical to establish a local network between the k8s nodes.
+
+Also, use minio.training domain since there is an issue auto loading certificates to create a TLS enabled cluster. See error:
+```
+ubuntu@k8s-master:~$ kubectl -n minio-operator logs pod/console-66664b78c7-v4dps
+E: 2023/11/03 20:17:09 Unable to load certs: unable to create certs CA directory at /tmp/certs/CAs: failed with mkdir /tmp/certs/CAs: read-only file system
+Serving operator at http://[::]:9090
+```
+
 <img width="1712" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/44df0cdd-56de-4496-b589-b4da5726b2f9">
 
 ## For both k8s-master and 4 k8s-slave[0-3] perform the following:
