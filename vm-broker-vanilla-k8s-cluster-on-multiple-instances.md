@@ -233,4 +233,4 @@ EOF
 ```
 
 ### Create a tenant
-![tenant](https://github.com/allanrogerr/public/assets/16472240/6633d24b-1582-472d-9af8-e57ebf882b84)
+<img width="1712" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6633d24b-1582-472d-9af8-e57ebf882b84">
