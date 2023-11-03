@@ -1,5 +1,5 @@
 ### Create k8s-master and 4 k8s-slave[0-3] using UI - on the same node. 
-This is critical to establish a local network between the k8s nodes.
+This is critical to establish a local network between the k8s nodes. This is the case until an OVN solution is implemented.
 
 Also, use the non-SSL `minio.training` domain since there is an issue auto loading certificates to create a TLS enabled cluster. Domain `lab.min.dev` forces usage of TLS. See error:
 ```
