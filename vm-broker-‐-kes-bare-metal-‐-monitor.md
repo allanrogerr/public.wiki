@@ -14,9 +14,6 @@ chmod +x ./kes
 ```
 Output
 ```
-curl -sSL --tlsv1.2 'https://github.com/minio/kes/releases/latest/download/kes-linux-amd64' -o ./kes
-chmod +x ./kes
-./kes --version
 Version    2023-10-27T22-05-35Z   commit=bc66190159ecda31db407eead7baa6bff356c9b3
 Runtime    go1.21.1 linux/amd64   compiler=gc
 License    AGPLv3                 https://www.gnu.org/licenses/agpl-3.0.html
