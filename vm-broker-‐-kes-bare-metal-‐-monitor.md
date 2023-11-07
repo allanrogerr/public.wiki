@@ -119,6 +119,7 @@ keystore:
 
 #### Restart KES Server
 ```
+kill -9 $(ps aux | grep "kes server" | grep -v grep | grep -v $$ | awk '{print $2}')
 ./kes server --config config.yml --auth off --addr :9073 > out.log &
 tail -f out.log
 ```
