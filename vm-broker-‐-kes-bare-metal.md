@@ -20,7 +20,6 @@ License    AGPLv3                 https://www.gnu.org/licenses/agpl-3.0.html
 Copyright  2015-2023 MinIO Inc.   https://min.io
 ```
 
-
 ### 3.- Connect to `kes-vault`
 ```
 ssh -p 20021 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
@@ -79,7 +78,7 @@ vi vault-config.json
 ```
 # starts a single Vault server instance on port 9020
 {
-  "api_addr": "https://10.214.226.171:9020",
+  "api_addr": "https://127.0.0.1:9020",
   "backend": {
     "file": {
       "path": "vault/file"
@@ -121,7 +120,7 @@ ssh -p 20021 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountM
 
 #### Set VAULT_ADDR endpoint
 ```
-export VAULT_ADDR='https://10.214.226.171:9020'
+export VAULT_ADDR='https://127.0.0.1:9020'
 export VAULT_SKIP_VERIFY=true
 ```
 
@@ -326,11 +325,11 @@ tls:
 policy:
   minio: 
     allow:
-    - /v1/key/create/minio-key*
-    - /v1/key/generate/minio-key*
-    - /v1/key/decrypt/minio-key*
-    - /v1/key/list/minio-key*
-    - /v1/key/delete/minio-key*
+    - /v1/key/create/minio-key
+    - /v1/key/generate/minio-key
+    - /v1/key/decrypt/minio-key
+    - /v1/key/list/*
+    - /v1/key/delete/minio-key
     identities:
     - 83dbfcdba05cb3256eae72f5217ac4cbc6cf866f7a80927c1981901af6d9882c # Use the identity of your client.crt
    
