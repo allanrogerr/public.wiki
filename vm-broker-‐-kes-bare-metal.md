@@ -4,10 +4,10 @@
 ### 2.- Connect to `kes-server`
 ```
 ssh -p 20070 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+loginctl enable-linger ubuntu 
 ```
 Install and validate kes
 ```
-loginctl enable-linger ubuntu 
 curl -sSL --tlsv1.2 'https://github.com/minio/kes/releases/latest/download/kes-linux-amd64' -o ./kes
 chmod +x ./kes
 ./kes --version
@@ -23,6 +23,7 @@ Copyright  2015-2023 MinIO Inc.   https://min.io
 ### 3.- Connect to `kes-vault`
 ```
 ssh -p 20021 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+loginctl enable-linger ubuntu 
 ```
 Install Vault
 ```
@@ -356,6 +357,7 @@ tail -f out.log
 ### 8.- Connect to `kes-minio`
 ```
 ssh -p 20044 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+loginctl enable-linger ubuntu 
 ```
 
 #### Set MINIO_KMS_KES_ENDPOINT
