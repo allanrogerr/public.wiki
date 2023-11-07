@@ -412,5 +412,13 @@ MINIO_KMS_KES_KEY_NAME=minio-key MINIO_KMS_KES_CAPATH=public.crt MINIO_KMS_KES_C
 #### Access minio console - https://kes-minio.lab.min.dev:9090
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/427b239e-dad1-4709-b227-5f1fca2150d4">
 
-#### In UI - create a bucket, then a key ( > Create Key)
+#### In UI - create a bucket, then select the default key (minio-key)
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/2ef2a031-09b2-44b7-9301-e69a3f82d4e3">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/d082d67f-1c17-4410-87e5-c856e049a7d7">
+
+#### Observe Encryption: Enabled in the Bucket Summary
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e5229063-259b-4f8f-bc16-17305827112a">
+
+#### Upload files and the metadata referering to encryption
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/fee7d948-cd42-4657-984b-19341a80dc7c">
+
