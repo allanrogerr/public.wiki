@@ -1,4 +1,4 @@
-#### Create a free account with Azure and navigate to Microsoft Entra ID
+#### Create a free account with Azure and navigate to Microsoft Entra ID (https://github.com/minio/kes/wiki/Azure-KeyVault)
 <img width="1242" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b5d33e74-8264-4c89-ada3-0e4b71f2e9d5">
 
 #### Create a vault with Permission Model = Vault access policy
