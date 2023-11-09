@@ -36,7 +36,7 @@ Therefore,
 ```
 The application / client ID: 0bfb043e-8b07-4d45-8699-0d08ec6fe272
 The directory / tenant ID. 32775425-58d7-44cd-b553-fbf2419858b0
-The value of the newly created secret.19124252-1d8b-4f0f-ac0a-20096b4d134b
+The value of the newly created secret value. QtE8Q~G8le~ixTO4ovynfO8r1yQyz4kmFkvI7cSH
 ```
 
 Under Vault Services > Key Vault, navigate to the vault, then choose Access Policies
@@ -82,6 +82,10 @@ keystore:
       credentials:
         tenant_id: "32775425-58d7-44cd-b553-fbf2419858b0" # Directory (tenant) ID
         client_id: "0bfb043e-8b07-4d45-8699-0d08ec6fe272" # Application (client) ID
-        client_secret: "19124252-1d8b-4f0f-ac0a-20096b4d134b"  # Secret ID
+        client_secret: "QtE8Q~G8le~ixTO4ovynfO8r1yQyz4kmFkvI7cSH"  # Client Secret Value
       
 ```
+
+Restart KES.
+On minio instance `kes-minio.lab.min.dev`, create a new bucket and key
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/af73ff5a-7e40-4741-a518-cf7208e45e8b">
