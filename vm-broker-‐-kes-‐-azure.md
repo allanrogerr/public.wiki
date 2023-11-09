@@ -58,7 +58,7 @@ In kes config.yml modify keystore
 address: 0.0.0.0:9073 # Listen on all network interfaces on port 9073
 
 admin:
-  identity: disabled  # We disable the admin identity since we don't need it in this guide 
+  identity: disabled
    
 tls:
   key: private.key    # The KES server TLS private key
@@ -67,9 +67,9 @@ tls:
 policy:
   minio: 
     allow:
-    - /v1/key/create/minio-key
-    - /v1/key/generate/minio-key
-    - /v1/key/decrypt/minio-key
+    - /v1/key/create/minio-key*
+    - /v1/key/generate/minio-key*
+    - /v1/key/decrypt/minio-key*
     - /v1/key/list/*
     - /v1/key/delete/*
     identities:
@@ -88,4 +88,3 @@ keystore:
 
 Restart KES.
 On minio instance `kes-minio.lab.min.dev`, create a new bucket and key
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/af73ff5a-7e40-4741-a518-cf7208e45e8b">
