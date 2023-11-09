@@ -41,7 +41,7 @@ The value of the newly created secret value. QtE8Q~G8le~ixTO4ovynfO8r1yQyz4kmFkv
 #### Under Vault Services > Key Vault, navigate to the vault, then choose Access Policies
 <img width="1505" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6756883b-8d3d-4c30-a088-4d2cd4daff34">
 
-#### Create KeyVault Policy with the secret permissions: get, list, set ,delete, purge. Click Next
+#### Create KeyVault Policy with the secret permissions: get, list, set, delete, purge. Click Next
 <img width="1453" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/31c837bc-d5d2-4b25-9c15-c1786e737a14">
 
 #### Assign Policy to Principal. Click Next then Save
@@ -72,7 +72,7 @@ policy:
     - /v1/key/list/*
     - /v1/key/delete/*
     identities:
-    - 8ed40b0a19a2cc438ce472d163cd106b583363b1e2820011172665583611f592 # Use the identity of your client.crt
+    - 83dbfcdba05cb3256eae72f5217ac4cbc6cf866f7a80927c1981901af6d9882c # Use the identity of your client.crt
    
 keystore:
   azure:
@@ -91,3 +91,6 @@ keystore:
 
 #### Test encryption
 <img width="312" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/2d86190e-1e46-4155-ba28-4773babaecb5">
+
+#### Note API logs are available in Azure
+<img width="1526" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/4f60fe56-8ac3-4238-88c5-baca06bb685a">
