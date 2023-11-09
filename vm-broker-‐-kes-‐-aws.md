@@ -50,14 +50,14 @@ Select the kes-policy and Click Next. Then Click Create User
 <img width="1313" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b5e6ea84-46ac-493f-9089-5d79ffb36d8f">
 
 Navigate to IAM > Users > kes. Click Create access key
-Choose Command Line Interface
+Choose "Other" use case
 <img width="1363" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/96cc6862-e576-4ce0-aa04-6aaa1ef0f5e0">
 
 Note:
 ```
 Access key | Secret access key
+AKIA3JZRSDVQRG57MTKY | rEsFFWO1MtGgGjcddSrsAdQOucuprlXlG1by+lC7
 -- | --
-AKIA3JZRSDVQZ4WVBJEM | +mG+oMLTQQegMQtMwFJt0eaJZDswh/H6SLvsqZcTHide
 ```
 
 ### On kes-server
@@ -87,22 +87,21 @@ policy:
 keystore:
   aws:
     secretsmanager:
-      endpoint: secretsmanager.us-east-2.amazonaws.com  # Use the SecretsManager in your region.
-      region:   us-east-2                               # Use your region
-      kmskey:   ""                                      # Your AWS-KMS master key (CMK) - optional.
+      endpoint: secretsmanager.us-east-1.amazonaws.com  # Use the SecretsManager in your region.
+      region:   us-east-1                               # Use your region
       credentials:
-        accesskey: "AKIA3JZRSDVQZ4WVBJEM" # Your AWS Access Key
-        secretkey: "+mG+oMLTQQegMQtMwFJt0eaJZDswh/H6SLvsqZcTHide" # Your AWS Secret Key
+        accesskey: "AKIA3JZRSDVQRG57MTKY" # Your AWS Access Key
+        secretkey: "rEsFFWO1MtGgGjcddSrsAdQOucuprlXlG1by+lC7" # Your AWS Secret Key
       
 ```
 
 #### Restart KES.
 #### On minio instance `kes-minio.lab.min.dev`, create a new bucket and key
-<img width="1353" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/14ec1a0a-0156-47da-b8e3-61bcd9f977bc">
+<img width="1285" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/334b2b2f-4fea-4f6c-8a77-390e2f9a8a84">
 
 #### Test encryption
-<img width="312" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/2d86190e-1e46-4155-ba28-4773babaecb5">
+<img width="281" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/2e9dff2d-54f8-4c92-a207-78807cf64d50">
 
-#### Note API logs are available in Azure
+#### Note API logs are available in AWS
 <img width="1526" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/4f60fe56-8ac3-4238-88c5-baca06bb685a">
 
