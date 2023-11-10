@@ -102,6 +102,6 @@ keystore:
 #### Test encryption
 <img width="281" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/2e9dff2d-54f8-4c92-a207-78807cf64d50">
 
-#### Note API logs are available in AWS
-<img width="1526" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/4f60fe56-8ac3-4238-88c5-baca06bb685a">
-
+#### Note API logs are available in AWS using Cloud Trail
+https://us-east-2.console.aws.amazon.com/cloudtrail
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/db4e7042-115d-400a-b540-a7bc98d9847f">
