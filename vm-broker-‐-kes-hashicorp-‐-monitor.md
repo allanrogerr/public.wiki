@@ -189,3 +189,29 @@ Output
   GET     /v1/api                      10s
   PUT     /v1/key/import/              15s
 ```
+
+#### Status
+```
+./kes log -k
+```
+Commands
+```
+ubuntu@kes-monitor:~$ github/kes/kes key rm minio-key-3 -k
+ubuntu@kes-monitor:~$ github/kes/kes key create minio-key-3 -k
+ubuntu@kes-monitor:~$ github/kes/kes key create minio-key-4 -k
+ubuntu@kes-monitor:~$ github/kes/kes key create minio-key-5 -k
+ubuntu@kes-monitor:~$ github/kes/kes key rm minio-key-3 -k
+ubuntu@kes-monitor:~$ github/kes/kes key rm minio-key-4 -k
+ubuntu@kes-monitor:~$ github/kes/kes key rm minio-key-5 -k
+```
+Output
+```
+Time        Status    Identity                IP                 API                               Latency
+00:55:38    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/delete/minio-key-3        5ns
+00:55:48    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/create/minio-key-3        12ns
+00:55:52    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/create/minio-key-4        8ns
+00:55:55    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/create/minio-key-5        13ns
+00:56:13    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/delete/minio-key-3        6ns
+00:56:15    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/delete/minio-key-4        9ns
+00:56:19    200       1a9eaa1b05d9e4a47a71    10.214.226.233     /v1/key/delete/minio-key-5        5ns
+```
