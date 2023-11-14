@@ -3,11 +3,16 @@
 
 This is critical to establish a local network between the k8s nodes. This is the case until an OVN solution is implemented.
 
-Also, use the non-SSL `minio.training` domain since there is an issue auto loading certificates to create a TLS enabled cluster. Domain `lab.min.dev` forces usage of TLS. See error:
+#### Old issue: Also, use the non-SSL `minio.training` domain since there is an issue auto loading certificates to create a TLS enabled cluster. Domain `lab.min.dev` forces usage of TLS. See error:
 ```
 ubuntu@k8s-master:~$ kubectl -n minio-operator logs pod/console-66664b78c7-v4dps
 E: 2023/11/03 20:17:09 Unable to load certs: unable to create certs CA directory at /tmp/certs/CAs: failed with mkdir /tmp/certs/CAs: read-only file system
 Serving operator at http://[::]:9090
+```
+#### NOTE: This is fixed by
+```
+kubectl patch deployment -n minio-operator console -p '{"spec":{"template":{"spec":{"volumes":[{"name": "cas", "emptyDir": {}}]}}}}'
+kubectl patch deployment -n minio-operator console -p '{"spec":{"template":{"spec":{"containers":[{"name": "console", "image": "minio/operator:v5.0.10", "volumeMounts":[{"name": "cas", "mountPath": "/tmp/certs/CAs"}]}]}}}}'
 ```
 
 <img width="1712" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/44df0cdd-56de-4496-b589-b4da5726b2f9">
