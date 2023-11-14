@@ -9,7 +9,10 @@ loginctl enable-linger ubuntu
 mkdir ~/github/operator && cd ~/github && git clone https://github.com/minio/operator.git && cd ~
 kubectl apply -f ~/github/operator/examples/vault/deployment.yaml
 ```
-
+Expose vault with a k8s port-forward
+```
+kubectl port-forward svc/vault 8200 &
+```
 Get general information on vault pod
 ```
 kubectl logs -l app=vault
