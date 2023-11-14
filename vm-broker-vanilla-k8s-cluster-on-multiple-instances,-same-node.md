@@ -1,4 +1,6 @@
-### Create k8s-master and 4 k8s-slave[0-3] using UI - on the same node. 
+### Create PRIVILEGED k8s-master and 4 k8s-slave[0-3] using UI - on the same node. 
+<img width="519" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/5d0e79bb-89e4-4cfe-9183-5f816c62db0a">
+
 This is critical to establish a local network between the k8s nodes. This is the case until an OVN solution is implemented.
 
 Also, use the non-SSL `minio.training` domain since there is an issue auto loading certificates to create a TLS enabled cluster. Domain `lab.min.dev` forces usage of TLS. See error:
@@ -11,7 +13,7 @@ Serving operator at http://[::]:9090
 <img width="1712" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/44df0cdd-56de-4496-b589-b4da5726b2f9">
 
 ## For both k8s-master and 4 k8s-slave[0-3] perform the following:
-###  Persist sessions thru reboots and finilized terminal sessions
+###  Persist sessions thru reboots and finalized terminal sessions
 ```
 loginctl enable-linger ubuntu 
 ```
