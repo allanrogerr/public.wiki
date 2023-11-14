@@ -229,6 +229,75 @@ kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "
 
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c1634150-41bb-40c2-a92d-2ff645bf7fff">
 
+### Corollary - Use API key to connect to minio to kes, instead of a cert/key
+#### Connect to kes pod, create new identity
+```
+kubectl exec -it myminio-kes-0 -n tenant-kms-encrypted -- /bin/sh
+./kes identity new
+exit
+```
+Output
+```
+Your API key:
+
+   kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T
+
+This is the only time it is shown. Keep it secret and secure!
+
+Your Identity:
+
+   0e1dc20b0b496c8c795fe48301778a9a3fe9f46de05f998f77d18adf428e144f
+
+The identity is not a secret. It can be shared. Any peer
+needs this identity in order to verify your API key.
+
+The identity can be computed again via:
+
+    kes identity of kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T
+```
+
+#### Add identity as admin of kes config.yaml
+```
+vi ~/github/operator/examples/kustomization/tenant-kes-encryption/kes-configuration-secret-demo.yaml
+```
+Change `.admin.identity` to `0e1dc20b0b496c8c795fe48301778a9a3fe9f46de05f998f77d18adf428e144f`
+Comment the following to demonstrate the API key is being used `.policy.my-policy.allow.identities.${MINIO_KES_IDENTITY}`
+<img width="731" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/fac46e72-803e-4486-bddd-1b6b37d5dbad">
+
+#### Recreate tenant and kes pods
+```
+kustomize build ~/github/operator/examples/kustomization/tenant-kes-encryption | kubectl apply -f -
+kubectl -n tenant-kms-encrypted delete statefulset/myminio-pool-0
+kubectl -n tenant-kms-encrypted delete statefulset/myminio-kes
+```
+
+#### In tenant UI, add the following. Save and restart the tenant
+```
+MINIO_KMS_KES_API_KEY="kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T"
+MINIO_KMS_KES_CERT_FILE=""
+MINIO_KMS_KES_KEY_FILE=""
+```
+<img width="956" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b3740fb0-1d3b-4c0a-9307-0588157f0ed4">
+
+#### Observe the variables are set and that the minio pods are Running
+```
+kubectl -n tenant-kms-encrypted get secret/storage-configuration -o json | jq '.data."config.env"' | base64 -di
+```
+Output
+```
+export MINIO_STORAGE_CLASS_STANDARD="EC:2"
+export MINIO_BROWSER="on"
+export MINIO_ROOT_USER="minio"
+export MINIO_KMS_KES_KEY_FILE=""
+export MINIO_KMS_KES_API_KEY="kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T"
+export MINIO_ROOT_PASSWORD="minio123"
+export MINIO_KMS_KES_CERT_FILE=""
+```
+
+#### Create a bucket, KMS Key and successfully upload data using encryption
+<img width="1248" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/17a2ce9a-268c-444b-a3be-c8bb3e24a85e">
+<img width="277" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/019b23b4-4d93-4ea2-81c5-a78c2708f9d7">
+
 
 ***
 
