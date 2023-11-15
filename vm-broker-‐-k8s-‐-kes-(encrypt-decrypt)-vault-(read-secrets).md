@@ -97,7 +97,7 @@ export KES_CLIENT_CERT=/tmp/public.crt
 export KES_CLIENT_KEY=/tmp/private.key
 ```
 
-Generate a new data encryption key. Why?
+Generate a new data encryption key.
 ```
 ./kes key dek vault-1 -k
 ```
@@ -107,7 +107,41 @@ plaintext:  HnlwnC/U7weiOqo0+JFkCSISMpH9+2nRCuAD5Nd5Lm4=
 ciphertext: laZBRVMyNTbZIGIzOWY3NjAxZTRjMzY1MDY4ZjA4ZmNmMWM2ZTc0MjhmxBBM/n/j0CQk3JXQxiw1YkigxAzKBZwWk86Km8J0o8PEMB9aBUr+cdoDDh2H8MHgiEQmGXTRaNi4PEojOmlpg+n6waL4VW3wtE8ecGkXxpzZLg==
 ```
 
-Encrypt
+Show that the data encryption key can be re-obtained from its ciphertext using KES
+```
+kubectl exec -it myminio-kes-0 -n tenant-kms-encrypted -- /bin/sh
+echo "LS0tLS1CRUdJTiBQUklWQVRFIEtFWS0tLS0tCk1DNENBUUF3QlFZREsyVndCQ0lFSUFyK2xrMXcwczJlR0JnbVVYTzIvVWhkL3haL25LcTlBNXRUcSt2K1VLbE0KLS0tLS1FTkQgUFJJVkFURSBLRVktLS0tLQo=" | base64 -d> /tmp/private.key
+echo "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ3akNDQVhTZ0F3SUJBZ0lRVlFlQWNMSU1adElFVysrbzh3QXhBREFGQmdNclpYQXdOekUxTURNR0ExVUUKQXhNc2JXbHVhVzh1ZEdWdVlXNTBMV3R0Y3kxbGJtTnllWEIwWldRdWMzWmpMbU5zZFhOMFpYSXViRzlqWVd3dwpIaGNOTWpNeE1URTBNVFl4TmpJMVdoY05NalF4TVRFek1UWXhOakkxV2pBM01UVXdNd1lEVlFRREV5eHRhVzVwCmJ5NTBaVzVoYm5RdGEyMXpMV1Z1WTNKNWNIUmxaQzV6ZG1NdVkyeDFjM1JsY2k1c2IyTmhiREFxTUFVR0F5dGwKY0FNaEFCa3FwQkJKVlA3aWZteTJNaDdBTzM3elEwTzVXWThEWmNWRDhWUEdPYzlYbzRHVk1JR1NNQTRHQTFVZApEd0VCL3dRRUF3SUhnREFkQmdOVkhTVUVGakFVQmdnckJnRUZCUWNEQVFZSUt3WUJCUVVIQXdJd0RBWURWUjBUCkFRSC9CQUl3QURCVEJnTlZIUkVFVERCS2draHRlVzFwYm1sdkxYQnZiMnd0TUMxN01DNHVMak45TG0xNWJXbHUKYVc4dGFHd3VkR1Z1WVc1MExXdHRjeTFsYm1OeWVYQjBaV1F1YzNaakxtTnNkWE4wWlhJdWJHOWpZV3d3QlFZRApLMlZ3QTBFQXVKQUhiaWx3OEx3MkRKVWhJcW5TZ21iK2IyOHNJM0tweXNhZ3BsU0FMSnVPTVF0YlluWjhXa2l6Cnlxa29QNG5PY29LeVUzRDhISWcrQlg5Q3Q4YlVEdz09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K" | base64 -d > /tmp/public.crt
+export KES_SERVER=https://127.0.0.1:7373
+export KES_CLIENT_CERT=/tmp/public.crt
+export KES_CLIENT_KEY=/tmp/private.key
+./kes key decrypt vault-1 "laZBRVMyNTbZIGIzOWY3NjAxZTRjMzY1MDY4ZjA4ZmNmMWM2ZTc0MjhmxBBM/n/j0CQk3JXQxiw1YkigxAzKBZwWk86Km8J0o8PEMB9aBUr+cdoDDh2H8MHgiEQmGXTRaNi4PEojOmlpg+n6waL4VW3wtE8ecGkXxpzZLg==" -k 
+```
+Output
+```
+plaintext: HnlwnC/U7weiOqo0+JFkCSISMpH9+2nRCuAD5Nd5Lm4=
+```
+
+Import kes key. No its very odd to first create a key (a random one that KES picks), then generate a data encryption key, and finally import that into KES.
+There is no point in doing this.
+Use plaintext key to encrypt a large file >32KB
+```
+ssh -p 20050 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+kubectl exec -it ubuntu -- /bin/bash
+curl -o /tmp/shakespeare.txt https://ocw.mit.edu/ans7870/6/6.006/s08/lecturenotes/files/t8.shakespeare.txt
+
+GPG
+gpg --no-symkey-cache --output /tmp/shakespeare.enc --symmetric --cipher-algo AES256 /tmp/shakespeare.txt
+# Input "HnlwnC/U7weiOqo0+JFkCSISMpH9+2nRCuAD5Nd5Lm4="
+gpg --no-symkey-cache --output /tmp/shakespeare.dec --decrypt /tmp/shakespeare.enc
+
+OpenSSL
+openssl enc -aes-256-cbc -in /tmp/shakespeare.txt -out /tmp/shakespeare.enc
+# Input "HnlwnC/U7weiOqo0+JFkCSISMpH9+2nRCuAD5Nd5Lm4="
+openssl enc -d -aes-256-cbc -in /tmp/shakespeare.enc -out /tmp/shakespeare.dec
+```
+
+Encrypt - Small files
 ```
 ./kes key encrypt vault-1 "minio vault demo on vm broker" -k
 ```
@@ -123,7 +157,7 @@ Output
 ciphertext: laZBRVMyNTbZIGIzOWY3NjAxZTRjMzY1MDY4ZjA4ZmNmMWM2ZTc0MjhmxBDAxcQfwSQScUU2TuwOT27WxAzq+0mEriHZmALr4OHEMkPP0yoOCu6kBjwSviNgsnrrgr9SoHo8S0Kq0xT2VFT94sZz+EhemLVruu0vzJ7TDU+O
 ```
 
-Decrypt - KES
+Decrypt - KES - Small files
 ```
 CIPHERTEXT="laZBRVMyNTbZIGIzOWY3NjAxZTRjMzY1MDY4ZjA4ZmNmMWM2ZTc0MjhmxBDQxzbDtfhgdDcRwhtF9ACixAzkmisBdYdJvCjtU43ELZ6DtxLPd3+YauUt+uy9c2jksnhhGZpIZEXvyCZiUl2K00p7IFe+SMZdcFizkw=="
 ./kes key decrypt vault-1 "$CIPHERTEXT" -k 
