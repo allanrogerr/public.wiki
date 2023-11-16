@@ -97,10 +97,10 @@ stringData:
     version: v1
     address: :7373
     admin:
-      identity: ${MINIO_KES_IDENTITY} # Effectively disabled since no root identity necessary.
+      identity: ${MINIO_KES_IDENTITY}
     tls:
-      key: /tmp/kes/server.key   # Path to the TLS private key
-      cert: /tmp/kes/server.crt # Path to the TLS certificate
+      key: /tmp/kes/server.key
+      cert: /tmp/kes/server.crt
       proxy:
         identities: []
         header:
@@ -126,15 +126,15 @@ stringData:
     keystore:
       vault:
         version: "v1"
-        endpoint: "http://vault.default.svc.cluster.local:8200" # The Vault endpoint
-        namespace: "" # An optional Vault namespace. See: https://www.vaultproject.io/docs/enterprise/namespaces/index.html
-        prefix: "my-minio"    # An optional K/V prefix. The server will store keys under this prefix.
-        approle:    # AppRole credentials. See: https://www.vaultproject.io/docs/auth/approle.html
-          id: "99366a8e-b81b-b7b5-fc50-b3edacf674f9"      # Your AppRole Role ID
-          secret: "c82e62b8-bbb0-957a-2cdd-a7af9b4cd29c"  # Your AppRole Secret ID
-          retry: 15s  # Duration until the server tries to re-authenticate after connection loss.
-        status:     # Vault status configuration. The server will periodically reach out to Vault to check its status.
-          ping: 10s   # Duration until the server checks Vault's status again.
+        endpoint: "http://vault.default.svc.cluster.local:8200"
+        namespace: ""
+        prefix: "my-minio"
+        approle:
+          id: "99366a8e-b81b-b7b5-fc50-b3edacf674f9"
+          secret: "c82e62b8-bbb0-957a-2cdd-a7af9b4cd29c"
+          retry: 15s
+        status:
+          ping: 10s
 ```
 
 #### Alter the `kustomize` command to use the new `config.yaml`
