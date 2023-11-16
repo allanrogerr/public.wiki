@@ -46,6 +46,7 @@ Output
 NAME                     READY   STATUS    RESTARTS   AGE
 vault-544b87497f-qqtdr   1/1     Running   0          40s
 ```
+```
 kubectl exec -it vault-544b87497f-qqtdr -n default -- /bin/sh
 ```
 Setup
