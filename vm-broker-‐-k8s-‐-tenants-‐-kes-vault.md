@@ -116,7 +116,6 @@ stringData:
         - /v1/key/list/*
         - /v1/status
         identities:
-         # - ${MINIO_KES_IDENTITY}
     cache:
       expiry:
         any: 5m0s
@@ -125,10 +124,6 @@ stringData:
       error: on
       audit: off
     keystore:
-      ## KES configured with fs (File System mode) doesnt work in Kubernetes environments and it's not recommended
-      ## use a real KMS
-      # fs:
-      #   path: "./keys" # Path to directory. Keys will be stored as files. Not Recommended for Production.
       vault:
         version: "v1"
         endpoint: "http://vault.default.svc.cluster.local:8200" # The Vault endpoint
@@ -138,10 +133,6 @@ stringData:
           id: "99366a8e-b81b-b7b5-fc50-b3edacf674f9"      # Your AppRole Role ID
           secret: "c82e62b8-bbb0-957a-2cdd-a7af9b4cd29c"  # Your AppRole Secret ID
           retry: 15s  # Duration until the server tries to re-authenticate after connection loss.
-        #tls:        # The Vault client TLS configuration for mTLS authentication and certificate verification
-          #key: ""     # Path to the TLS client private key for mTLS authentication to Vault
-          #cert: ""    # Path to the TLS client certificate for mTLS authentication to Vault
-          #ca: ""      # Path to one or multiple PEM root CA certificates
         status:     # Vault status configuration. The server will periodically reach out to Vault to check its status.
           ping: 10s   # Duration until the server checks Vault's status again.
 ```
