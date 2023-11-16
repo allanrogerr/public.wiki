@@ -19,6 +19,12 @@ kubectl logs -l app=vault
 ```
 Output
 ```
+WARNING! dev mode is enabled! In this mode, Vault runs entirely in-memory
+and starts unsealed with a single unseal key. The root token is already
+authenticated to the CLI, so you can immediately begin using Vault.
+
+You may need to set the following environment variables:
+
     $ export VAULT_ADDR='http://0.0.0.0:8200'
 
 The unseal key and root token are displayed below in case you want to
@@ -69,8 +75,8 @@ vault write -f auth/approle/role/kes-role/secret-id
 ###
 Key                   Value
 ---                   -----
-secret_id             61840947-fc1c-16d3-0c9f-0cc45512a3be
-secret_id_accessor    1fa1a231-a377-8db7-3ad7-22b1f0f8fa50
+secret_id             c82e62b8-bbb0-957a-2cdd-a7af9b4cd29c
+secret_id_accessor    735050b5-1276-17c1-412d-1cafc44cfe82
 secret_id_num_uses    0
 secret_id_ttl         0s
 ###
@@ -130,7 +136,7 @@ stringData:
         prefix: "my-minio"    # An optional K/V prefix. The server will store keys under this prefix.
         approle:    # AppRole credentials. See: https://www.vaultproject.io/docs/auth/approle.html
           id: "99366a8e-b81b-b7b5-fc50-b3edacf674f9"      # Your AppRole Role ID
-          secret: "61840947-fc1c-16d3-0c9f-0cc45512a3be"  # Your AppRole Secret ID
+          secret: "c82e62b8-bbb0-957a-2cdd-a7af9b4cd29c"  # Your AppRole Secret ID
           retry: 15s  # Duration until the server tries to re-authenticate after connection loss.
         #tls:        # The Vault client TLS configuration for mTLS authentication and certificate verification
           #key: ""     # Path to the TLS client private key for mTLS authentication to Vault
@@ -138,39 +144,6 @@ stringData:
           #ca: ""      # Path to one or multiple PEM root CA certificates
         status:     # Vault status configuration. The server will periodically reach out to Vault to check its status.
           ping: 10s   # Duration until the server checks Vault's status again.
-      # aws:
-      #   # The AWS SecretsManager key store. The server will store
-      #   # secret keys at the AWS SecretsManager encrypted with
-      #   # AWS-KMS. See: https://aws.amazon.com/secrets-manager
-      #   secretsmanager:
-      #     endpoint: ""   # The AWS SecretsManager endpoint      - e.g.: secretsmanager.us-east-2.amazonaws.com
-      #     region: ""     # The AWS region of the SecretsManager - e.g.: us-east-2
-      #     kmskey: ""     # The AWS-KMS key ID used to en/decrypt secrets at the SecretsManager. By default (if not set) the default AWS-KMS key will be used.
-      #     credentials:   # The AWS credentials for accessing secrets at the AWS SecretsManager.
-      #       accesskey: ""  # Your AWS Access Key
-      #       secretkey: ""  # Your AWS Secret Key
-      #       token: ""      # Your AWS session token (usually optional)
-      # gcp:
-      #   secretmanager:
-      #     # The project ID is a unique, user-assigned ID that can be used by Google APIs.
-      #     # The project ID must be a unique string of 6 to 30 lowercase letters, digits, or hyphens.
-      #     # It must start with a letter, and cannot have a trailing hyphen.
-      #     # See: https://cloud.google.com/resource-manager/docs/creating-managing-projects#before_you_begin
-      #     project_id: <PROJECT_ID>
-      #     # An optional GCP SecretManager endpoint. If not set, defaults to: secretmanager.googleapis.com:443
-      #     endpoint: ""
-      #     # An optional list of GCP OAuth2 scopes. For a list of GCP scopes refer to: https://developers.google.com/identity/protocols/oauth2/scopes
-      #     # If not set, the GCP default scopes are used.
-      #     scopes: 
-      #     - "https://www.googleapis.com/auth/cloud-platform"
-      #     # The credentials for your GCP service account. If running inside GCP (app engine) the credentials
-      #     # can be empty and will be fetched from the app engine environment automatically.
-      #     credentials:
-      #       client_email:   "" # The service account email                          - e.g. <account>@<project-ID>.iam.gserviceaccount.com
-      #       client_id:      "" # The service account client ID                      - e.g. 113491952745362495489"
-      #       private_key_id: "" # The service account private key                    - e.g. 381514ebd3cf45a64ca8adc561f0ce28fca5ec06
-      #       private_key:    ""
-      #     ## KES configured with fs (File System mode) doesnt work in Kubernetes environments and it's not recommended
 ```
 
 #### Alter the `kustomize` command to use the new `config.yaml`
@@ -247,27 +220,27 @@ Output
 ```
 Your API key:
 
-   kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T
+   kes:v1:ABEeVWZshnKsxaUx+H3lSYCOKZDh63AazG1rhQGnG3BQ
 
 This is the only time it is shown. Keep it secret and secure!
 
 Your Identity:
 
-   0e1dc20b0b496c8c795fe48301778a9a3fe9f46de05f998f77d18adf428e144f
+   c5eb01c9a4f9c4ef2fba7653cd98ff4d928bc48ec71ad7356fd39711fbed74b9
 
 The identity is not a secret. It can be shared. Any peer
 needs this identity in order to verify your API key.
 
 The identity can be computed again via:
 
-    kes identity of kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T
+    kes identity of kes:v1:ABEeVWZshnKsxaUx+H3lSYCOKZDh63AazG1rhQGnG3BQ
 ```
 
 #### Add identity as admin of kes config.yaml
 ```
 vi ~/github/operator/examples/kustomization/tenant-kes-encryption/kes-configuration-secret-demo.yaml
 ```
-Change `.admin.identity` to `0e1dc20b0b496c8c795fe48301778a9a3fe9f46de05f998f77d18adf428e144f`
+Change `.admin.identity` to `c5eb01c9a4f9c4ef2fba7653cd98ff4d928bc48ec71ad7356fd39711fbed74b9`
 Comment the following to demonstrate the API key is being used `.policy.my-policy.allow.identities.${MINIO_KES_IDENTITY}`
 <img width="731" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/fac46e72-803e-4486-bddd-1b6b37d5dbad">
 
@@ -278,11 +251,16 @@ kubectl -n tenant-kms-encrypted delete statefulset/myminio-pool-0
 kubectl -n tenant-kms-encrypted delete statefulset/myminio-kes
 ```
 
-#### In tenant UI, add the following. Save and restart the tenant
+#### In tenant UI https://kes-k8s-minio.lab.min.dev:30043/, add the following. Save and restart the tenant
 ```
-MINIO_KMS_KES_API_KEY="kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T"
+MINIO_KMS_KES_API_KEY="kes:v1:ABEeVWZshnKsxaUx+H3lSYCOKZDh63AazG1rhQGnG3BQ"
 MINIO_KMS_KES_CERT_FILE=""
 MINIO_KMS_KES_KEY_FILE=""
+```
+```
+kubectl patch tenant -n tenant-kms-encrypted myminio --type='merge' -p  '{"spec":{"pools":[{"name": "pool-0", "servers": 4, "volumesPerServer": 1, "volumeClaimTemplate": {"apiVersion": "v1", "metadata": {"name": "data"}, "spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": "1Gi"}}, "storageClassName": "local-path"}}}]}}'
+kubectl -n tenant-kms-encrypted delete statefulset/myminio-pool-0
+kubectl -n tenant-kms-encrypted delete statefulset/myminio-kes
 ```
 <img width="956" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b3740fb0-1d3b-4c0a-9307-0588157f0ed4">
 
@@ -292,13 +270,13 @@ kubectl -n tenant-kms-encrypted get secret/storage-configuration -o json | jq '.
 ```
 Output
 ```
-export MINIO_STORAGE_CLASS_STANDARD="EC:2"
-export MINIO_BROWSER="on"
 export MINIO_ROOT_USER="minio"
-export MINIO_KMS_KES_KEY_FILE=""
-export MINIO_KMS_KES_API_KEY="kes:v1:ALKGFquybtbl4nCykQJrTLaOZxWS3n7Xv7tdwM3U6V9T"
+export MINIO_KMS_KES_API_KEY="kes:v1:ABEeVWZshnKsxaUx+H3lSYCOKZDh63AazG1rhQGnG3BQ"
 export MINIO_ROOT_PASSWORD="minio123"
 export MINIO_KMS_KES_CERT_FILE=""
+export MINIO_STORAGE_CLASS_STANDARD="EC:2"
+export MINIO_BROWSER="on"
+export MINIO_KMS_KES_KEY_FILE=""
 ```
 
 #### Create a bucket, KMS Key and successfully upload data using encryption
