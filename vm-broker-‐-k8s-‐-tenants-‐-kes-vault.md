@@ -24,8 +24,8 @@ Output
 The unseal key and root token are displayed below in case you want to
 seal/unseal the Vault or re-authenticate.
 
-Unseal Key: VFaaneAL6+dpXXOmWw/KPQfsWJDBtAWY3X7k5NWUwi0=
-Root Token: hvs.FlUxgPci96dRsZ1MM3wGmsKu
+Unseal Key: KlD6iy45uXgsEPQqRmSU1Iz6BunB3EUbmJpHy1RU32o=
+Root Token: hvs.GlN4J7anzB8YsKIfrChxIIN5
 
 Development mode should NOT be used in production installations!
 ```
@@ -33,15 +33,22 @@ Development mode should NOT be used in production installations!
 #### Setup vault pod - inspired by https://github.com/minio/operator/blob/master/docs/examples.md
 Access
 ```
-kubectl exec -it vault-544b87497f-rnk57 -n default -- /bin/bash
+kubectl -n default get pods
+```
+Output
+```
+NAME                     READY   STATUS    RESTARTS   AGE
+vault-544b87497f-qqtdr   1/1     Running   0          40s
+```
+kubectl exec -it vault-544b87497f-qqtdr -n default -- /bin/sh
 ```
 Setup
 ```
 / #
 export VAULT_ADDR=http://localhost:8200
-export VAULT_TOKEN=hvs.FlUxgPci96dRsZ1MM3wGmsKu
+export VAULT_TOKEN=hvs.GlN4J7anzB8YsKIfrChxIIN5
 vault auth enable approle
-vault secrets enable -version=1 -path="kv"
+vault secrets enable -version=1 kv
 vault secrets list
 vi kes-policy.hcl
 ###
@@ -56,14 +63,14 @@ vault read auth/approle/role/kes-role/role-id
 ###
 Key        Value
 ---        -----
-role_id    ad119367-50f4-30a3-3e1b-67be2297d9d4
+role_id    99366a8e-b81b-b7b5-fc50-b3edacf674f9
 ###
 vault write -f auth/approle/role/kes-role/secret-id
 ###
 Key                   Value
 ---                   -----
-secret_id             82ef311b-f270-aac3-aaac-ae62cb044119
-secret_id_accessor    ec0f523c-a459-0683-62b5-d5ab5423d12a
+secret_id             61840947-fc1c-16d3-0c9f-0cc45512a3be
+secret_id_accessor    1fa1a231-a377-8db7-3ad7-22b1f0f8fa50
 secret_id_num_uses    0
 secret_id_ttl         0s
 ###
@@ -84,7 +91,7 @@ stringData:
     version: v1
     address: :7373
     admin:
-      identity: _ # Effectively disabled since no root identity necessary.
+      identity: ${MINIO_KES_IDENTITY} # Effectively disabled since no root identity necessary.
     tls:
       key: /tmp/kes/server.key   # Path to the TLS private key
       cert: /tmp/kes/server.crt # Path to the TLS certificate
@@ -103,7 +110,7 @@ stringData:
         - /v1/key/list/*
         - /v1/status
         identities:
-          - ${MINIO_KES_IDENTITY}
+         # - ${MINIO_KES_IDENTITY}
     cache:
       expiry:
         any: 5m0s
@@ -122,8 +129,8 @@ stringData:
         namespace: "" # An optional Vault namespace. See: https://www.vaultproject.io/docs/enterprise/namespaces/index.html
         prefix: "my-minio"    # An optional K/V prefix. The server will store keys under this prefix.
         approle:    # AppRole credentials. See: https://www.vaultproject.io/docs/auth/approle.html
-          id: "ad119367-50f4-30a3-3e1b-67be2297d9d4"      # Your AppRole Role ID
-          secret: "82ef311b-f270-aac3-aaac-ae62cb044119"  # Your AppRole Secret ID
+          id: "99366a8e-b81b-b7b5-fc50-b3edacf674f9"      # Your AppRole Role ID
+          secret: "61840947-fc1c-16d3-0c9f-0cc45512a3be"  # Your AppRole Secret ID
           retry: 15s  # Duration until the server tries to re-authenticate after connection loss.
         #tls:        # The Vault client TLS configuration for mTLS authentication and certificate verification
           #key: ""     # Path to the TLS client private key for mTLS authentication to Vault
