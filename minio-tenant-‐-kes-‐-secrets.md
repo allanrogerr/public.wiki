@@ -2,7 +2,7 @@
 ### 1 `<tenant>-kes-tls`
 * contains KES server public certificate and private key
 * used in KES server configuration yaml
-* helps client(minio) know the kes server (CAs/kes.crt)
+* helps client(minio) know the kes server (CAs/kes.crt) and avoid _x509: certificate signed by unknown authority_
 
 #### Mount A 
 * on `<tenant>-kes-<number>` in container `minio`
