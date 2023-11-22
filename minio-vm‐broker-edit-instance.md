@@ -1,6 +1,6 @@
 ### Once logged in navigate to Instances
 
-Create an instance for testing. See https://github.com/allanrogerr/public/wiki/minio-%E2%80%90-vm%E2%80%90broker-%E2%80%90-create-instance
+Create an instance for testing. See https://github.com/allanrogerr/public/wiki/minio-vm%E2%80%90broker-create-instance
 
 ***
 
