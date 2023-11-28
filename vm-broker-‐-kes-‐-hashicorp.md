@@ -131,13 +131,13 @@ vault operator init
 ```
 Output
 ```
-Unseal Key 1: BRQIARcQ8h9VR+0Mun8yoXMvTPJDaOMdudG5GMXSyH0U
-Unseal Key 2: DK+e/ZPyvvlpUmTqUPYNOgC/hbVBzbBPNEOz2KmKWDck
-Unseal Key 3: k0N1bdE4AxvpPBl+2s0dmrK5dMh+B2ZB73OEwgDkM/8/
-Unseal Key 4: rqlTrr3pqLIXJYCVzUyxS3i+LcFV5uDcfmSqpGVZO/M2
-Unseal Key 5: Pt7Lkm6KFiq5CNq3PS6uqerEqiOGAiRp5ls2QOyfWjOs
+Unseal Key 1: ...
+Unseal Key 2: ...
+Unseal Key 3: ...
+Unseal Key 4: ...
+Unseal Key 5: ...
 
-Initial Root Token: hvs.jfKykz827k4OG5c8EqnmaftE
+Initial Root Token: hvs....
 
 Vault initialized with 5 key shares and a key threshold of 3. Please securely
 distribute the key shares printed above. When the Vault is re-sealed,
@@ -153,15 +153,15 @@ existing unseal keys shares. See "vault operator rekey" for more information.
 
 #### Set VAULT_TOKEN
 ```
-export VAULT_TOKEN=hvs.jfKykz827k4OG5c8EqnmaftE
+export VAULT_TOKEN=hvs....
 ```
 
 #### Unseal Vault Server
 ```
 vault status
-vault operator unseal BRQIARcQ8h9VR+0Mun8yoXMvTPJDaOMdudG5GMXSyH0U
-vault operator unseal DK+e/ZPyvvlpUmTqUPYNOgC/hbVBzbBPNEOz2KmKWDck
-vault operator unseal k0N1bdE4AxvpPBl+2s0dmrK5dMh+B2ZB73OEwgDkM/8/
+vault operator unseal ...
+vault operator unseal ...
+vault operator unseal ...
 vault status
 ```
 
