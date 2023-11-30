@@ -12,6 +12,13 @@ ssh-keygen -f ~/.ssh/id-ecdsa -t ecdsa -b 521 -P ""
 ```
 
 
+#### On `ansible-allan`, install ansible
+sudo apt update
+sudo apt install software-properties-common -y
+sudo add-apt-repository --yes --update ppa:ansible/ansible
+sudo apt install ansible -y
+
+
 #### Extract the public key and store on your local machine as e.g. `ansible-demo.pub`. This will subsequently be added to the other machines to allow ansible to access them.
 ```
 cat ~/.ssh/id-ecdsa.pub 
