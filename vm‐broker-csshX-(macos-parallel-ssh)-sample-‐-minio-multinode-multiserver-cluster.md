@@ -37,7 +37,7 @@ Using vm-broker spinup multiple instances on the same node. Add your public key 
 
 
 #### Copy
-Copy script to instances
+Copy script to instances: https://github.com/allanrogerr/public/blob/main/minio/supporting-scripts/multi-node.sh
 ```
 chmod +x multi-node.sh
 scp -P 20090 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off" multi-node.sh ubuntu@65.49.37.23:/home/ubuntu/multi-node.sh
