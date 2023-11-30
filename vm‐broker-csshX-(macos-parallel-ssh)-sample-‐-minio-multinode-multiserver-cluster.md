@@ -47,7 +47,7 @@ scp -P 20064 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "Stri
 ```
 
 
-#### Create a csshX command. Run from the macos terminal
+#### Create a csshX command. 
 Similar to the following, using the instances' details
 ```
 csshX \
@@ -57,6 +57,11 @@ ubuntu@65.49.37.23:20015 \
 ubuntu@65.49.37.23:20064
 ```
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/21ff0b98-55a3-40ff-b1cc-06866fefbca5">
+
+#### Run from the macos terminal
+```
+./multi-node.sh https minio-demo lab.min.dev minio-demo4.lab.min.dev,minio-demo5.lab.min.dev,minio-demo6.lab.min.dev,minio-demo7.lab.min.dev 4 4
+```
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/114cdbe7-c741-4600-9aa7-7e66117de6a6">
 
 
