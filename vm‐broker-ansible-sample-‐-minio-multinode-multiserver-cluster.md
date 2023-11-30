@@ -25,7 +25,7 @@ cat ~/.ssh/id-ecdsa.pub
 ```
 
 
-#### On your local machine, and using vm-broker (https://vm.k1.min.dev/instances/) spin up several instances. 
+#### On your local machine, and using vm-broker (https://vm.k1.min.dev/instances/) spin up several instances **on the same node**. 
 #### While creating them, grant them each the public key of the ansible instance.
 <img width="1727" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6acbd56a-60ef-4eba-b484-49f3886cbffc">
 <img width="1726" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/7a5802a9-3144-4c6a-af2f-2af8487885f3">
