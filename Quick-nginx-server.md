@@ -31,7 +31,7 @@ sudo nginx -t && sudo nginx -s reload
 ```
 
 #### Curl or navigate to the site:port indicated e.g. http://test-nginx-80.minio.training:10080
-If you can cURL but not navigate, then you may have to add the high port to your list of allowed ports e.g. in Firefox modify the following parameter `network.security.ports.banned.override` with `10080`
+If you can cURL but not navigate, then you may have to add the high port to your list of allowed ports e.g. in Firefox modify the following parameter `network.security.ports.banned.override` with `10080`. See https://support.mozilla.org/en-US/questions/1083282
 <img width="1091" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/494b930b-9e53-41f4-8e55-6981c1eb08ee">
 
 <img width="1119" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a762c0df-2330-4844-9a05-51035c42f96e">
