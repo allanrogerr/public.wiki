@@ -10,7 +10,10 @@ sudo apt install nginx
 
 
 ### Modify the default server port to one within the range of HTTP 10000-10099 e.g. 10080
-i.e. change
+```
+sudo vi /etc/nginx/sites-available/default
+```
+Then change
 ```
 listen 80 default_server;
 listen [::]:80 default_server;
