@@ -1,6 +1,7 @@
 Setup VNC Server on ubuntu
 #### Setup tools
 ```
+loginctl enable-linger ubuntu
 sudo apt update
 sudo apt install xfce4 xfce4-goodies -y
 sudo apt install tigervnc-standalone-server -y
