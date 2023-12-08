@@ -5,7 +5,7 @@
 2. Only the following port ranges are usable:
 * https: 443, 9000..9099, 30000..30099
 * http: 80, 10000..10099, 31000..31099
-* ssh/vnc: 20000..20099
+* ssh,vnc: 20000..20099
 
 Note: As seen above, nodeports for k8s on http/s can be taken from the range 30000..30099, 31000..31099
 
