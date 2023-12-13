@@ -12,7 +12,7 @@ ssh -p 20035 ubuntu@65.49.37.23 -o "ServerAliveInterval=5" -o "ServerAliveCountM
 ```
 sudo touch /dev/kmsg
 curl -sfL https://get.k3s.io | K3S_KUBECONFIG_MODE="644" sh -s - --snapshotter=fuse-overlayfs
-sudo journalctl -f -u k3s.service
+#sudo journalctl -f -u k3s.service
 sudo systemctl status k3s
 ```
 
