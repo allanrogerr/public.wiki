@@ -102,6 +102,12 @@ kubectl -n minio-operator port-forward svc/console 9043:9443
 ### Use jwt to access operator (see above `echo $SA_TOKEN`)
 https://kes-k8s-minio.lab.min.dev:9043/login
 
+### Install tenant
+kubectl delete ns tenant-ns
+kubectl create ns tenant-ns
+kubectl minio tenant create myminio --image localhost/minio/minio:noop --namespace tenant-ns --servers 1 --volumes 1 --capacity 1Gi
+kubectl patch service -n tenant-ns myminio-console -p '{"spec":{"type": "NodePort", "ports":[{"name": "https-console", "port": 9443, "protocol": "TCP", "targetPort": 9443, "nodePort": 30090}]}}'
+
 
 ### Notes
 #### KES
