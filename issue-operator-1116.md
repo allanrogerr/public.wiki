@@ -199,6 +199,7 @@ POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY
 ```
 
 Console screenshot
+
 <img width="924" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/21f8bebd-6704-4430-83c8-f2b6990828c7">
 Truncated
 <img width="930" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/1659b1a5-63ee-4c73-8fcb-a639dc5951cc">
@@ -230,6 +231,7 @@ POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY
 ```
 
 Console screenshot
+
 <img width="925" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a5b65669-0244-481f-9569-87b579b5831e">
 <img width="928" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6b1922a5-b317-4cab-ab29-f4f95803d7c1">
 
@@ -303,12 +305,16 @@ kubectl create ns tenant-ns0
 ~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns0 --servers 1 --volumes 1 --capacity 1Gi --enable-host-sharing
 ~/operator/kubectl-minio/kubectl-minio tenant expand myminio --pool ss-1 --servers 1 --volumes 1 --capacity 1Gi --namespace tenant-ns0 --enable-host-sharing
 ```
+
 Output
 ```
 Expanding Tenant 'myminio/tenant-ns0' from 1.0 GiB to 2.0 GiB
 ```
+
+```
 ~/operator/kubectl-minio/kubectl-minio tenant info myminio
 ```
+
 Output
 ```
 Tenant 'myminio', Namespace 'tenant-ns0', Total capacity 2.0 GiB
@@ -347,6 +353,7 @@ kubectl create ns tenant-ns1
 Output
 ```
 Expanding Tenant 'myminio/tenant-ns1' from 16 GiB to 32 GiB
+```
 ```
 ~/operator/kubectl-minio/kubectl-minio tenant info myminio
 ```
@@ -390,6 +397,7 @@ Output
 ```
 Expanding Tenant 'myminio/tenant-ns2' from 16 GiB to 36 GiB
 ```
+```
 ~/operator/kubectl-minio/kubectl-minio tenant info myminio
 ```
 Output
@@ -430,6 +438,7 @@ kubectl create ns tenant-ns3
 Output
 ```
 Expanding Tenant 'myminio/tenant-ns3' from 16 GiB to 18 GiB
+```
 ```
 ~/operator/kubectl-minio/kubectl-minio tenant info myminio
 ```
@@ -528,6 +537,7 @@ Expose Minio Service: y
 ? Enable SFTP? [y/N] y█
 Disable Anti-Affinity (unsupported in production environment): y
 ```
+```
 ~/operator/kubectl-minio/kubectl-minio --namespace tenant-ns0 tenant info myminio
 ```
 Output
@@ -572,6 +582,7 @@ Disable TLS: y
 Expose Minio Service: y
 Expose Console Service: y
 ? Disable Anti-Affinity (unsupported in production environment)? [y/N] y█
+```
 ```
 ~/operator/kubectl-minio/kubectl-minio --namespace tenant-ns1 tenant info myminio
 ```
