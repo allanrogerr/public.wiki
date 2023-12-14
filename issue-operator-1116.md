@@ -508,3 +508,48 @@ Output
 ```
 Error: --volumes should be a multiple of --servers
 ```
+
+Test 20
+```
+kubectl delete ns tenant-ns0
+kubectl create ns tenant-ns0
+~/operator/kubectl-minio/kubectl-minio tenant create --interactive
+```
+Output
+```
+Tenant name: myminio
+Total of servers: 4
+? Define 'Total of volumes'? [y/N] y█
+✔ Namespace: tenant-ns0█
+Capacity: 8Gi
+Disable TLS: y
+Expose Minio Service: y
+? Expose Console Service? [y/N] y█
+? Enable SFTP? [y/N] y█
+Disable Anti-Affinity (unsupported in production environment): y
+```
+~/operator/kubectl-minio/kubectl-minio --namespace tenant-ns0 tenant info myminio
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns0', Total capacity 8.0 GiB
+
+Current status: Provisioning initial users
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 80)
+Console service: myminio-console/ClusterIP (port 9090)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	2                 	8      	1.0 GiB            	8.0 GiB 
+```
+
+Console screenshot
+
+<img width="925" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6a1f6415-edb2-4f6d-a2eb-06ec9c4c702c">
+<img width="933" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/0955a792-b2a5-434b-af3b-6926f05c861d">
+
+Cleanup
+
+```
+kubectl delete ns tenant-ns0
+```
