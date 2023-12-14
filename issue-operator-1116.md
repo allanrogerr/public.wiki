@@ -97,6 +97,7 @@ POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY
 ```
 Console screenshot
 <img width="924" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/945b93ee-49fb-4dc0-b145-41e3fb44a70c">
+<img width="933" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/47cdd968-3c91-441f-b1da-d03b719c44e5">
 
 
 Cleanup
@@ -111,6 +112,24 @@ kubectl delete ns tenant-ns1
 kubectl create ns tenant-ns1
 ~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns1 --servers 4 --volumes 8 --capacity 16Gi --enable-host-sharing
 ```
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns1', Total capacity 16 GiB
+
+Current status: Initialized
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 443)
+Console service: myminio-console/ClusterIP (port 9443)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	2                 	8      	2.0 GiB            	16 GiB  
+```
+Console screenshot
+<img width="931" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b10a373b-2d36-4864-ba8e-dae97dd21e5a">
+<img width="935" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/ba1db692-65d3-4894-94fd-378e22f2b2d2">
+
+
 Cleanup
 
 ```
