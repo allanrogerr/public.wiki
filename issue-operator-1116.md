@@ -553,3 +553,48 @@ Cleanup
 ```
 kubectl delete ns tenant-ns0
 ```
+
+Test 21
+```
+kubectl delete ns tenant-ns1
+kubectl create ns tenant-ns1
+~/operator/kubectl-minio/kubectl-minio tenant create --interactive
+```
+Output
+```
+Tenant name: myminio
+Total of servers: 4
+✗ Define 'Total of volumes': 
+Volumes per server: 2
+✔ Namespace: tenant-ns1█
+Capacity: 8Gi
+Disable TLS: y
+Expose Minio Service: y
+Expose Console Service: y
+? Disable Anti-Affinity (unsupported in production environment)? [y/N] y█
+```
+~/operator/kubectl-minio/kubectl-minio --namespace tenant-ns1 tenant info myminio
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns1', Total capacity 8.0 GiB
+
+Current status: Provisioning initial users
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 80)
+Console service: myminio-console/ClusterIP (port 9090)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	2                 	8      	1.0 GiB            	8.0 GiB 
+```
+
+Console screenshot
+
+<img width="928" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/59714fb2-f8fd-4b36-a6f5-baf1682bf070">
+<img width="931" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a20947b9-4d62-4017-acf3-d68399f0c611">
+
+Cleanup
+
+```
+kubectl delete ns tenant-ns1
+```
