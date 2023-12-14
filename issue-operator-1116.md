@@ -290,3 +290,221 @@ Output
 ```
 Error: --volumes should be a multiple of --servers
 ```
+
+
+### Test cases
+#### PASS EXPECTED
+
+
+Test 10
+```
+kubectl delete ns tenant-ns0
+kubectl create ns tenant-ns0
+~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns0 --servers 1 --volumes 1 --capacity 1Gi --enable-host-sharing
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --pool ss-1 --servers 1 --volumes 1 --capacity 1Gi --namespace tenant-ns0 --enable-host-sharing
+```
+Output
+```
+Expanding Tenant 'myminio/tenant-ns0' from 1.0 GiB to 2.0 GiB
+```
+~/operator/kubectl-minio/kubectl-minio tenant info myminio
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns0', Total capacity 2.0 GiB
+
+Current status: Provisioning MinIO Statefulset
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 443)
+Console service: myminio-console/ClusterIP (port 9443)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	1      	1                 	1      	1.0 GiB            	1.0 GiB 	
+1   	1      	1                 	1      	1.0 GiB            	1.0 GiB 
+```
+
+Console screenshot
+
+<img width="925" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/afda5340-020f-4257-b99e-b1c1bef2b910">
+<img width="931" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/29767b0f-fe0d-46c1-a8ba-85d6cdfe2057">
+
+
+Cleanup
+
+```
+kubectl delete ns tenant-ns0
+```
+
+
+Test 11
+```
+kubectl delete ns tenant-ns1
+kubectl create ns tenant-ns1
+~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns1 --servers 4 --volumes 8 --capacity 16Gi --enable-host-sharing
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --pool ss-1 --servers 4 --volumes 8 --capacity 16Gi --namespace tenant-ns1 --enable-host-sharing
+```
+
+Output
+```
+Expanding Tenant 'myminio/tenant-ns1' from 16 GiB to 32 GiB
+```
+~/operator/kubectl-minio/kubectl-minio tenant info myminio
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns2', Total capacity 36 GiB
+
+Current status: Provisioning initial users
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 443)
+Console service: myminio-console/ClusterIP (port 9443)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	1                 	4      	4.0 GiB            	16 GiB  	
+1   	4      	1                 	4      	5.0 GiB            	20 GiB 
+```
+
+Console screenshot
+
+<img width="922" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6d41f6b2-3914-4236-922f-5deefbf95ccb">
+<img width="930" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/0be8af00-6826-4dbf-bee5-d19c3176e7ec">
+
+
+Cleanup
+
+```
+kubectl delete ns tenant-ns1
+```
+
+
+Test 12
+
+```
+kubectl delete ns tenant-ns2
+kubectl create ns tenant-ns2
+~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns2 --servers 4 --volumes 4 --capacity 16Gi --enable-host-sharing 
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --pool ss-1 --servers 1 --volumes-per-server 1 --capacity 20Gi --namespace tenant-ns2 --enable-host-sharing
+```
+
+Output
+```
+Expanding Tenant 'myminio/tenant-ns2' from 16 GiB to 36 GiB
+```
+~/operator/kubectl-minio/kubectl-minio tenant info myminio
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns2', Total capacity 36 GiB
+
+Current status: Provisioning MinIO Headless Service
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 443)
+Console service: myminio-console/ClusterIP (port 9443)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	1                 	4      	4.0 GiB            	16 GiB  	
+1   	1      	1                 	1      	20 GiB             	20 GiB 
+```
+
+Console screenshot
+
+<img width="924" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/007f823f-dfde-40e4-a230-eecf012d50b2">
+<img width="930" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b4080764-a20b-4e55-8e05-9d833fadb1cb">
+
+
+Cleanup
+
+```
+kubectl delete ns tenant-ns2
+```
+
+
+Test 13
+```
+kubectl delete ns tenant-ns3
+kubectl create ns tenant-ns3
+~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns3 --servers 4 --volumes-per-server 2 --capacity 16Gi --enable-host-sharing 
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --pool ss-1 --servers 2 --volumes-per-server 4 --capacity 2Gi --namespace tenant-ns3 --enable-host-sharing
+```
+
+Output
+```
+Expanding Tenant 'myminio/tenant-ns3' from 16 GiB to 18 GiB
+```
+~/operator/kubectl-minio/kubectl-minio tenant info myminio
+```
+Output
+```
+Tenant 'myminio', Namespace 'tenant-ns3', Total capacity 18 GiB
+
+Current status: Waiting for MinIO TLS Certificate
+MinIO version: minio/minio:RELEASE.2023-11-15T20-43-25Z
+MinIO service: minio/ClusterIP (port 443)
+Console service: myminio-console/ClusterIP (port 9443)
+
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	2                 	8      	2.0 GiB            	16 GiB  	
+1   	2      	4                 	8      	256 MiB            	2.0 GiB 
+```
+
+Console screenshot
+
+<img width="925" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/0f7c81e5-f27f-4ded-9638-eca03f104ae0">
+<img width="931" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/9cbf256e-175c-49b4-83d5-421689515907">
+
+
+Cleanup
+
+```
+kubectl delete ns tenant-ns3
+```
+
+#### Fail EXPECTED
+
+Test 14
+```
+kubectl delete ns tenant-ns-fail
+kubectl create ns tenant-ns-fail
+~/operator/kubectl-minio/kubectl-minio tenant create myminio --namespace tenant-ns-fail --servers 4 --volumes-per-server 2 --capacity 16Gi --enable-host-sharing
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --namespace tenant-ns-fail --pool ss-1 --servers 1 --volumes 1 --capacity --enable-host-sharing
+```
+Output
+```
+Error: --capacity flag is incorrectly formatted. Use a suffix like 'T' or 'Ti' only
+```
+
+Test 16
+```
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --namespace tenant-ns-fail --pool ss-1 --servers 4 --volumes 8 --capacity -1Gi --enable-host-sharing
+```
+Output
+```
+Error: --capacity needs to be greater than zero
+```
+
+Test 17
+```
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --namespace tenant-ns-fail --pool ss-1 --servers 4 --volumes 8 --capacity 1 --enable-host-sharing
+```
+Output
+```
+Error: capacity per volume needs to be greater than zero
+```
+
+Test 18
+```
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --namespace tenant-ns-fail --pool ss-1 --servers 4 --volumes 8 --volumes-per-server 2 --capacity 16Gi --enable-host-sharing
+```
+Output
+```
+Error: only either --volumes or --volumes-per-server may be specified
+```
+
+Test 19
+```
+~/operator/kubectl-minio/kubectl-minio tenant expand myminio --namespace tenant-ns-fail --pool ss-1 --servers 4 --volumes 9 --capacity 16Gi --enable-host-sharing
+```
+Output
+```
+Error: --volumes should be a multiple of --servers
+```
