@@ -305,22 +305,24 @@ stringData:
         status:
           ping: 10s
         tls:
-          ca: "/tmp/kes/vault-ca.crt"
+          ca: "/tmp/kes/vault-crt.crt"
 EOF
 ```
 
 #### Create secret for /tmp/vault-ca.crt
 ```
 cat ${TMPDIR}/vault.ca | base64 -w0
-cat <<EOF > vault-ca.yml
+cat ${TMPDIR}/vault.crt | base64 -w0
+cat <<EOF > vault-ca-crt.yml
 apiVersion: v1
 kind: Secret
 type: Opaque
 metadata:
-  name: vault-ca
+  name: vault-ca-crt
   namespace: tenant-kms-encrypted
 data:
   vault-ca.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkakNDQVIyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQWpNU0V3SHdZRFZRUUREQmhyTTNNdGMyVnkKZG1WeUxXTmhRREUzTURJME56STBNalF3SGhjTk1qTXhNakV6TVRNd01ESTBXaGNOTXpNeE1qRXdNVE13TURJMApXakFqTVNFd0h3WURWUVFEREJock0zTXRjMlZ5ZG1WeUxXTmhRREUzTURJME56STBNalF3V1RBVEJnY3Foa2pPClBRSUJCZ2dxaGtqT1BRTUJCd05DQUFSMFpabW9Hc0RxbXJtUGxCekl4TUJpaExuL2srUG0rd1g5NHV2czVOUW8KbEt6emFjc2I5WlRQT05ESHpzRU9vd01zY05BYXFKSUZQNFBHWDM1Tk55cDRvMEl3UURBT0JnTlZIUThCQWY4RQpCQU1DQXFRd0R3WURWUjBUQVFIL0JBVXdBd0VCL3pBZEJnTlZIUTRFRmdRVUNZMFRTSkQ5WlVpc3hUVGRNT1F4CkR6MDA5K013Q2dZSUtvWkl6ajBFQXdJRFJ3QXdSQUlnRExnTWlyUjB0WVRZMzg1cG1PbCt3RFduSE5PTWhFOFUKaUk3dTFNc0VFd2NDSUhHL3l0U3FJTWRQc2ttMnhLcnkwVlowcHpUOGJiUDJ2WHo2eldjTEtwV1MKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+  vault-crt.crt: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURPVENDQXQ2Z0F3SUJBZ0lSQU1xdm9PMWRGOGwxbi85Mi9BUnhpRkl3Q2dZSUtvWkl6ajBFQXdJd0l6RWgKTUI4R0ExVUVBd3dZYXpOekxYTmxjblpsY2kxallVQXhOekF5TkRjeU5ESTBNQjRYRFRJek1USXhPREV6TVRVMQpNbG9YRFRJME1USXhOekV6TVRVMU1sb3dVVEVWTUJNR0ExVUVDaE1NYzNsemRHVnRPbTV2WkdWek1UZ3dOZ1lEClZRUUREQzl6ZVhOMFpXMDZibTlrWlRwMllYVnNkQzFwYm5SbGNtNWhiQzVvWVhOb2FXTnZjbkF0ZG1GMWJIUXUKYzNaak96Q0NBU0l3RFFZSktvWklodmNOQVFFQkJRQURnZ0VQQURDQ0FRb0NnZ0VCQUtmWEN5SU9JV2F5RUVvKwp4V2hoa1BPbm82YlNHN2xMNld0Y3lsdnczZTJNa3ovcWNhNEtrTmV6UUYvR1B4c1JqeEEwY0tlb1FKNThXT3F6Cnp0eFZiNWFjK1AxV3JmMFdLU1BHZmN0SUZySzJPaldvTmFVS1ZJQmliclNiaytXOTBuQW9IU08xUzVjcGJRRWUKZUs3dEsrd2tiS0s3YU5JUTF3N1hhZGVsVStZaXUzTmZLUFpkQ2F1THZyRjk5bkU5R3NvWG9zUFNtVlk4QlhrOApaTjRhWDZTQ1F3OFRrT3hveHRwU3JUQjVnZUdmWjd3T2NIRVczMG5BSERCQnMrV3F3OW5TalhTTjRhL2dTNHZ4ClBjYW96TGEzYjlFdDZlZEVmR3FmenVtUmdkaTVXT3kyY1dHb2R4SXlUWDh5TG8rTmgzME1BWUF2K1EyeEwwNDgKYVFpOWJiRUNBd0VBQWFPQitUQ0I5akFPQmdOVkhROEJBZjhFQkFNQ0JhQXdFd1lEVlIwbEJBd3dDZ1lJS3dZQgpCUVVIQXdFd0RBWURWUjBUQVFIL0JBSXdBREFmQmdOVkhTTUVHREFXZ0JRSmpSTklrUDFsU0t6Rk5OMHc1REVQClBUVDM0ekNCbndZRFZSMFJCSUdYTUlHVWdoQXFMblpoZFd4MExXbHVkR1Z5Ym1Gc2dpQXFMblpoZFd4MExXbHUKZEdWeWJtRnNMbWhoYzJocFkyOXljQzEyWVhWc2RJSWtLaTUyWVhWc2RDMXBiblJsY201aGJDNW9ZWE5vYVdOdgpjbkF0ZG1GMWJIUXVjM1pqZ2pJcUxuWmhkV3gwTFdsdWRHVnlibUZzTG1oaGMyaHBZMjl5Y0MxMllYVnNkQzV6CmRtTXVZMngxYzNSbGNpNXNiMk5oYkljRWZ3QUFBVEFLQmdncWhrak9QUVFEQWdOSkFEQkdBaUVBa3JjeTRmOVkKQWpnZEJwUlljYlI5Z05PUHJvR0FkSjZIMzNiNHlpd3JibndDSVFDQkNmZFRTZ3BHN01hTkpkUFRRNStJUFFxbQo5S1ZWblpsSXRXTEkxb0d1TXc9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
 EOF
 ```
 
@@ -329,7 +331,7 @@ EOF
 vi ~/github/operator/examples/kustomization/tenant-kes-encryption/tenant.yaml 
 #
 clientCertSecret:
-  name: vault-ca
+  name: vault-ca-crt
   type: Opaque
 #
 
@@ -354,7 +356,7 @@ sudo snap install kustomize
 kubectl delete namespace/tenant-kms-encrypted
 
 kustomize build ~/github/operator/examples/kustomization/tenant-kes-encryption | kubectl apply -f -
-kubectl --namespace tenant-kms-encrypted apply -f ./vault-ca.yml
+kubectl --namespace tenant-kms-encrypted apply -f ./vault-ca-crt.yml
 
 #### Tweak tenant size and storeclass/pvcs
 kubectl patch tenant -n tenant-kms-encrypted myminio --type='merge' -p  '{"spec":{"pools":[{"name": "pool-0", "servers": '4', "volumesPerServer": 1, "volumeClaimTemplate": {"apiVersion": "v1", "metadata": {"name": "data"}, "spec": {"accessModes": ["ReadWriteOnce"], "resources": {"requests": {"storage": "1Gi"}}, "storageClassName": "local-path"}}}]}}'
@@ -371,6 +373,7 @@ kubectl -n tenant-kms-encrypted logs pod/myminio-kes-1
 #### Test vault access from ubuntu debug pod
 ```
 cat ${TMPDIR}/vault.ca
+cat ${TMPDIR}/vault.crt
 #
 -----BEGIN CERTIFICATE-----
 MIIBdjCCAR2gAwIBAgIBADAKBggqhkjOPQQDAjAjMSEwHwYDVQQDDBhrM3Mtc2Vy
@@ -382,11 +385,33 @@ BAMCAqQwDwYDVR0TAQH/BAUwAwEB/zAdBgNVHQ4EFgQUCY0TSJD9ZUisxTTdMOQx
 Dz009+MwCgYIKoZIzj0EAwIDRwAwRAIgDLgMirR0tYTY385pmOl+wDWnHNOMhE8U
 iI7u1MsEEwcCIHG/ytSqIMdPskm2xKry0VZ0pzT8bbP2vXz6zWcLKpWS
 -----END CERTIFICATE-----
+
+-----BEGIN CERTIFICATE-----
+MIIDOTCCAt6gAwIBAgIRAMqvoO1dF8l1n/92/ARxiFIwCgYIKoZIzj0EAwIwIzEh
+MB8GA1UEAwwYazNzLXNlcnZlci1jYUAxNzAyNDcyNDI0MB4XDTIzMTIxODEzMTU1
+MloXDTI0MTIxNzEzMTU1MlowUTEVMBMGA1UEChMMc3lzdGVtOm5vZGVzMTgwNgYD
+VQQDDC9zeXN0ZW06bm9kZTp2YXVsdC1pbnRlcm5hbC5oYXNoaWNvcnAtdmF1bHQu
+c3ZjOzCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAKfXCyIOIWayEEo+
+xWhhkPOno6bSG7lL6Wtcylvw3e2Mkz/qca4KkNezQF/GPxsRjxA0cKeoQJ58WOqz
+ztxVb5ac+P1Wrf0WKSPGfctIFrK2OjWoNaUKVIBibrSbk+W90nAoHSO1S5cpbQEe
+eK7tK+wkbKK7aNIQ1w7XadelU+Yiu3NfKPZdCauLvrF99nE9GsoXosPSmVY8BXk8
+ZN4aX6SCQw8TkOxoxtpSrTB5geGfZ7wOcHEW30nAHDBBs+Wqw9nSjXSN4a/gS4vx
+PcaozLa3b9Et6edEfGqfzumRgdi5WOy2cWGodxIyTX8yLo+Nh30MAYAv+Q2xL048
+aQi9bbECAwEAAaOB+TCB9jAOBgNVHQ8BAf8EBAMCBaAwEwYDVR0lBAwwCgYIKwYB
+BQUHAwEwDAYDVR0TAQH/BAIwADAfBgNVHSMEGDAWgBQJjRNIkP1lSKzFNN0w5DEP
+PTT34zCBnwYDVR0RBIGXMIGUghAqLnZhdWx0LWludGVybmFsgiAqLnZhdWx0LWlu
+dGVybmFsLmhhc2hpY29ycC12YXVsdIIkKi52YXVsdC1pbnRlcm5hbC5oYXNoaWNv
+cnAtdmF1bHQuc3ZjgjIqLnZhdWx0LWludGVybmFsLmhhc2hpY29ycC12YXVsdC5z
+dmMuY2x1c3Rlci5sb2NhbIcEfwAAATAKBggqhkjOPQQDAgNJADBGAiEAkrcy4f9Y
+AjgdBpRYcbR9gNOProGAdJ6H33b4yiwrbnwCIQCBCfdTSgpG7MaNJdPTQ5+IPQqm
+9KVVnZlItWLI1oGuMw==
+-----END CERTIFICATE-----
 #
 kubectl --namespace default exec -it ubuntu -- /bin/bash
 apt-get install vim -y
 apt-get install build-essential -y
 vi ${TMPDIR}/vault.ca
+vi ${TMPDIR}/vault.crt
 curl     --request POST     --data '{"role_id":"4a7532a2-97c4-33da-1212-ed3f2011c3ae","secret_id":"6f3f65c5-b5a5-3a28-e991-48d41bb7ae79"}'     https://vault-0.vault-internal.hashicorp-vault.svc.cluster.local:8200/v1/auth/approle/login
 curl: (60) SSL certificate problem: unable to get local issuer certificate
 More details here: https://curl.se/docs/sslcerts.html
@@ -398,6 +423,10 @@ how to fix it, please visit the web page mentioned above.
 VERSUS
 
 curl     --request POST     --data '{"role_id":"4a7532a2-97c4-33da-1212-ed3f2011c3ae","secret_id":"6f3f65c5-b5a5-3a28-e991-48d41bb7ae79"}'     https://vault-0.vault-internal.hashicorp-vault.svc.cluster.local:8200/v1/auth/approle/login --cacert /tmp/vault.ca
+
+OR
+
+curl     --request POST     --data '{"role_id":"4a7532a2-97c4-33da-1212-ed3f2011c3ae","secret_id":"6f3f65c5-b5a5-3a28-e991-48d41bb7ae79"}'     https://vault-0.vault-internal.hashicorp-vault.svc.cluster.local:8200/v1/auth/approle/login --cacert /tmp/vault.crt
 exit
 ```
 
