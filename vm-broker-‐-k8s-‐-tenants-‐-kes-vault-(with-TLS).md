@@ -79,6 +79,7 @@ openssl req -new \
 ```
 
 ### Create the certificate
+```
 kubectl get serviceaccount
 kubectl delete secret/service-account-vault
 cat <<EOF >${TMPDIR}/service-account-token.yaml
