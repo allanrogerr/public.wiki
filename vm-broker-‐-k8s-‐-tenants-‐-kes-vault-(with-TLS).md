@@ -119,12 +119,13 @@ kubectl get csr ${CSR_NAME}
 ```
 
 #### Retrieve the certificate. Write the certificate out to a file.
+```
 serverCert=$(kubectl get csr ${CSR_NAME} -o jsonpath='{.status.certificate}')
 echo "${serverCert}" | openssl base64 -d -A -out ${TMPDIR}/vault.crt
 kubectl get secret \
   -o jsonpath="{.items[?(@.type==\"kubernetes.io/service-account-token\")].data['ca\.crt']}" \
   | base64 --decode > ${TMPDIR}/vault.ca
-````
+```
 
 #### Retrieve Kubernetes CA. Store the key, cert, and Kubernetes CA into Kubernetes secrets.
 ```
