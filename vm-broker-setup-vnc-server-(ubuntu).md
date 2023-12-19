@@ -67,3 +67,10 @@ server {
   proxy_pass perforce-bijan-vnc;
 }
 ```
+
+To reset
+```
+rm -rf /home/allan/.Xauthority-*
+ps -ef | grep vnc .. kill
+then restart `vncserver`
+```
