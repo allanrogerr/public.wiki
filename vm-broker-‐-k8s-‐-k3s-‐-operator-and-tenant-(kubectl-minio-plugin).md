@@ -61,7 +61,7 @@ kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "https","port": 9443,"protocol": "TCP","nodePort":30043}],"type": "NodePort"}}'
 ```
 
-#### Fix various bugs
+#### OPTIONAL: Fix various bugs
 Can only do `Serving operator at http://[::]:9090` i.e TLS cannot be enabled
 ```
 kubectl patch deployment -n minio-operator console -p '{"spec":{"template":{"spec":{"volumes":[{"name": "tls-certificates", "projected": {"sources": [{"secret": {"name": "console-tls"}}]}}]}}}}'
