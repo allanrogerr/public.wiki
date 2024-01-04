@@ -93,11 +93,12 @@ kubectl get storageclass
 
 
 Test 0
+Summary: As reported by user, Create Console, Expand Console, Decommission pool-0, Expand Console
 Create tenant test in namespace myminio using Operator Console UI
 Port forward
 ```
 kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-mc/mc alias set operator-1785 http://127.0.0.1:9000 0NWWXMBKG0K3WF445F53 FDBDeYl1G19DuV1e01CDS4mTkjmBmDHHGKTnSCMV --insecure
+mc/mc alias set operator-1785 http://127.0.0.1:9000 minioadmin minioadmin --insecure
 ```
 
 # Create PVs for pool-0 and pool-1 - See yaml below
@@ -107,7 +108,7 @@ kubectl apply -f ~/pv.yml
 ```
 
 Expand
-Decommission pool-0
+Decommission pool-0, and remove from tenant yaml
 ```
 mc/mc admin decommission status operator-1785
 mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export
@@ -116,6 +117,13 @@ mc/mc admin decommission status operator-1785
 
 Attempt to expand again
 Observe error
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/dac7eb56-b43e-4ae2-aacf-a14a9ce3113e">
+
+Cleanup
+
+```
+kubectl delete ns myminio
+```
 
 
 
@@ -129,7 +137,7 @@ CGO_ENABLED=1 go build --ldflags "-s -w" -trimpath -o ../kubectl-minio
 ```
 
 Test 1
-- Create Console, Expand kubectl-minio, Decommission pool-0, Expand Console
+Summary: Create Console, Expand kubectl-minio, Decommission pool-0, Expand Console
 ```
 kubectl delete ns myminio
 kubectl create ns myminio
@@ -155,7 +163,7 @@ Create tenant manually (in console) with parameters --namespace myminio --server
 Port forward
 ```
 kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-mc/mc alias set operator-1785 http://127.0.0.1:9000 0NWWXMBKG0K3WF445F53 FDBDeYl1G19DuV1e01CDS4mTkjmBmDHHGKTnSCMV --insecure
+~/mc/mc alias set operator-1785 http://127.0.0.1:9000 minioadmin minioadmin --insecure
 ```
 
 Expand with kubectl-minio plugin
@@ -166,13 +174,20 @@ Expand with kubectl-minio plugin
 
 Output
 ```
+POOL	SERVERS	VOLUMES PER SERVER	VOLUMES	CAPACITY PER VOLUME	CAPACITY 
+0   	4      	1                 	4      	1.0 GiB            	4.0 GiB 	
+1   	4      	1                 	4      	1.0 GiB            	4.0 GiB 	
+
+MinIO Root User Credentials:
+MINIO_ROOT_USER="ASLKPXIGZM5GXCIT"
+MINIO_ROOT_PASSWORD="OJ3GB4KYPHOBXRICNOU5B3PPHWZ3Y0ZE"
 ```
 
-Decommission pool-0
+Decommission pool-0, and remove from tenant yaml
 ```
-mc/mc admin decommission status operator-1785
-mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export
-mc/mc admin decommission status operator-1785
+~/mc/mc admin decommission status operator-1785 --insecure
+~/mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export --insecure
+~/mc/mc admin decommission status operator-1785 --insecure
 ```
 
 Output
@@ -181,7 +196,7 @@ Output
 
 Expand tenant manually (in console) with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
-Edit pool; change Volume Size
+Edit pool (in console); change Volume Size
 
 Observe pods are all scheduled
 ```
@@ -246,7 +261,7 @@ mc/mc alias set operator-1785 http://127.0.0.1:9000 0NWWXMBKG0K3WF445F53 FDBDeYl
 
 Expand pod on tenant manually (in console) with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
-Decommission 0pool
+Decommission 0pool, and remove from tenant yaml
 ```
 mc/mc admin decommission status operator-1785
 mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export
@@ -264,7 +279,7 @@ Observe pods are all scheduled
 kubectl -n myminio get pods
 ```
 
-Edit pool; change Volume Size
+Edit pool (in console); change Volume Size
 
 Output
 ```
@@ -291,7 +306,7 @@ kubectl delete ns myminio
 
 
 Test 3 - as reported by user
-- Create Console, Expand Console, Decommission pool-0, Expand Console
+Summary: Create Console, Expand Console, Decommission pool-0, Expand Console
 ```
 kubectl delete ns myminio
 kubectl create ns myminio
@@ -336,7 +351,7 @@ Output
 
 Expand tenant manually (in console) with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
-Edit pool; change Volume Size
+Edit pool (in console); change Volume Size
 
 Observe pods are all scheduled
 ```
@@ -400,7 +415,7 @@ mc/mc alias set operator-1785 http://127.0.0.1:9000 0NWWXMBKG0K3WF445F53 FDBDeYl
 
 Expand pod on tenant manually (in console) with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio --pool pool-1
 
-Decommission pool-1
+Decommission pool-1, and remove from tenant yaml
 ```
 mc/mc admin decommission status operator-1785
 mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export
@@ -413,7 +428,7 @@ Output
 
 Expand tenant manually (in console) with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
-Edit pool; change Volume Size
+Edit pool (in console); change Volume Size
 
 Observe pods are all scheduled
 ```
