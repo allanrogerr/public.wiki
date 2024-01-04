@@ -49,7 +49,7 @@ source $HOME/.profile
 go version
 ```
 
-#### Install nvm (optional - only to ensure nothing else is broken in operator)
+#### Install nvm
 ```
 sudo apt-get install nodejs -y
 sudo apt-get install npm -y
@@ -58,7 +58,7 @@ source ~/.bashrc
 nvm install && nvm use && npm install -g yarn
 ```
 
-#### Install podman. Push newly compile operator to docker (optional - only to ensure nothing else is broken in operator)
+#### Install podman. Push newly compile operator to docker
 ```
 sudo apt-get install podman -y
 sudo apt-get install podman-docker -y
@@ -136,6 +136,17 @@ cd ~/operator/kubectl-minio
 CGO_ENABLED=1 go build --ldflags "-s -w" -trimpath -o ../kubectl-minio
 ```
 
+Push newly compile operator to docker
+```
+sudo apt-get install podman -y
+sudo apt-get install podman-docker -y
+TAG=minio/operator:noop
+mkdir ~/operator/minio-operator
+cd ~/operator && make assets && make binary && docker build -t $TAG .
+podman save minio/operator:noop | sudo k3s ctr images import -
+sudo k3s ctr images ls | grep minio/operator:noop
+```
+
 Test 1
 Summary: Create Console, Expand kubectl-minio, Decommission pool-0, Expand Console
 ```
@@ -148,9 +159,9 @@ kubectl apply -f ~/pv.yml
 
 Since volumes are mounted as root by default, on each k8s slave run
 ```
-sudo chgrp -R ubuntu /opt/local-path-provisioner/pvc-myminio_0-test-pool-*
-sudo chown -R ubuntu /opt/local-path-provisioner/pvc-myminio_0-test-pool-*
-sudo chmod -R 777 /opt/local-path-provisioner/pvc-myminio_0-test-pool-*
+sudo chgrp -R ubuntu /opt/local-path-provisioner/pvc-*
+sudo chown -R ubuntu /opt/local-path-provisioner/pvc-*
+sudo chmod -R 777 /opt/local-path-provisioner/pvc-*
 ls -la /opt/local-path-provisioner/
 ```
 
@@ -192,9 +203,20 @@ Decommission pool-0, and remove from tenant yaml
 
 Output
 ```
+┌─────┬─────────────────────────────────────────────────────────────────────┬───────────────────────┬────────┐
+│ ID  │ Pools                                                               │ Raw Drives Usage      │ Status │
+│ 1st │ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export │ 26.1% (total: 21 GiB) │ Active │
+│ 2nd │ http://test-pool-1-{0...3}.test-hl.myminio.svc.cluster.local/export │ 26.1% (total: 21 GiB) │ Active │
+└─────┴─────────────────────────────────────────────────────────────────────┴───────────────────────┴────────┘
+Decommission started successfully for `http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export`.
+┌─────┬─────────────────────────────────────────────────────────────────────┬───────────────────────┬──────────┐
+│ ID  │ Pools                                                               │ Raw Drives Usage      │ Status   │
+│ 1st │ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export │ 26.1% (total: 21 GiB) │ Complete │
+│ 2nd │ http://test-pool-1-{0...3}.test-hl.myminio.svc.cluster.local/export │ 26.1% (total: 21 GiB) │ Active   │
+└─────┴─────────────────────────────────────────────────────────────────────┴───────────────────────┴──────────┘
 ```
 
-Expand tenant manually (in console) with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
+Expand tenant manually (in console) with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
 Edit pool (in console); change Volume Size
 
