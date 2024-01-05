@@ -453,3 +453,8 @@ Cleanup
 ```
 kubectl delete ns myminio
 ```
+
+
+### Supporting scripts
+https://github.com/allanrogerr/public/blob/main/minio/supporting-scripts/pv.yml
+https://github.com/allanrogerr/public/blob/main/minio/supporting-scripts/pvc.yml
