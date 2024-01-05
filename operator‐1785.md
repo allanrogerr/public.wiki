@@ -65,8 +65,8 @@ sudo apt-get install podman-docker -y
 TAG=minio/operator:noop
 mkdir ~/operator/minio-operator
 cd ~/operator && make assets && make binary && docker build -t $TAG .
-podman save minio/operator:noop | sudo k3s ctr images import -
-sudo k3s ctr images ls | grep minio/operator:noop
+#podman save minio/operator:noop | sudo k3s ctr images import -
+#sudo k3s ctr images ls | grep minio/operator:noop
 ```
 
 #### Install mc
@@ -85,6 +85,14 @@ CGO_ENABLED=1 go build --ldflags "-s -w" -trimpath -o ../kubectl-minio
 ```
 kubectl patch storageclass local-path -p '{"metadata": {"annotations":{"storageclass.kubernetes.io/is-default-class":"true"}}}'
 kubectl get storageclass
+```
+
+#### Deploy minio
+```
+~/operator/kubectl-minio/kubectl-minio init --image localhost/minio/operator:noop --console-image localhost/minio/operator:noop
+SA_TOKEN=$(kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
+echo $SA_TOKEN
+kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
 ```
 
 
@@ -145,6 +153,14 @@ mkdir ~/operator/minio-operator
 cd ~/operator && make assets && make binary && docker build -t $TAG .
 podman save minio/operator:noop | sudo k3s ctr images import -
 sudo k3s ctr images ls | grep minio/operator:noop
+```
+
+#### Deploy minio
+```
+~/operator/kubectl-minio/kubectl-minio minio init --image localhost/minio/operator:noop --console-image localhost/minio/operator:noop
+SA_TOKEN=$(kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
+echo $SA_TOKEN
+kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
 ```
 
 Test 1
