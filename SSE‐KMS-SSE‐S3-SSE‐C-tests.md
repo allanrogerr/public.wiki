@@ -1,3 +1,4 @@
+https://min.io/docs/minio/macos/administration/server-side-encryption.html
 ```
 SSE-KMS
 mc/mc mb minio-client/sse-kms --insecure
@@ -9,7 +10,14 @@ mc/mc cp \
 
 mc/mc stat minio-client/sse-kms/public.crt \
 --insecure
-
+Name      : public.crt
+Date      : 2024-01-18 17:34:47 UTC 
+Size      : 485 B  
+ETag      : a70238a54f2d29c5e78ce43c2ad1e81d 
+Type      : file 
+Encryption: SSE-KMS (arn:aws:kms:minio-key)
+Metadata  :
+  Content-Type: application/x-x509-ca-cert 
 
 
 SSE-S3
@@ -22,6 +30,14 @@ mc/mc cp \
 
 mc/mc stat minio-client/sse-s3/public.crt \
 --insecure
+Name      : public.crt
+Date      : 2024-01-18 17:36:13 UTC 
+Size      : 485 B  
+ETag      : 4c12f4db18f058585d9a849bd44e4e45 
+Type      : file 
+Encryption: SSE-S3
+Metadata  :
+  Content-Type: application/x-x509-ca-cert 
 
 
 SSE-C
