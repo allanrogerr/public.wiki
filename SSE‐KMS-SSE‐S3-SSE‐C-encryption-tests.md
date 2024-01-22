@@ -102,3 +102,25 @@ mc/mc cp \
 --encrypt-key "minio-client/sse-c/all/=c2VjcmV0ZW5jcnlwdGlvbmtleWNoYW5nZW1lMTIzNAo=" \
 --insecure
 ```
+
+Copy in place
+```
+mc/mc mb minio-client/encrypt1
+
+mc/mc cp \
+--recursive \
+/home/ubuntu/ minio-client/encrypt1
+
+mc/mc ls -r minio-client/encrypt1
+mc/mc stat -r minio-client/encrypt1
+
+mc/mc encrypt set sse-kms minio-key minio-client/encrypt1
+
+mc/mc cp \
+--recursive \
+minio-client/encrypt1/ minio-client/encrypt1/
+
+mc/mc ls -r minio-client/encrypt1
+
+mc/mc stat -r minio-client/encrypt1
+```
