@@ -27,6 +27,16 @@ loginctl enable-linger ubuntu
 ```
 sudo apt-get update && sudo apt install linux-modules-6.2.0-35-generic && sudo touch /dev/kmsg
 ```
+or
+```
+sudo apt-get update -y && \
+sudo apt-get upgrade -y && \
+sudo apt-get install linux-generic -y && \
+sudo apt-get dist-upgrade -y && \
+sudo apt-get install linux-headers-generic -y && \
+sudo touch /dev/kmsg
+sudo ln -s /lib/modules/6.2.0-39-generic /lib/modules/6.2.0-35-generic
+```
 
 ### Validate architecture before starting
 See https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
