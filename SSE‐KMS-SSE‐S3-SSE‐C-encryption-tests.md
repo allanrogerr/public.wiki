@@ -122,5 +122,6 @@ minio-client/encrypt1/ minio-client/encrypt1/
 
 mc/mc ls -r minio-client/encrypt1
 
+mc/mc stat minio-client/encrypt1
 mc/mc stat -r minio-client/encrypt1
 ```
