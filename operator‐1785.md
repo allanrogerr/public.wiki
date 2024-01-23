@@ -139,7 +139,7 @@ http://k8s-master.minio.training:31090/login
 #### FAIL EXPECTED
 
 
-Test 0
+#### Test 0
 Summary: As reported by user, Create using Console, Expand using Console, Decommission pool-0, Expand using Console
 Create tenant test in namespace myminio using Operator Console UI
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6fb4540a-2111-44cd-8929-f3a499e88207">
@@ -203,7 +203,7 @@ echo $SA_TOKEN
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
 ```
 
-Test 1
+#### Test 1
 Summary: Create tenant using console, Expand using kubectl-minio, Decommission pool-0, Expand Console
 
 Create tenant in console with parameters --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls
@@ -213,7 +213,7 @@ kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0
 ~/mc/mc alias set operator-1785 http://127.0.0.1:9000 minioadmin minioadmin --insecure
 ```
 
-# Create PVs for pool-0 and pool-1 - See yaml below
+Create PVs for pool-0 and pool-1 - See yaml below
 ```
 kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
 kubectl apply -f ~/pv.yml
@@ -258,7 +258,9 @@ Test 2
 ```
 kubectl delete ns myminio
 kubectl create ns myminio
-# Create PVs for pool-0 and pool-1 - See yaml below
+```
+Create PVs for pool-0 and pool-1 - See yaml below
+```
 kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
 kubectl apply -f ~/pv.yml
 ```
@@ -339,7 +341,9 @@ Test 4
 ```
 kubectl delete ns myminio
 kubectl create ns myminio
-# Create PVs for pool-0 and pool-1 - See yaml below
+```
+Create PVs for pool-0 and pool-1 - See yaml below
+```
 kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
 kubectl apply -f ~/pv.yml
 ```
