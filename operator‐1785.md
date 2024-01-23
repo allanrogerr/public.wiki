@@ -203,6 +203,8 @@ echo $SA_TOKEN
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
 ```
 
+
+
 #### Test 1
 Summary: Create tenant using console, Expand using kubectl-minio, Decommission pool-0, Expand Console
 
@@ -298,7 +300,9 @@ Cleanup
 kubectl delete ns myminio
 ```
 
-Test 3 - as reported by user
+
+
+#### Test 3 (as reported by user)
 Summary: Create tenant using Console, tenant using Expand Console, Decommission pool-0, Expand tenant using Console
 ```
 kubectl delete ns myminio
@@ -336,8 +340,8 @@ kubectl delete ns myminio
 
 
 
-Test 4 
-- Create tenant using kubectl, Expand tenant using kubectl, Decommission pool-1, Expand tenant using Console
+#### Test 4 
+Create tenant using kubectl, Expand tenant using kubectl, Decommission pool-1, Expand tenant using Console
 ```
 kubectl delete ns myminio
 kubectl create ns myminio
