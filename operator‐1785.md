@@ -253,8 +253,8 @@ kubectl delete ns myminio
 
 
 
-Test 2
-- Create tenant using kubectl-minio, Expand using console, Decommission 0pool, Expand using Console
+#### Test 2
+Create tenant using kubectl-minio, Expand using console, Decommission 0pool, Expand using Console
 ```
 kubectl delete ns myminio
 kubectl create ns myminio
