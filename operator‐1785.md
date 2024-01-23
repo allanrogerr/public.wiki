@@ -46,10 +46,10 @@ sudo apt-get install nodejs -y
 sudo apt-get install npm -y
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.1/install.sh | bash
 source ~/.bashrc
-nvm install && nvm use && npm install -g yarn
+nvm install && nvm use && sudo npm install -g yarn
 ```
 
-#### Install podman. Push newly compile operator to docker
+#### Install podman on each node. Push newly compile operator to docker
 ```
 sudo apt-get install podman -y
 sudo apt-get install podman-docker -y
@@ -57,7 +57,7 @@ sudo apt-get install podman-docker -y
 podman run -d -p 5000:5000 --restart always --name registry registry:2
 ```
 
-Note: make local registry insecure e.g. in `/etc/containers/registries.conf`
+Note: make local registry insecure e.g. in `/etc/containers/registries.conf` on each node
 set 
 ```
 [[registry]]
@@ -71,13 +71,13 @@ mkdir ~/operator/minio-operator
 cd ~/operator && make assets && make binary && docker build -t $TAG .
 podman tag localhost/minio/operator:noop localhost:5000/minio/operator:noop
 podman images
-podman push localhost:5000/minio/operator:noop --tls-verify=false
-podman search localhost:5000/ --tls-verify=false
+podman push 10.62.75.169:5000/minio/operator:noop --tls-verify=false
+podman search 10.62.75.169:5000/ --tls-verify=false
 or
 curl -X GET http://10.62.75.169:5000/v2/_catalog
 ```
 
-Add 
+Add on each node
 ```
 sudo vi /etc/containerd/config.toml
 [plugins."io.containerd.grpc.v1.cri".registry.configs]
@@ -112,7 +112,7 @@ kubectl get storageclass
 
 #### Deploy minio
 ```
-~/operator/kubectl-minio/kubectl-minio init --image localhost:5000/minio/operator:noop --console-image localhost:5000/minio/operator:noop
+~/operator/kubectl-minio/kubectl-minio init --image 10.62.75.169:5000/minio/operator:noop --console-image 10.62.75.169:5000/minio/operator:noop
 SA_TOKEN=$(kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
 echo $SA_TOKEN
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
