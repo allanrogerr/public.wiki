@@ -18,15 +18,6 @@ git clone https://github.com/allanrogerr/operator.git
 cd operator && git checkout master
 ```
 
-#### Install k3s
-```
-cd ~
-sudo touch /dev/kmsg
-curl -sfL https://get.k3s.io | K3S_KUBECONFIG_MODE="644" sh -s - --snapshotter=fuse-overlayfs
-export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
-k3s --version
-```
-
 #### Install essential packages
 ```
 sudo apt-get update && sudo apt-get upgrade -y
@@ -62,11 +53,43 @@ nvm install && nvm use && npm install -g yarn
 ```
 sudo apt-get install podman -y
 sudo apt-get install podman-docker -y
+
+podman run -d -p 5000:5000 --restart always --name registry registry:2
+```
+
+Note: make local registry insecure e.g. in `/etc/containers/registries.conf`
+set 
+```
+[[registry]]
+insecure=true
+location="10.62.75.169:5000"
+```
+
+```
 TAG=minio/operator:noop
 mkdir ~/operator/minio-operator
 cd ~/operator && make assets && make binary && docker build -t $TAG .
-#podman save minio/operator:noop | sudo k3s ctr images import -
-#sudo k3s ctr images ls | grep minio/operator:noop
+podman tag localhost/minio/operator:noop localhost:5000/minio/operator:noop
+podman images
+podman push localhost:5000/minio/operator:noop --tls-verify=false
+podman search localhost:5000/ --tls-verify=false
+or
+curl -X GET http://10.62.75.169:5000/v2/_catalog
+```
+
+Add 
+```
+sudo vi /etc/containerd/config.toml
+[plugins."io.containerd.grpc.v1.cri".registry.configs]
+        [plugins."io.containerd.grpc.v1.cri".registry.configs."10.62.75.169:5000".tls] # edited line
+          ca_file = "" # edited line
+          cert_file = "" # edited line
+          insecure_skip_verify = true # edited line
+          key_file = "" # edited line
+
+      [plugins."io.containerd.grpc.v1.cri".registry.mirrors]
+        [plugins."io.containerd.grpc.v1.cri".registry.mirrors."10.62.75.169:5000"] # edited line
+          endpoint = ["http://10.62.75.169:5000"] # edited line
 ```
 
 #### Install mc
@@ -89,7 +112,7 @@ kubectl get storageclass
 
 #### Deploy minio
 ```
-~/operator/kubectl-minio/kubectl-minio init --image localhost/minio/operator:noop --console-image localhost/minio/operator:noop
+~/operator/kubectl-minio/kubectl-minio init --image localhost:5000/minio/operator:noop --console-image localhost:5000/minio/operator:noop
 SA_TOKEN=$(kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
 echo $SA_TOKEN
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
