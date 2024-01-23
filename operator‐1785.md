@@ -79,6 +79,7 @@ docker: operator
         @docker buildx build --no-cache --platform linux/amd64 -t $(TAG) .
 ```
 
+Install https://github.com/mvdan/gofumpt then,
 ```
 cd ~/operator && make build
 CI=true
