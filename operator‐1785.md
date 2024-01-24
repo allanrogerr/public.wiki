@@ -207,7 +207,7 @@ kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "
 
 
 #### Test 1
-Summary: Create tenant using console, Expand using kubectl-minio, Decommission pool-0, Expand Console
+Summary: Create tenant using console, Expand using kubectl-minio, Decommission pool-0, Expand using Console
 
 Create tenant in console with parameters --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls
 Port forward
@@ -243,11 +243,13 @@ Decommission pool-0, remove from tenant yaml and then delete STSs
 ```
 
 Delete all STS, and expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-Expand again
+
+Expand again using the console
+
 Observe pods are all scheduled
 
 Console screenshot
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/3b234bf9-af24-4fe7-961d-72a870aa0857">
+<img width="1222" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6358d331-7e6f-4787-9a7a-a4ad446daf38">
 
 Cleanup
 ```
@@ -282,19 +284,20 @@ ls -la /opt/local-path-provisioner/
 Port forward
 ```
 kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1785 http://127.0.0.1:9000 1TLTST8XGGMQW1B267PT XZjQsmnnt9tg1h0jdc6HpZk5jg4VJsfLODxvdOiF --insecure
+~/mc/mc alias set operator-1785 http://127.0.0.1:9000 SFBN3US4KQAB3L70ZY8J MyDJKwBjWhGdQCqsUVy1MGuwwhzf29N9TvJNVX6P --insecure
 ```
 Expand pod on tenant in console with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
+
 Decommission 0pool, remove from tenant yaml and then delete STSs
 ```
 ~/mc/mc admin decommission status operator-1785
 ~/mc/mc admin decommission start operator-1785/ http://test-0pool-{0...3}.test-hl.myminio.svc.cluster.local/export
 ~/mc/mc admin decommission status operator-1785
 ```
-Expand tenant in console with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
+Expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 Observe pods are all scheduled
 Console screenshot
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/4d7e415f-d718-4930-8542-7dc0f67f6c80">
+<img width="1205" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/57f23e68-d109-4107-a187-90bfa771d08e">
 
 Cleanup
 ```
@@ -318,7 +321,7 @@ kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0
 ~/mc/mc alias set operator-1785 http://127.0.0.1:9000 minioadmin minioadmin --insecure
 ```
 
-Expand pod on tenant in console with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
+Expand pod on tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
 Decommission pool-0, remove from tenant yaml and then delete STSs
 ```
@@ -332,7 +335,7 @@ Expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi 
 Observe pods are all scheduled
 
 Console screenshot
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c94364c7-aff5-4bbb-afed-6d709d324cd4">
+<img width="1218" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/fa5bfcc2-9e6b-4062-91c7-c6cd34ba878f">
 
 Cleanup
 ```
@@ -353,9 +356,6 @@ kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
 kubectl apply -f ~/pv.yml
 ```
 
-Create tenant using kubectl-minio
-~/operator/kubectl-minio/kubectl-minio tenant create test --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls --pool pool-1
-
 Since volumes are mounted as root by default, on each k8s slave run
 ```
 sudo chgrp -R ubuntu /opt/local-path-provisioner/
@@ -364,13 +364,16 @@ sudo chmod -R 777 /opt/local-path-provisioner/
 ls -la /opt/local-path-provisioner/
 ```
 
+Create tenant using kubectl-minio
+~/operator/kubectl-minio/kubectl-minio tenant create test --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls --pool pool-1
+
 Port forward
 ```
 kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1785 http://127.0.0.1:9000 AI79YVZQH6KI3Z20KU8V APYRpkEQM968TVKtzgSGsoFy3E3S4i8LqsB91Sw0 --insecure
+~/mc/mc alias set operator-1785 http://127.0.0.1:9000 VNV1P1BG114MD401JLXE riSNDciaMfZR025jQBOjAd7oqiWUqtVmGvSQ9d0N --insecure
 ```
 
-Expand pod on tenant in console with parameters --pool pool-2 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
+Expand pod on tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
 
 Decommission pool-1, remove from tenant yaml and then delete STSs
 ```
@@ -383,7 +386,7 @@ Expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi 
 Observe pods are all scheduled
 
 Console screenshot
-<img width="1723" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e41dc515-13e3-42d0-a4ad-9bd8fee51ab6">
+<img width="1221" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/236df69d-2cca-45dc-a0ec-516b7b7be351">
 
 Cleanup
 ```
