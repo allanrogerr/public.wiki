@@ -42,10 +42,10 @@ http://k8s-master.minio.training:31090/login
 Summary: 
 1. Create tenant using console
 1. Attempt to edit `pool-0` i.e. change Volume Size and Storage Class
-<img width="1222" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/3ff26469-77fc-42bd-aa22-268f111fccb0">
-
 1. Expand using Console
 1. Attempt to edit `pool-1` i.e. change Volume Size and Storage Class
+<img width="1228" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/bf48a337-6742-4e82-b465-dc195bc444c7">
+
 1. Verify change in tenant yaml
 1. Verify pods running and minio stable
 
@@ -54,6 +54,16 @@ Summary:
 Summary: 
 1. Using previous tenant from Test 1
 1. Expand using Console
+1. Define `runc`
+```
+cat <<EOF | kubectl apply -f -
+apiVersion: node.k8s.io/v1
+kind: RuntimeClass
+metadata:
+  name: runc
+handler: runc
+EOF
+```
 1. Attempt to edit `pool-1` i.e. change Security Context and Custom Runtime Configurations
 ```
 securityContext:
@@ -63,8 +73,12 @@ securityContext:
       runAsNonRoot: true
       runAsUser: 1000
 ```
+<img width="971" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/ced51c6b-8531-4b2e-9773-9cf97171eccb">
+
+
 1. Verify change in tenant yaml
 1. Verify pods running and minio stable
+<img width="1223" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e26d865c-4ea5-4d2a-9aa7-4f0725ca7e7c">
 
 
 #### Test 3
@@ -72,8 +86,11 @@ Summary:
 1. Using previous tenant from Test 1
 1. Expand using Console
 1. Attempt to edit `pool-0` i.e. change Pod Placement
+<img width="961" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/025db2f8-b200-4ff6-9684-496336c16ec1">
+
 1. Verify change in tenant yaml
 1. Verify pods running and minio stable
+<img width="1221" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/d49b607b-71ea-48d8-b9ff-572ae86cbfae">
 
 
 
