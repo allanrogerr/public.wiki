@@ -208,6 +208,10 @@ kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "
 
 #### Test 1
 Summary: Create tenant using console, Expand using kubectl-minio, Decommission pool-0, Expand using Console
+```
+kubectl delete ns myminio
+kubectl create ns myminio
+```
 
 Create tenant in console with parameters --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls
 Port forward
@@ -235,7 +239,6 @@ sudo chmod -R 777 /opt/local-path-provisioner/pvc-*
 ls -la /opt/local-path-provisioner/
 ```
 
-
 Decommission pool-0, remove from tenant yaml and then delete STSs
 ```
 ~/mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export --insecure
@@ -246,10 +249,15 @@ Delete all STS, and expand tenant in console with parameters --servers 4 --volum
 
 Expand again using the console
 
+Expand again with kubectl-minio plugin (not specifying pool name)
+```
+~/operator/kubectl-minio/kubectl-minio tenant expand test --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
+```
+
 Observe pods are all scheduled
 
 Console screenshot
-<img width="1222" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6358d331-7e6f-4787-9a7a-a4ad446daf38">
+<img width="1222" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/230a51e6-b56a-4dec-9fe2-482f24b02d86">
 
 Cleanup
 ```
