@@ -6,6 +6,7 @@ loginctl enable-linger ubuntu
 
 #### Install k3s
 ```
+sudo touch /dev/kmsg
 curl -sfL https://get.k3s.io | K3S_KUBECONFIG_MODE="644" sh -s - --snapshotter=fuse-overlayfs
 systemctl is-active k3s
 export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
