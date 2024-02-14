@@ -43,6 +43,7 @@ Immediately in terminal 2
 ```
 mc mirror --json source/simple target/simple/copy
 ```
+<img width="1258" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e8600da2-6a59-4edf-b673-d15df1cf2274">
 
 
 #### Verify if objects were copied
