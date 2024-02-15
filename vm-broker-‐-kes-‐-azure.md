@@ -13,6 +13,7 @@ kes-azure
 
 #### Save the details
 <img width="1522" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/992be8c4-360e-4edd-86c4-f8fc60c2de55">
+
 ```
 Application (client) ID: 0bfb043e-8b07-4d45-8699-0d08ec6fe272
 Object ID: afd69acd-fe34-403f-a96a-2e8be5292646
