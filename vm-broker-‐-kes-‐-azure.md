@@ -1,7 +1,7 @@
-#### Create a free account with Azure and navigate to Microsoft Entra ID (https://github.com/minio/kes/wiki/Azure-KeyVault)
+#### Create a free account with Azure and navigate to `https://portal.azure.com/#home`
 <img width="1242" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/b5d33e74-8264-4c89-ada3-0e4b71f2e9d5">
 
-#### Create a vault with Permission Model = Vault access policy
+#### Create a vault with Permission Model = Vault access policy (`minio-vault`)
 https://learn.microsoft.com/en-us/azure/key-vault/general/quick-create-portal
 
 #### Navigate to App Registrations > New Registration
@@ -73,7 +73,7 @@ policy:
     - /v1/key/list/*
     - /v1/key/delete/*
     identities:
-    - 83dbfcdba05cb3256eae72f5217ac4cbc6cf866f7a80927c1981901af6d9882c # Use the identity of your client.crt
+    - f8735a5493fd877797a196509822cd676d7f65a6f72bca975cb6d79d2f19a634 # Use the identity of your client.crt
    
 keystore:
   azure:
@@ -83,11 +83,69 @@ keystore:
         tenant_id: "32775425-58d7-44cd-b553-fbf2419858b0" # Directory (tenant) ID
         client_id: "0bfb043e-8b07-4d45-8699-0d08ec6fe272" # Application (client) ID
         client_secret: "QtE8Q~G8le~ixTO4ovynfO8r1yQyz4kmFkvI7cSH"  # Client Secret Value
-      
 ```
 
-#### Restart KES.
-#### On minio instance `kes-minio.lab.min.dev`, create a new bucket and key
+#### Start KES Server
+```
+./kes server --config config-azure.yml
+```
+
+#### Connect to `kes-minio`
+```
+ssh -p 20044 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+loginctl enable-linger ubuntu 
+```
+
+#### Set MINIO_KMS_KES_ENDPOINT
+```
+export MINIO_KMS_KES_ENDPOINT=https://kes-server.lab.min.dev:9073
+```
+
+#### Set MinIO Client Credentials. Copy from `kes-server`
+```
+cat client.crt
+vi client.crt
+cat client.key
+vi client.key
+```
+
+```
+export MINIO_KMS_KES_CERT_FILE=client.crt
+export MINIO_KMS_KES_KEY_FILE=client.key
+```
+
+#### Set MinIO Default Key
+```
+export MINIO_KMS_KES_KEY_NAME=minio-key
+```
+
+#### Trust the KES Server Certificate. Copy from kes-server
+```
+cat public.crt
+vi public.crt
+```
+```
+export MINIO_KMS_KES_CAPATH=public.crt
+```
+
+#### Start MinIO Server
+##### Make certs
+```
+mkdir -p $HOME/.minio/certs
+cd $HOME/.minio/certs
+wget https://github.com/minio/certgen/releases/latest/download/certgen-linux-amd64
+chmod +x certgen-linux-amd64
+./certgen-linux-amd64 -host "127.0.0.1"
+cd $HOME 
+```
+
+##### Install and run minio
+```
+wget https://dl.min.io/server/minio/release/linux-amd64/minio
+chmod +x minio
+MINIO_KMS_KES_ENDPOINT=https://10.214.226.181:9073 MINIO_KMS_KES_CAPATH=public.crt MINIO_KMS_KES_CERT_FILE=client.crt MINIO_KMS_KES_KEY_FILE=client.key MINIO_KMS_KES_KEY_NAME=minio-key CI=on ./minio server /tmp/data --certs-dir $HOME/.minio/certs --address :9000 --console-address :9090
+```
+#### On minio instance `https://kes-minio.lab.min.dev:9090/login`, create a new bucket and key
 <img width="1353" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/14ec1a0a-0156-47da-b8e3-61bcd9f977bc">
 
 #### Test encryption
