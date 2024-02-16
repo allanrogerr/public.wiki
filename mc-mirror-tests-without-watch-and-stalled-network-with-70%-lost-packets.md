@@ -1,4 +1,3 @@
-Notes
 ```
 test scenarios:
 test if mc mirror hangs even if we don't use --watch
@@ -38,10 +37,9 @@ mc cp --recursive ~/images source/versioned
 mc cp --recursive ~/images source/versioned
 ```
 
+
+1.-
 #### Add mirrors
-```
-mc mirror --json source/versioned target/versioned
-```
 ```
 ubuntu@mc-mirror-source:~/images$ mc mirror --json source/versioned target/versioned
 {
@@ -211,9 +209,39 @@ ubuntu@mc-mirror-source:~/images$
 #### Test validity of object. Not applicable since no objects were actually copied.
 ```
 for i in {1..10}; do mc cat target/versioned/images/image$1.jpg > /dev/null; done
+```
+
+
+
+2.-
+#### Redo tests with --limit-upload [tested with 1k and 1M]
+#### Add mirrors
+```
+mc mirror --json --limit-upload 1k --limit-download 1k source/versioned target/versioned
+```
+
+#### Immediately lose packets
+```
+sudo lxc exec mc-mirror-source -- sudo tc qdisc add dev eth0 root netem loss 75% && sleep 60 && sudo lxc exec mc-mirror-source -- sudo tc qdisc del dev eth0 root
+```
+
+#### Get basic stats
+```
+ubuntu@mc-mirror-source:~/images$ mc ls --recursive --summarize --versions target/versioned
+
+Total Size: 0 B
+Total Objects: 0
+```
+
+#### Test validity of object. Not applicable since no objects were actually copied.
+```
+for i in {1..10}; do mc cat target/versioned/images/image$1.jpg > /dev/null; done
 
 ```
 
+
+
+3.-
 #### Add mirrors again after network is restored
 ```
 mc mirror --json source/versioned target/versioned
@@ -243,3 +271,4 @@ Total Objects: 11
 for i in {1..10}; do mc cat target/versioned/images/image$1.jpg > /dev/null; done
 
 ```
+
