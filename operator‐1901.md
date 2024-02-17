@@ -178,218 +178,61 @@ Compile and Push newly compile operator to docker. See above instructions for bu
 ```
 export CI=true
 cd ~/operator && make assets && make build
-podman tag localhost/minio/operator:dev 10.62.75.170:5000/minio/operator:0.3
+podman tag localhost/minio/operator:dev 10.62.75.170:5000/minio/operator:0.4
 podman images
-podman push 10.62.75.170:5000/minio/operator:0.3 --tls-verify=false
+podman push 10.62.75.170:5000/minio/operator:0.4 --tls-verify=false
 podman search --list-tags 10.62.75.170:5000/minio/operator --tls-verify=false
 ```
 
-Add on each node e.g. `podman pull 10.62.75.170:5000/minio/operator:0.3`
+Add on each node e.g. `podman pull 10.62.75.170:5000/minio/operator:0.4`
 
 #### Deploy minio
 ```
-~/operator/kubectl-minio/kubectl-minio init --image 10.62.75.170:5000/minio/operator:0.3 --console-image 10.62.75.170:5000/minio/operator:0.3
+~/operator/kubectl-minio/kubectl-minio init --image 10.62.75.170:5000/minio/operator:0.4 --console-image 10.62.75.170:5000/minio/operator:0.4
 SA_TOKEN=$(kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
 echo $SA_TOKEN
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
 ```
-
-kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1901 http://127.0.0.1:9000 AZ9oDNs5dBHAdDQJ WHzr29dkg2VwTZdivkFv4zEI4hFLjqUk
-
 
 
 #### Test 1
 Summary: 
 As reported by user, attempt to create a tenant with 1 node and 1 drive with 1GiB storage
 Observe valid parity `EC:0` is available
-```
-kubectl delete ns myminio
-kubectl create ns myminio
-```
+<img width="1025" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a0d2af2a-d371-42c8-9be0-75a050131b2e">
 
-Create tenant in console with parameters --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls
-Port forward
-```
-kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1785 http://127.0.0.1:9000 minioadmin minioadmin --insecure
-```
+Also observe that if an invalid Resource is specified, then the user navigates away then back to the main create page, the Create button is not enabled.
+<img width="1006" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/25d5ffae-80a4-4a66-a2bf-2c7fa48b12ac">
 
-Create PVs for pool-0 and pool-1 - See yaml below
-```
-kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
-kubectl apply -f ~/pv.yml
-```
-
-Expand with kubectl-minio plugin
-```
-~/operator/kubectl-minio/kubectl-minio tenant expand test --pool pooltest --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-```
-
-Since volumes are mounted as root by default, on each k8s slave run
-```
-sudo chgrp -R ubuntu /opt/local-path-provisioner/pvc-*
-sudo chown -R ubuntu /opt/local-path-provisioner/pvc-*
-sudo chmod -R 777 /opt/local-path-provisioner/pvc-*
-ls -la /opt/local-path-provisioner/
-```
-
-Decommission pool-0, remove from tenant yaml and then delete STSs
-```
-~/mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export --insecure
-~/mc/mc admin decommission status operator-1785 --insecure
-```
-
-Delete all STS, and expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-
-Expand again using the console
-
-Expand again with kubectl-minio plugin (not specifying pool name)
-```
-~/operator/kubectl-minio/kubectl-minio tenant expand test --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-```
-
-Observe pods are all scheduled
-
-Console screenshot
-<img width="1222" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/230a51e6-b56a-4dec-9fe2-482f24b02d86">
-
-Cleanup
-```
-kubectl delete ns myminio
-```
-
+Also observe that if multiple parities were selectable using a particular drive/server configuration e.g. 4 nodes, 8 drives (giving `EC:8,7,6,5,4,3,2`, THEN a 1 node 1 drive configuration were selected that those same parities `EC:8,7,6,5,4,3,2` are not selectable anymore.
+<img width="1025" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/82121d90-19ba-4b2a-9f25-667dff0cdeec">
 
 
 #### Test 2
-Create tenant using kubectl-minio, Expand using console, Decommission 0pool, Expand using Console
-```
-kubectl delete ns myminio
-kubectl create ns myminio
-```
-Create PVs for pool-0 and pool-1 - See yaml below
-```
-kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
-kubectl apply -f ~/pv.yml
-```
-
-Create tenant using kubectl-minio
-```
-~/operator/kubectl-minio/kubectl-minio tenant create test --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls --pool 0pool
-```
-Since volumes are mounted as root by default, on each k8s slave run
-```
-sudo chgrp -R ubuntu /opt/local-path-provisioner/pvc-*
-sudo chown -R ubuntu /opt/local-path-provisioner/pvc-*
-sudo chmod -R 777 /opt/local-path-provisioner/pvc-*
-ls -la /opt/local-path-provisioner/
-```
+Summary: Actually create the tenant and validate its storage
 Port forward
 ```
 kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1785 http://127.0.0.1:9000 SFBN3US4KQAB3L70ZY8J MyDJKwBjWhGdQCqsUVy1MGuwwhzf29N9TvJNVX6P --insecure
+~/mc/mc alias set operator-1901 http://127.0.0.1:9000 minioadmin minioadmin
+~/mc/mc admin info --json operator-1901 | jq '.info.backend'
 ```
-Expand pod on tenant in console with parameters --pool pool-1 --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-
-Decommission 0pool, remove from tenant yaml and then delete STSs
 ```
-~/mc/mc admin decommission status operator-1785
-~/mc/mc admin decommission start operator-1785/ http://test-0pool-{0...3}.test-hl.myminio.svc.cluster.local/export
-~/mc/mc admin decommission status operator-1785
+{
+  "backendType": "Erasure",
+  "onlineDisks": 1,
+  "offlineDisks": 0,
+  "standardSCParity": 0,
+  "rrSCParity": 0,
+  "totalSets": [
+    1
+  ],
+  "totalDrivesPerSet": [
+    1
+  ]
+}
 ```
-Expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-Observe pods are all scheduled
-Console screenshot
-<img width="1205" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/57f23e68-d109-4107-a187-90bfa771d08e">
+<img width="1448" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/546818e8-d6b7-47e7-b5c3-3ea8770c214d">
 
-Cleanup
-```
-kubectl delete ns myminio
-```
-
-
-
-#### Test 3 (as reported by user)
-Summary: Create tenant using Console, tenant using Expand Console, Decommission pool-0, Expand tenant using Console
-```
-kubectl delete ns myminio
-kubectl create ns myminio
-```
-
-Create tenant in console with parameters --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls
-
-Port forward
-```
-kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1785 http://127.0.0.1:9000 minioadmin minioadmin --insecure
-```
-
-Expand pod on tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-
-Decommission pool-0, remove from tenant yaml and then delete STSs
-```
-~/mc/mc admin decommission status operator-1785
-~/mc/mc admin decommission start operator-1785/ http://test-pool-0-{0...3}.test-hl.myminio.svc.cluster.local/export
-~/mc/mc admin decommission status operator-1785
-```
-
-Expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-
-Observe pods are all scheduled
-
-Console screenshot
-<img width="1218" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/fa5bfcc2-9e6b-4062-91c7-c6cd34ba878f">
-
-Cleanup
-```
-kubectl delete ns myminio
-```
-
-
-
-#### Test 4 
-Create tenant using kubectl, Expand tenant using kubectl, Decommission pool-1, Expand tenant using Console
-```
-kubectl delete ns myminio
-kubectl create ns myminio
-```
-Create PVs for pool-0 and pool-1 - See yaml below
-```
-kubectl -n myminio delete pv/pv-k8s-0-test-pool-{0..1}-{0..3}
-kubectl apply -f ~/pv.yml
-```
-
-Since volumes are mounted as root by default, on each k8s slave run
-```
-sudo chgrp -R ubuntu /opt/local-path-provisioner/
-sudo chown -R ubuntu /opt/local-path-provisioner/
-sudo chmod -R 777 /opt/local-path-provisioner/
-ls -la /opt/local-path-provisioner/
-```
-
-Create tenant using kubectl-minio
-~/operator/kubectl-minio/kubectl-minio tenant create test --namespace myminio --servers 4 --volumes 4 --capacity 4Gi --disable-tls --pool pool-1
-
-Port forward
-```
-kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
-~/mc/mc alias set operator-1785 http://127.0.0.1:9000 VNV1P1BG114MD401JLXE riSNDciaMfZR025jQBOjAd7oqiWUqtVmGvSQ9d0N --insecure
-```
-
-Expand pod on tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-
-Decommission pool-1, remove from tenant yaml and then delete STSs
-```
-~/mc/mc admin decommission status operator-1785
-~/mc/mc admin decommission start operator-1785/ http://test-pool-1-{0...3}.test-hl.myminio.svc.cluster.local/export
-~/mc/mc admin decommission status operator-1785
-```
-
-Expand tenant in console with parameters --servers 4 --volumes 4 --capacity 4Gi --namespace myminio
-Observe pods are all scheduled
-
-Console screenshot
-<img width="1221" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/236df69d-2cca-45dc-a0ec-516b7b7be351">
 
 Cleanup
 ```
