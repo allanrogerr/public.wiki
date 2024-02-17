@@ -65,6 +65,11 @@ insecure=true
 location="10.62.75.170:5000"
 ```
 
+Restart podman
+```
+podman restart registry
+```
+
 Edit Makefile 
 ```
 VERSION ?= $(shell git describe --tags --always)
@@ -82,11 +87,11 @@ docker: operator
 Install https://github.com/mvdan/gofumpt then,
 ```
 export CI=true
-cd ~/operator && make build
-podman tag localhost/minio/operator:dev 10.62.75.170:5000/minio/operator:0.2
+cd ~/operator && make assets && make build
+podman tag localhost/minio/operator:dev 10.62.75.170:5000/minio/operator:0.1
 podman images
-podman push 10.62.75.170:5000/minio/operator:0.2 --tls-verify=false
-podman search 10.62.75.170:5000/ --tls-verify=false
+podman push 10.62.75.170:5000/minio/operator:0.1 --tls-verify=false
+podman search --list-tags 10.62.75.170:5000/minio/operator --tls-verify=false
 or
 curl -X GET http://10.62.75.170:5000/v2/_catalog
 ```
@@ -106,6 +111,10 @@ sudo vi /etc/containerd/config.toml
       [plugins."io.containerd.grpc.v1.cri".registry.mirrors]
         [plugins."io.containerd.grpc.v1.cri".registry.mirrors."10.62.75.170:5000"] # edited line
           endpoint = ["http://10.62.75.170:5000"] # edited line
+```
+On all nodes 
+```
+sudo systemctl restart containerd
 ```
 
 #### Install mc
@@ -168,22 +177,25 @@ Compile and Push newly compile operator to docker. See above instructions for bu
 #### Deploy minio
 ```
 export CI=true
-cd ~/operator && make build
-podman tag localhost/minio/operator:dev 10.62.75.170:5000/minio/operator:0.2
+cd ~/operator && make assets && make build
+podman tag localhost/minio/operator:dev 10.62.75.170:5000/minio/operator:0.3
 podman images
-podman push 10.62.75.170:5000/minio/operator:0.2 --tls-verify=false
+podman push 10.62.75.170:5000/minio/operator:0.3 --tls-verify=false
 podman search --list-tags 10.62.75.170:5000/minio/operator --tls-verify=false
 ```
 
-Add on each node e.g. `podman pull 10.62.75.170:5000/minio/operator:0.2`
+Add on each node e.g. `podman pull 10.62.75.170:5000/minio/operator:0.3`
 
 #### Deploy minio
 ```
-~/operator/kubectl-minio/kubectl-minio init --image 10.62.75.170:5000/minio/operator:0.2 --console-image 10.62.75.170:5000/minio/operator:0.2
+~/operator/kubectl-minio/kubectl-minio init --image 10.62.75.170:5000/minio/operator:0.3 --console-image 10.62.75.170:5000/minio/operator:0.3
 SA_TOKEN=$(kubectl -n minio-operator get secret console-sa-secret -o jsonpath="{.data.token}" | base64 --decode)
 echo $SA_TOKEN
 kubectl patch service -n minio-operator console -p '{"spec":{"ports":[{"name": "http","port": 9090,"protocol": "TCP","nodePort":31090}],"type": "NodePort"}}'
 ```
+
+kubectl --namespace myminio port-forward svc/test-hl 9000:9000 --address 0.0.0.0 &
+~/mc/mc alias set operator-1901 http://127.0.0.1:9000 AZ9oDNs5dBHAdDQJ WHzr29dkg2VwTZdivkFv4zEI4hFLjqUk
 
 
 
