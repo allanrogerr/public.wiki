@@ -1,6 +1,7 @@
 #### Connect to linux box e.g.
 ```
 ssh -p 20022 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+loginctl enable-linger ubuntu
 ```
 
 #### Make certs
@@ -17,7 +18,7 @@ cd ~
 ```
 wget https://dl.min.io/server/minio/release/linux-amd64/minio
 chmod +x minio
-./minio server /tmp/data --certs-dir ~/.minio/certs --address :9000 --console-address :9090 > out.log &
+CI=on ./minio server /tmp/data{0..3} --certs-dir ~/.minio/certs --address :9000 --console-address :9090 > out.log &
 tail -10 out.log
 ```
 
@@ -35,6 +36,9 @@ this is a test
 EOF
 ```
 ```
+dd if=/dev/urandom bs=1M count=128 iflag=fullblock of=object
+```
+```
 mc/mc mb inspect-demo/test-bucket --insecure
 mc/mc cp test.log inspect-demo/test-bucket/test.log --insecure
 ```
@@ -42,12 +46,12 @@ mc/mc cp test.log inspect-demo/test-bucket/test.log --insecure
 #### Get inspect file
 ```
 mkdir -p ~/testing && cd ~/testing
-~/mc/mc support inspect inspect-demo/test-bucket/test.log/xl.meta --legacy --dev --airgap --insecure
+~/mc/mc support inspect inspect-demo/test-bucket/test.log/** --legacy --dev --airgap --insecure
 ```
 Output
 ```
-Encrypted file data successfully downloaded as inspect-data.6707ddec.enc
-Decryption key: 6707ddec0e7d86c523cc06d0e97d27322f4aa799246701c472105db702edf9a85166c57e
+Encrypted file data successfully downloaded as inspect-data.524c0b94.enc
+Decryption key: 524c0b94538803620bebd4173fd60280e6ee0a9303c0f23740ee8cebfeb9c7185c89b621
 
 The decryption key will ONLY be shown here. It cannot be recovered.
 The encrypted file can safely be shared without the decryption key.
@@ -56,8 +60,8 @@ Even with the decryption key, data stored with encryption cannot be accessed.
 
 #### Install go
 ```
-wget https://go.dev/dl/go1.21.3.linux-amd64.tar.gz
-sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.21.3.linux-amd64.tar.gz
+wget https://go.dev/dl/go1.21.7.linux-amd64.tar.gz
+sudo rm -rf /usr/local/go && sudo tar -C /usr/local -xzf go1.21.7.linux-amd64.tar.gz
 sudo apt-get install vim -y
 sudo apt-get install zip -y
 cat <<EOF >> $HOME/.profile 
@@ -83,18 +87,20 @@ cd ~
 
 #### Try to extract file
 ```
-inspect ~/testing/inspect-data.6707ddec.enc
+inspect ~/testing/inspect-data.524c0b94.enc
 ```
 Output
 ```
-Enter Decryption Key: 6707ddec0e7d86c523cc06d0e97d27322f4aa799246701c472105db702edf9a85166c57e
-output written to /home/ubuntu/testing/inspect-data.6707ddec.zip
+Enter Decryption Key: 524c0b94538803620bebd4173fd60280e6ee0a9303c0f23740ee8cebfeb9c7185c89b621
+output written to /home/ubuntu/testing/inspect-data.524c0b94.zip
 ```
 
 #### Try to export file
 ```
-xl-meta --export ~/testing/inspect-data.6707ddec.zip
+xl-meta --export ~/testing/inspect-data.524c0b94.zip | jq
 ```
+
+#### Delete three shards
 
 #### File is garbled. Why?
 ```
