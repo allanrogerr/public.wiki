@@ -46,7 +46,7 @@ mc/mc cp test.log inspect-demo/test-bucket/test.log --insecure
 #### Get inspect file
 ```
 mkdir -p ~/testing && cd ~/testing
-~/mc/mc support inspect inspect-demo/test-bucket/test.log/** --legacy --dev --airgap --insecure
+~/mc/mc support inspect "inspect-demo/test-bucket/test.log/**" --legacy --dev --airgap --insecure
 ```
 Output
 ```
@@ -87,7 +87,7 @@ cd ~
 
 #### Try to extract file
 ```
-inspect ~/testing/inspect-data.524c0b94.enc
+inspect --key 524c0b94538803620bebd4173fd60280e6ee0a9303c0f23740ee8cebfeb9c7185c89b621 ~/testing/inspect-data.524c0b94.enc
 ```
 Output
 ```
@@ -102,11 +102,18 @@ xl-meta --export ~/testing/inspect-data.524c0b94.zip | jq
 
 #### Delete three shards
 
-#### File is garbled. Why?
+#### File is garbled. Why? Because it is minio erasure encoded
 ```
 cat _tmp_data_test-bucket_test.log_xl.meta-null.data
 ```
 ```
 ?M??=???A?ǿ??fFq?3?
                    ?Cұ?*?this is a test
+```
+
+#### Start minio to access this specific data set
+```
+mkdir -p ~/inspect-data.524c0b94
+unzip -d ~/inspect-data.524c0b94 inspect-data.524c0b94.zip
+cd ~/inspect-data.524c0b94 && ./start-minio.sh 
 ```
