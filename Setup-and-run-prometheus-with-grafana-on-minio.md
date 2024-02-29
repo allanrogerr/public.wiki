@@ -15,7 +15,11 @@ mkdir -p ~/mc && cd ~/mc && rm -rf mc* && wget http://dl.min.io/client/mc/releas
 chmod +x mc && cd ~
 ~/mc/mc alias set acme <minio-endpoint> <minio-user> <minio-password>
 ~/mc/mc admin info acme
-echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme)" > prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme bucket)" > prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme cluster)" >> prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme node)" >> prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme resource)" >> prometheus.yml
+
 ```
 
 
