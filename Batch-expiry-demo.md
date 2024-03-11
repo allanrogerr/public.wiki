@@ -1,9 +1,12 @@
 * https://blog.min.io/minio-batch-framework-expiry/
-
 * https://min.io/docs/minio/linux/reference/minio-mc/mc-batch-generate.html
 
 #### Create bucket and set versioning
 ```
+mc alias set play https://play.min.io:9000 Q3AM3UQ867SPQQA43P2F zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG
+mc admin info play
+mc rm --recursive --versions --force play/batch-expiry
+mc rb --force play/batch-expiry
 mc mb play/batch-expiry
 mc version enable play/batch-expiry
 ```
