@@ -73,7 +73,7 @@ CGO_ENABLED=1 go build --ldflags "-s -w" -trimpath -o ../kubectl-minio
 
 #### Confirm minio version is visible
 ```
-kubectl-minio tenant list
+./kubectl-minio tenant list
 ```
 
 ```
@@ -81,4 +81,14 @@ Tenant 'test', Namespace 'test', Total capacity 1.0 GiB
 
   Current status: Initialized 
   MinIO version: minio/minio:RELEASE.2024-03-10T02-53-48Z 
+```
+
+#### Confirm minio version is upgradeable
+```
+./kubectl-minio tenant upgrade test --image minio/minio:RELEASE.2024-03-10T02-53-48Z
+```
+```
+Upgrade is a one way process. Are you sure to upgrade Tenant 'test/test' from version minio/minio:RELEASE.2024-03-10T02-53-48Z to minio/minio:RELEASE.2024-03-10T02-53-48Z: y
+
+Upgrading Tenant 'test/test'
 ```
