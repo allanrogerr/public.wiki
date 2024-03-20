@@ -115,19 +115,31 @@ Added `test1` successfully.
 #### Test 2
 ```
 secrets:
-  name: myminio-env-configuration
-  accessKey: minio 
-  secretKey: minio123
   existingSecret:
     name: enabled
+tenant:
+  configuration:
+    name: my-existing-secret
 ```
 Expected outcome: 
-* installation fails
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+* helm prints warning
 
 Actual outcome
 ```
-Error: INSTALLATION FAILED: template: tenant/templates/tenant.yaml:30:27: executing "tenant/templates/tenant.yaml" at <.configuration.name>: nil pointer evaluating interface {}.name
-helm.go:84: [debug] template: tenant/templates/tenant.yaml:30:27: executing "tenant/templates/tenant.yaml" at <.configuration.name>: nil pointer evaluating interface {}.name
+HOOKS:
+MANIFEST:
+---
+# Source: tenant/templates/tenant-configuration.yaml
+# WARNING: 'secrets' is deprecated and will be removed in next minor release (i.e. v5.1.0). Please use 'tenant.configSecret' instead.
+---
+```
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test2 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
+```
+```
+Added `test2` successfully.
 ```
 
 
@@ -144,7 +156,7 @@ tenant:
     name: myminio-env-configuration
 ```
 Expected outcome: 
-* tenant does not start
+* tenant does not start since there is no existing secret called myminio-env-configuration
 * helm prints warning
 
 Actual outcome
@@ -210,7 +222,7 @@ tenant:
     existingSecret: true
 ```
 Expected outcome: 
-* helm install fails
+* helm install fails since fields secrets and tenant.configSecret are mutually exclusive
 Actual outcome
 ```
 Error: INSTALLATION FAILED: execution error at (tenant/templates/tenant-configuration.yaml:5:4): ERROR: '.secrets' and '.tenant.configSecret' are mutually exclusive. Please use 'tenant.configSecret' instead.
