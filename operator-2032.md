@@ -122,8 +122,7 @@ secrets:
     name: enabled
 ```
 Expected outcome: 
-* tenant does not start
-* helm prints warning
+* installation fails
 
 Actual outcome
 ```
@@ -193,7 +192,7 @@ Added `test4` successfully.
 
 
 ### Integration tests
-#### Test 1
+#### Test 5
 ```
 secrets:
   name: myminio-env-configuration
@@ -210,76 +209,99 @@ tenant:
     secretKey: minio123
     existingSecret: true
 ```
-Expected outcome: helm install fails
+Expected outcome: 
+* helm install fails
 Actual outcome
-
-
-#### Test 2
 ```
-tenant:
-  configuration:
-    name: my-existing-secret
-  configSecret:
-    name: myminio-env-configuration
-    accessKey: minio
-    secretKey: minio123
-    existingSecret: true
+Error: INSTALLATION FAILED: execution error at (tenant/templates/tenant-configuration.yaml:5:4): ERROR: '.secrets' and '.tenant.configSecret' are mutually exclusive. Please use 'tenant.configSecret' instead.
+helm.go:84: [debug] execution error at (tenant/templates/tenant-configuration.yaml:5:4): ERROR: '.secrets' and '.tenant.configSecret' are mutually exclusive. Please use 'tenant.configSecret' instead.
 ```
-Expected outcome: login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
-Actual outcome
-
-
-#### Test 3
-```
-tenant:
-  configuration:
-    name: my-existing-secret
-  configSecret:
-    existingSecret: true
-```
-Expected outcome: login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
-Actual outcome
-
-
-#### Test 4
-```
-tenant:
-  configuration:
-    name: my-existing-secret
-  configSecret:
-    name: myminio-env-configuration
-    accessKey: minio
-    secretKey: minio123
-    existingSecret: false
-```
-Expected outcome: tenant fails
-Actual outcome
-
-
-#### Test 5
-```
-tenant:
-  configuration:
-    name: myminio-env-configuration
-  configSecret:
-    name: myminio-env-configuration
-    accessKey: minio
-    secretKey: minio123
-    existingSecret: false
-```
-Expected outcome: login permitted with minio/minio123
-Actual outcome
 
 
 #### Test 6
 ```
 tenant:
   configuration:
+    name: my-existing-secret
+  configSecret:
+    name: myminio-env-configuration
+    accessKey: minio
+    secretKey: minio123
+    existingSecret: true
+```
+Expected outcome: 
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+Actual outcome
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test6 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
+```
+```
+Added `test6` successfully.
+```
+
+
+#### Test 7
+```
+tenant:
+  configuration:
+    name: my-existing-secret
+  configSecret:
+    existingSecret: true
+```
+Expected outcome: 
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+Actual outcome
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test7 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
+```
+```
+Added `test7` successfully.
+```
+
+
+#### Test 8
+```
+tenant:
+  configuration:
+    name: my-existing-secret
+  configSecret:
+    name: myminio-env-configuration
+    accessKey: minio
+    secretKey: minio123
+    existingSecret: false
+```
+Expected outcome: 
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+Actual outcome
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test8 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
+```
+```
+Added `test8` successfully.
+```
+
+
+#### Test 9
+```
+tenant:
+  configuration:
     name: myminio-env-configuration
   configSecret:
     name: myminio-env-configuration
     accessKey: minio
     secretKey: minio123
+    existingSecret: false
 ```
-Expected outcome: login permitted with minio/minio123
+Expected outcome: 
+* login permitted with minio/minio123
 Actual outcome
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test9 https://127.0.0.1:9000 minio minio123 --insecure
+```
+```
+Added `test9` successfully.
+```
