@@ -25,6 +25,13 @@ cat ~/.bashrc
 source ~/.profile
 ```
 
+#### Install mc
+```
+wget https://dl.min.io/client/mc/release/linux-amd64/mc
+chmod +x mc
+sudo mv mc /usr/local/bin
+```
+
 #### Install helm
 ```
 curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
@@ -59,6 +66,9 @@ kubectl create -f my-existing-secret.yaml
 
 All tests imply modifications to `values.yaml`. i.e.
 ```
+curl -O https://raw.githubusercontent.com/minio/operator/master/helm-releases/tenant-5.0.13.tgz
+tar -xvf tenant-5.0.13.tgz
+
 helm uninstall -n tenant1 tenant1
 helm install --namespace tenant1 --create-namespace tenant1 --debug ./tenant
 kubectl patch tenant -n tenant1 myminio --type='merge' -p '{"spec":{"requestAutoCert": false}}'
@@ -81,9 +91,25 @@ tenant:
     name: my-existing-secret
 ```
 Expected outcome: 
-	login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
-	helm prints warning
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+* helm prints warning
+
 Actual outcome
+```
+HOOKS:
+MANIFEST:
+---
+# Source: tenant/templates/tenant-configuration.yaml
+# WARNING: 'secrets' is deprecated and will be removed in next minor release (i.e. v5.1.0). Please use 'tenant.configSecret' instead.
+---
+```
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test1 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
+```
+```
+Added `test1` successfully.
+```
 
 
 #### Test 2
@@ -96,9 +122,14 @@ secrets:
     name: enabled
 ```
 Expected outcome: 
-	tenant does not start
-	helm prints warning
+* tenant does not start
+* helm prints warning
+
 Actual outcome
+```
+Error: INSTALLATION FAILED: template: tenant/templates/tenant.yaml:30:27: executing "tenant/templates/tenant.yaml" at <.configuration.name>: nil pointer evaluating interface {}.name
+helm.go:84: [debug] template: tenant/templates/tenant.yaml:30:27: executing "tenant/templates/tenant.yaml" at <.configuration.name>: nil pointer evaluating interface {}.name
+```
 
 
 #### Test 3
@@ -114,9 +145,18 @@ tenant:
     name: myminio-env-configuration
 ```
 Expected outcome: 
-	tenant does not start
-	helm prints warning
+* tenant does not start
+* helm prints warning
+
 Actual outcome
+```
+HOOKS:
+MANIFEST:
+---
+# Source: tenant/templates/tenant-configuration.yaml
+# WARNING: 'secrets' is deprecated and will be removed in next minor release (i.e. v5.1.0). Please use 'tenant.configSecret' instead.
+---
+```
 
 
 #### Test 4
@@ -130,10 +170,24 @@ tenant:
     name: myminio-env-configuration
 ```
 Expected outcome: 
-	login permitted with minio/minio123
-	helm prints warning
-Actual outcome
+* login permitted with minio/minio123
+* helm prints warning
 
+Actual outcome
+```
+HOOKS:
+MANIFEST:
+---
+# Source: tenant/templates/tenant-configuration.yaml
+# WARNING: 'secrets' is deprecated and will be removed in next minor release (i.e. v5.1.0). Please use 'tenant.configSecret' instead.
+```
+```
+kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
+mc alias set test4 https://127.0.0.1:9000 minio minio123 --insecure
+```
+```
+Added `test4` successfully.
+```
 
 ****
 
