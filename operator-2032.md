@@ -91,10 +91,10 @@ tenant:
     name: my-existing-secret
 ```
 Expected outcome: 
-* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD since `.secrets.existingSecret.name` exists and `.tenant.configuration.name=my-existing-secret`
 * helm prints warning
 
-Actual outcome
+Actual outcome:
 ```
 HOOKS:
 MANIFEST:
@@ -122,10 +122,10 @@ tenant:
     name: my-existing-secret
 ```
 Expected outcome: 
-* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD since `.secrets.existingSecret.name` exists and `.tenant.configuration.name=my-existing-secret`
 * helm prints warning
 
-Actual outcome
+Actual outcome:
 ```
 HOOKS:
 MANIFEST:
@@ -156,10 +156,10 @@ tenant:
     name: myminio-env-configuration
 ```
 Expected outcome: 
-* tenant does not start since there is no existing secret called myminio-env-configuration
+* tenant does not start since there is no existing secret called `myminio-env-configuration`
 * helm prints warning
 
-Actual outcome
+Actual outcome:
 ```
 HOOKS:
 MANIFEST:
@@ -181,10 +181,10 @@ tenant:
     name: myminio-env-configuration
 ```
 Expected outcome: 
-* login permitted with minio/minio123
+* login permitted with `minio/minio123` since `.secrets.existingSecret.name` does not exist, therefore a new secret called `myminio-env-configuration` is created and `.tenant.configuration.name=myminio-env-configuration`
 * helm prints warning
 
-Actual outcome
+Actual outcome:
 ```
 HOOKS:
 MANIFEST:
@@ -222,8 +222,9 @@ tenant:
     existingSecret: true
 ```
 Expected outcome: 
-* helm install fails since fields secrets and tenant.configSecret are mutually exclusive
-Actual outcome
+* helm install fails since fields `.secrets` and `.tenant.configSecret` are mutually exclusive
+
+Actual outcome:
 ```
 Error: INSTALLATION FAILED: execution error at (tenant/templates/tenant-configuration.yaml:5:4): ERROR: '.secrets' and '.tenant.configSecret' are mutually exclusive. Please use 'tenant.configSecret' instead.
 helm.go:84: [debug] execution error at (tenant/templates/tenant-configuration.yaml:5:4): ERROR: '.secrets' and '.tenant.configSecret' are mutually exclusive. Please use 'tenant.configSecret' instead.
@@ -242,8 +243,9 @@ tenant:
     existingSecret: true
 ```
 Expected outcome: 
-* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
-Actual outcome
+* login permitted with `ROOTUSERNAME/ROOTUSERPASSWORD` since `.tenant.configSecret.existingSecret=true` and `.tenant.configuration.name=my-existing-secret`
+
+Actual outcome:
 ```
 kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
 mc alias set test6 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
@@ -262,8 +264,9 @@ tenant:
     existingSecret: true
 ```
 Expected outcome: 
-* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
-Actual outcome
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD since `.tenant.configSecret.existingSecret=true` and `.tenant.configuration.name=my-existing-secret`
+
+Actual outcome:
 ```
 kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
 mc alias set test7 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
@@ -285,8 +288,9 @@ tenant:
     existingSecret: false
 ```
 Expected outcome: 
-* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD
-Actual outcome
+* login permitted with ROOTUSERNAME/ROOTUSERPASSWORD. Although `myminio-env-configuration` was created, the actual secret used to login is `my-existing-secret`
+
+Actual outcome:
 ```
 kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
 mc alias set test8 https://127.0.0.1:9000 ROOTUSERNAME ROOTUSERPASSWORD --insecure
@@ -308,8 +312,9 @@ tenant:
     existingSecret: false
 ```
 Expected outcome: 
-* login permitted with minio/minio123
-Actual outcome
+* login permitted with `minio/minio123`. `myminio-env-configuration` was created and the actual secret used to login is also `myminio-env-configuration`
+
+Actual outcome:
 ```
 kubectl --namespace tenant1 port-forward svc/myminio-hl 9000:9000 &
 mc alias set test9 https://127.0.0.1:9000 minio minio123 --insecure
