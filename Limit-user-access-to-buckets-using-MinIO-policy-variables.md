@@ -1,6 +1,6 @@
 https://min.io/docs/minio/linux/administration/identity-access-management/policy-based-access-control.html#id9
 
-###Using this, users that login have access ONLY to the buckets that begin with their username
+### Using this, users that login have access ONLY to the buckets that begin with their username
 
 #### Create policy
 ```
