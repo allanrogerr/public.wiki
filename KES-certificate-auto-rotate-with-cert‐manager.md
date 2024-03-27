@@ -1,11 +1,4 @@
-#### A.- Either automatically
-```
-kustomize build github.com/minio/operator/examples/kustomization/tenant-certmanager-kes
-```
-
-or
-
-#### B.- Manually create a TLS enabled minio operator and tenant, with kes e.g. https://github.com/allanrogerr/public/blob/main/minio/supporting-scripts/kes-k8s-operator-tenant.sh. Login
+#### Create a TLS enabled minio operator and tenant, with kes e.g. https://github.com/allanrogerr/public/blob/main/minio/supporting-scripts/kes-k8s-operator-tenant.sh. Login
 ```
 ssh -p 20412 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
