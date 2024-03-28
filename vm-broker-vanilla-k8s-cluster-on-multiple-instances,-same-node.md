@@ -25,10 +25,6 @@ loginctl enable-linger ubuntu
 
 ### Install linux kernel modules for k8s
 ```
-sudo apt-get update && sudo apt install linux-modules-6.2.0-35-generic && sudo touch /dev/kmsg
-```
-or
-```
 sudo apt-get update -y && \
 sudo apt-get upgrade -y && \
 sudo apt-get install linux-generic -y && \
