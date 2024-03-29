@@ -184,6 +184,16 @@ Run the following:
 kubeadm join 10.62.75.75:6443 --token cuulzw.ql3r8a7hl5yc6m0r --discovery-token-ca-cert-hash sha256:38ecb9f1bbab3e1bde3492efc8f6396c349bc59d2029d55ec99a8895d888cd42 
 ```
 
+#### May need to add missing file
+```
+/run/flannel/subnet.env
+
+FLANNEL_NETWORK=10.244.0.0/16
+FLANNEL_SUBNET=10.244.0.1/24
+FLANNEL_MTU=1450
+FLANNEL_IPMASQ=true
+```
+
 ### Validate
 Wait for joining then check status on `k8s-master`
 ```
