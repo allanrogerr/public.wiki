@@ -32,6 +32,7 @@ sudo apt-get dist-upgrade -y && \
 sudo apt-get install linux-headers-generic -y && \
 sudo touch /dev/kmsg
 sudo ln -s /lib/modules/6.2.0-39-generic /lib/modules/6.2.0-35-generic
+sudo ln -s /lib/modules/6.2.0-39-generic /lib/modules/6.5.0-25-generic
 ```
 
 ### Validate architecture before starting
