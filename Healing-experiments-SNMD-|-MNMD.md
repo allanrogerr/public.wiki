@@ -111,3 +111,51 @@ tail -1 /home/allan/disk0/minio/test/out.log/972648ef-f79f-4835-8462-e35d8f302f8
 ```
 ?p?J?)?^?Di??`?A˴??ܔk%A?c??ߎo螻?S????B/3\)6CedU?????nC???allan@minio-pg6:~$ 
 ```
+
+Attempt 4.- Run inspect and xlmeta. Enable bitrot
+see https://gist.github.com/allanrogerr/6c5fb33ef96310c3e80995cf3bc60824 and https://github.com/allanrogerr/public/wiki/mc-support-inspect-testing
+Identify distribution and data disks
+a.- append character to part.1
+```
+sudo echo "123" >> /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1 
+```
+Observe no heal
+```
+mc cat myminio/test/log.out | md5sum
+```
+
+b.- prepend character above part.1
+```
+printf '%s\n%s\n' "123" "$(cat /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1)" > /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1
+```
+Observe no heal
+```
+mc cat myminio/test/log.out | md5sum
+```
+
+c.- prepend character at start of part.1
+```
+printf '%s%s' "123" "$(cat /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1)" > /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1
+```
+Observe no heal
+```
+mc cat myminio/test/log.out | md5sum
+```
+
+d.- add character within part.1
+```
+vi /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1
+```
+Observe no heal
+```
+mc cat myminio/test/log.out | md5sum
+```
+
+d.- Clear part.1
+```
+echo "123" > /home/allan/disk0/minio/test/log.out/78dd295c-0b0c-4ecc-b7be-97508a664693/part.1
+```
+Observe no heal
+```
+mc cat myminio/test/log.out | md5sum
+```
