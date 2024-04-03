@@ -74,7 +74,7 @@ server {
 }
 ```
 
-#### Run on Local machine e.g.
+#### Run on Local machine e.g. login with the password set before
 ```
 ssh -L 5901:127.0.0.1:5901 -N -f -l allan allanroger.ddns.net
 ssh -L 5901:127.0.0.1:5901 -N -f -l allan 65.49.37.21 -p 4492
