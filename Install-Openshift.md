@@ -105,9 +105,19 @@ Click Mount, Save, Unmount, Save, Mount, Save, Unmount, Save - confirming each t
 #### 13.- Navigate to _Remote Control_ > _Remote Console_, then _Launch Console_. Open the Keyboard. Select in the upper menu, _Power Control_ > _Set Power Reset_
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/524f8f04-00c0-4dbf-975b-c5a840045fb4">
 **Be attentive!** Click F11 continuously when the screen prompts for it. This is to change to boot device temporarily. 
-Select the CDROM option. Wait for the system to fully boot.
+Select the CDROM option. Wait for the system to fully boot. The close the Console window and return the the Red Hat Openshift Installation.
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/32a05460-2742-436f-bee4-62c45338f80e">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/ba2ea6d6-a0ce-4524-928d-ed898d31db42">
 
+
+#### 14.- Back on the _Install OpenShift with the Assisted Installer_ > _Host discovery_ page, wait for the nodes to be discovered.
+Click the ellipsis at the end of the table and select _Change hostname`
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/f2cbd201-78f2-4217-8b57-b411557a855a">
+Change
+New hostname: `use last number in the host ip address e.g. 25, 26 and 27`
+Click _Change_
+Under _Role_, select _Control plane node_ from the dropdown
+<img width="1727" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6ef6dc02-0b63-453c-82ce-de1ec1320d96">
 
 
 
