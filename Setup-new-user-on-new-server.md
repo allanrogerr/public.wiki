@@ -31,7 +31,7 @@ sudo vi /home/eco/.ssh/authorized_keys
 
 #### Grant user access to all files
 ```
-sudo chown -R 1001:1001 /home/eco
+sudo chown -R eco:eco /home/eco
 ```
 
 #### Validate no password to ssh
