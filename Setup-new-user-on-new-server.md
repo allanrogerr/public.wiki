@@ -37,7 +37,8 @@ sudo chown -R 1001:1001 /home/eco
 #### Validate no password to ssh
 ```
 vi /etc/ssh/sshd_config
-#PasswordAuthentication yes
+UsePAM no
+PasswordAuthentication no
 ```
 
 #### Set port to non 22
@@ -54,4 +55,9 @@ sudo systemctl restart sshd
 #### Grant user default shell
 ```
 sudo usermod --shell /bin/bash eco
+```
+
+#### Validate
+```
+ssh eco@65.49.37.17 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -p 4492 -o PubkeyAuthentication=no
 ```
