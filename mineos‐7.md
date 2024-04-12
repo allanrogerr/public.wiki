@@ -131,11 +131,11 @@ Restarted `minio` successfully in 566 milliseconds
 `.cache.expiry.any` is out of scope since it always purges all cache if KES verifies the KMS to be online. This is a race condition.
 `.cache.expiry.offline` is also out of scope since it always purges all cache if KES verifies the KMS is offline. This is a race condition.
 
-* The KMS becomes temp. unavailable (network issue, maintence etc.) 
+* The KMS becomes temp. unavailable (network issue, maintenance etc.) 
 
 * MinIO gets restarted. This now fails because KES cannot find the MINIO_KMS_KES_KEY_NAME in its cache and it also cannot fetch it from the KMS backend because the KMS is not available.
 
-* This fix tests for the ability to encrypt and decrypt using the cached KMS key in KES. If this is in place, then MinIO is OK to startup.
+* This fix tests for the ability to encrypt and decrypt using the cached KMS key in KES. It also prevents KES from considering the KMS default key as `unused`. When both points as in place, and the cached key has not been purged due to a race with `.cache.expiry.any` or `.cache.expiry.offline`, then MinIO is OK to startup.
 
 ***
 
