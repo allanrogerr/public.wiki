@@ -4,7 +4,9 @@ See https://github.com/allanrogerr/public/wiki/kes-walkthru-(bare-metal-minio%E2
 ```
 cache:
   expiry:
+    any: 600s
     unused: 30s
+    offline: 600s
 ```
 
 #### Kill KMS process
@@ -110,6 +112,8 @@ pkill vault
 2024-04-10T21:50:52.684Z [INFO]  core: vault is sealed
 ```
 
+#### Wait for eviction (after 30 secs)
+
 #### Attempt to restart minio. Observe success
 ```
 ubuntu@kes-minio:~$ mc admin service restart minio
@@ -144,45 +148,9 @@ Restarted `minio` successfully in 566 milliseconds
 ```
 cache:
   expiry:
-    any: 30s
-    unused: 5s
-    offline: 60s
-```
-* Start vault, verify KES running, start MinIO, create and encrypt bucket with default key, upload data, kill vault, restart minio after 30s and before 60s
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/22a7f6f4-f6aa-4e31-921a-e1a9a03fccab">
-
-* Observe minio starts up
-![image](https://github.com/allanrogerr/public/assets/16472240/23d11ee2-a9d5-4e12-b5d9-eeee9370d4e2)
-
-* Validate existing minio encrypted data is accessible
-<img width="1727" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/7515ef9d-e402-4b01-b890-153aa24c7e96">
-
-* Validate new minio encrypted data is uploadable and accessible
-<img width="1727" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/20c1ce7f-409d-4d57-9a65-bfdb6b0d5107">
-
-* Validate encryption can be removed and new minio data is uploadable and accessible
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/ad227243-3efa-4dde-9bcd-3949f33c8084">
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/32557eef-df03-4b8b-80fd-223080d054cc">
-
-
-#### Test 1
-```
-cache:
-  expiry:
-    any: 30s
-    unused: 5s
-    offline: 60s
-```
-* Start vault, verify KES running, start MinIO, create and encrypt bucket with default key, upload data, kill vault, restart minio after 60s
-* Observe minio does not start up because offline was specified and exceeded
-![image](https://github.com/allanrogerr/public/assets/16472240/0d94fec9-6259-4baa-a6e7-03bb49d04736)
-
-
-#### Test 2
-```
-cache:
-  expiry:
+    any: 600s
     unused: 30s
+    offline: 600s
 ```
 * Start vault, verify KES running, start MinIO, create and encrypt bucket with default key, upload data, kill vault, restart minio after 30s
 * Observe minio starts up
@@ -199,16 +167,18 @@ cache:
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e81ea623-e1c9-4ab9-9700-6a72c63c6b34">
 
 
-#### Test 3
+#### Test 1
 ```
 cache:
   expiry:
-    unused: 10s
+    any: 600s
+    unused: 20s
+    offline: 600s
 ```
 * Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 10s
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/79c23a11-f969-420f-89aa-bd9fb93760f8">
 
-* Observe minio starts up
+* Observe minio starts up sometimes due to the inherent race condition
 <img width="1083" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/474f49f1-43a1-48a1-85f6-7334cb892cfa">
 
 * Validate existing minio encrypted data is accessible
@@ -223,12 +193,28 @@ cache:
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c17e0b5b-ac93-4826-a10e-c2c7d5f44f3d">
 
 
-
-#### Test 4
+#### Test 2
 ```
 cache:
   expiry:
+    any: 600s
+    unused: 10s
+    offline: 600s
+```
+* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 10s
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/79c23a11-f969-420f-89aa-bd9fb93760f8">
+
+* Observe minio starts up sometimes due to the inherent race condition
+<img width="1083" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/474f49f1-43a1-48a1-85f6-7334cb892cfa">
+
+
+#### Test 3
+```
+cache:
+  expiry:
+    any: 600s
     unused: 5s
+    offline: 600s
 ```
 * Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 5s
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/481329d6-03ef-4bd2-8275-3a64cc4a085c">
