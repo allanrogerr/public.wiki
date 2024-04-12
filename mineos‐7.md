@@ -1,6 +1,11 @@
 See https://github.com/allanrogerr/public/wiki/kes-walkthru-(bare-metal-minio%E2%80%90kes%E2%80%90vault) for initial setups
 
-### After kes-walkthru
+### After kes-walkthru using KES configuration:
+```
+cache:
+  expiry:
+    unused: 30s
+```
 
 #### Kill KMS process
 ```
@@ -19,7 +24,7 @@ pkill vault
 2024-04-10T21:50:52.684Z [INFO]  core: vault is sealed
 ```
 
-#### Wait for eviction (default 30 secs)
+#### Wait for eviction (after 30 secs)
 
 #### Attempt to restart minio. Observe failure
 ```
@@ -122,9 +127,11 @@ Restarted `minio` successfully in 566 milliseconds
 #### Note
 * MinIO starts and decrypts its IAM data using the key MINIO_KMS_KES_KEY_NAME. Therefore, KES has to fetch the key from the KMS backend (if not cached already). 
 
-* After some time KES evicts the key MINIO_KMS_KES_KEY_NAME from the cache since its not used by MinIO. 
+* After some time KES evicts the key MINIO_KMS_KES_KEY_NAME from the cache since its not used by MinIO. See usage of `.cache.expiry.unused`. 
+`.cache.expiry.any` is out of scope since it always purges all cache if KES verifies the KMS to be online. This is a race condition.
+`.cache.expiry.offline` is also out of scope since it always purges all cache if KES verifies the KMS is offline. This is a race condition.
 
-* The KMS becomes temp. unavailable (network issue, maintance etc.) 
+* The KMS becomes temp. unavailable (network issue, maintence etc.) 
 
 * MinIO gets restarted. This now fails because KES cannot find the MINIO_KMS_KES_KEY_NAME in its cache and it also cannot fetch it from the KMS backend because the KMS is not available.
 
@@ -133,36 +140,6 @@ Restarted `minio` successfully in 566 milliseconds
 ***
 
 ### Tests - Modify the KES configuration
-#### Considering
-```
-cache:
-  # Cache expiry specifies when cache entries expire.
-  expiry:
-    # Period after which any cache entries are discarded.
-    # It determines how often the KES server has to fetch
-    # a secret key from the KMS.
-    #
-    # If not set, KES will default to an expiry of 5 minutes.
-    any: 30s
-    # Period after which all unused cache entries are discarded.
-    # It determines how often "not frequently" used secret keys
-    # must be fetched from the KMS.
-    #
-    # If not set, KES will default to an expiry of 30 seconds.
-    unused: 5s
-    # Period after which any cache entries in the offline cache
-    # are discarded.
-    # It determines how long the KES server can serve stateless
-    # requests when the KMS key store has become unavailable -
-    # for example, due to a network outage.
-    #
-    # If not set, KES will disable the offline cache.
-    #
-    # Offline caching should only be enabled when trying to
-    # reduce the impact of the KMS key store being unavailable.
-    offline: 60s
-```
-
 #### Test 0
 ```
 cache:
@@ -171,7 +148,7 @@ cache:
     unused: 5s
     offline: 60s
 ```
-* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 30s and before 60s
+* Start vault, verify KES running, start MinIO, create and encrypt bucket with default key, upload data, kill vault, restart minio after 30s and before 60s
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/22a7f6f4-f6aa-4e31-921a-e1a9a03fccab">
 
 * Observe minio starts up
@@ -196,46 +173,65 @@ cache:
     unused: 5s
     offline: 60s
 ```
-* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 60s
+* Start vault, verify KES running, start MinIO, create and encrypt bucket with default key, upload data, kill vault, restart minio after 60s
 * Observe minio does not start up because offline was specified and exceeded
 ![image](https://github.com/allanrogerr/public/assets/16472240/0d94fec9-6259-4baa-a6e7-03bb49d04736)
 
 
-#### Test 
-Caveat - if KES runs DeleteAll against its cache while the KMS is still online and before it detects the KMS offline (it checks every `10s`) (see `any: 60s`), then the cache is lost and MinIO will not be able to start up. It is a race condition. Therefore `any` should be kept as high as possible to minimize this risk.
-Similarly `unused` is not used when the KMS is detected offline.
-In the below specific case, although `unused` is no specified, it takes a default of 30s.
-```
-cache:
-  expiry:
-    any: 600s
-    offline: 600s
-```
-* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 60s and before 120s
-* Observe minio starts up
-* Validate existing minio encrypted data is accessible
-* Validate new minio encrypted data is uploadable and accessible
-* Validate encryption can be removed and new minio data is uploadable and accessible
-
-
 #### Test 2
-````
+```
 cache:
   expiry:
-    any: 30s
+    unused: 30s
 ```
-* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 60s
+* Start vault, verify KES running, start MinIO, create and encrypt bucket with default key, upload data, kill vault, restart minio after 30s
 * Observe minio starts up
+<img width="1157" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/4e4b390d-9b46-464f-bfd3-1571d0ba4990">
+
 * Validate existing minio encrypted data is accessible
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e3cb82bc-4a73-4c8b-bcd8-698ee7fc8364">
+
 * Validate new minio encrypted data is uploadable and accessible
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/14624cde-f9de-431d-84be-bf87c47504a7">
+
 * Validate encryption can be removed and new minio data is uploadable and accessible
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/47253904-6e1e-488c-8642-54c70a17455d">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e81ea623-e1c9-4ab9-9700-6a72c63c6b34">
 
 
-#### Test 3 (no cache)
-* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 60s
+#### Test 3
+```
+cache:
+  expiry:
+    unused: 10s
+```
+* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 10s
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/79c23a11-f969-420f-89aa-bd9fb93760f8">
+
 * Observe minio starts up
+<img width="1083" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/474f49f1-43a1-48a1-85f6-7334cb892cfa">
+
 * Validate existing minio encrypted data is accessible
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/fcc94b0e-f10c-49e0-a117-67d02c2360b0">
+
 * Validate new minio encrypted data is uploadable and accessible
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/6e9beb0e-3e2c-47ad-84c0-e37514e5eaf4">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a63b7e78-5e06-4899-ba2c-0ab3438eef73">
+
 * Validate encryption can be removed and new minio data is uploadable and accessible
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/381ae611-863b-4464-b7fd-124e99071b16">
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c17e0b5b-ac93-4826-a10e-c2c7d5f44f3d">
 
 
+
+#### Test 4
+```
+cache:
+  expiry:
+    unused: 5s
+```
+* Start vault, verify KES running, start MinIO, create and encrypt bucket, upload data, kill vault, restart minio after 5s
+<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/481329d6-03ef-4bd2-8275-3a64cc4a085c">
+
+* Observe minio does not start up because KES cache was purged before it could be refreshed by minio
+<img width="1081" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/f59236bd-7974-4846-9a09-6e317e7b07f0">
