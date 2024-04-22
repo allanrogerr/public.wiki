@@ -61,3 +61,10 @@ sudo usermod --shell /bin/bash eco
 ```
 ssh eco@65.49.37.17 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -p 4492 -o PubkeyAuthentication=no
 ```
+
+#### May need to unlock user
+```
+sudo usermod -p 123 eco
+sudo usermod --unlock eco
+sudo usermod -p '' eco
+```
