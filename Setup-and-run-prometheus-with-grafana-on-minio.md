@@ -1,5 +1,5 @@
 1.-
-#### Using vm-broker or some other tool, create an ubuntu machine accessible. Connect to it.
+#### Using vm-broker or some other tool, create an ubuntu instance. Connect to it.
 #### e.g. on vm-broker
 ```
 ssh -p <ssh-port> ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
