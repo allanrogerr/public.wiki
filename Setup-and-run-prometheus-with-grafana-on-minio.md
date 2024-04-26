@@ -11,14 +11,14 @@ loginctl enable-linger ubuntu
 
 #### Download `mc` and set minio alias; generate the prometheus yml (copy paste this code after changing you minio endpoint/creds)
 ```
-mkdir -p ~/mc && cd ~/mc && rm -rf mc* && wget http://dl.min.io/client/mc/release/linux-amd64/mc
-chmod +x mc && cd ~
-~/mc/mc alias set acme <minio-endpoint> <minio-user> <minio-password>
-~/mc/mc admin info acme
-echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme bucket)" > prometheus.yml
-echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme cluster)" >> prometheus.yml
-echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme node)" >> prometheus.yml
-echo -e "global:\n  scrape_interval: 15s\n$(~/mc/mc admin prometheus generate acme resource)" >> prometheus.yml
+wget http://dl.min.io/client/mc/release/linux-amd64/mc
+chmod +x mc && sudo mv mc /usr/local/bin
+mc alias set acme <minio-endpoint> <minio-user> <minio-password>
+mc admin info acme
+echo -e "global:\n  scrape_interval: 15s\n$(mc admin prometheus generate acme bucket)" > prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(mc admin prometheus generate acme cluster)" >> prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(mc admin prometheus generate acme node)" >> prometheus.yml
+echo -e "global:\n  scrape_interval: 15s\n$(mc admin prometheus generate acme resource)" >> prometheus.yml
 
 ```
 
