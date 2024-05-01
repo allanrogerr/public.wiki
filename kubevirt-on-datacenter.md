@@ -1,3 +1,4 @@
+```
 kubectl -n vms create secret generic lab-0-public-key --from-file=key1=/Users/allanreid/.ssh/id_ecdsa.pub
 
 kubectl delete virtualmachine.kubevirt.io/ubuntu-cloud-base-lab-0 -n vms
@@ -115,4 +116,5 @@ kubectl create -f ubuntu-cloud-base-lab-0-nodeport.yaml
 kubectl -n vms get svc 
 
 ssh -i /Users/allanreid/.ssh/id_ecdsa.pub ubuntu@64.71.151.78 -p 30022
-./virtctl -n vms ssh -i /Users/allanreid/.ssh/id_ecdsa.pub ubuntu@ubuntu-cloud-base-lab-0 -p 22
+./virtctl -n vms ssh -i /Users/allanreid/.ssh/id_ecdsa.pub ubuntu@ubuntu-cloud-base-lab-0 -p 22 --local-ssh-opts="-o StrictHostKeyChecking=no" --local-ssh=true
+```
