@@ -64,7 +64,7 @@ spec:
           userData: |
             #cloud-config
             ssh_authorized_keys:
-            - ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBNAP5+uJ/C0zBiUZ/UrvRf/+hyhliApW+J3bjH2g521MoceVPyAgEjCOhJWfXEFcUisIySDIVqpuMUh7Q2J/aKU= allanreid@Allans-MBP
+            - ecdsa-sha2-nistp256 abc123
             user: ubuntu
         name: cloudinitdisk
   dataVolumeTemplates:
@@ -140,7 +140,7 @@ kubectl create -f ubuntu-cloud-base-lab-0-nodeport.yaml
 kubectl -n vms get svc 
 ```
 ```
-ssh -i /Users/allanreid/.ssh/id_ecdsa ubuntu@64.71.151.67 -p 30022 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
+ssh -i /Users/allanreid/.ssh/id_ecdsa ubuntu@1.2.3.4 -p 30022 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
 ```
 or
 ```
