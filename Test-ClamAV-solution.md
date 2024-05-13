@@ -64,80 +64,76 @@ cd scanner && git checkout main
 docker run -d -p 5000:5000 --restart always --name registry registry:2
 docker build -t localhost:5000/scanner:latest .
 docker push localhost:5000/scanner:latest
-docker run -d -p 8080:8080 -e CLAMD_HOST=clamav --link=clamav --name scanner localhost:5000/scanner:latest
+docker run -d -p 10080:8080 -e CLAMD_HOST=clamav --link=clamav --name scanner localhost:5000/scanner:latest
 ```
 
 
 #### Tests
 ##### 0
 ```
-curl -i http://localhost:8080/
+curl -i http://localhost:10080/ping
 ```
 ```
 HTTP/1.1 200 OK
-Content-Type: application/json
-Vary: Origin
-Date: Thu, 02 May 2024 22:31:17 GMT
-Content-Length: 5
+Date: Mon, 13 May 2024 13:38:10 GMT
+Content-Length: 3
+Content-Type: text/plain; charset=utf-8
 
-"OK"
+OK
 ```
 
 ##### 1
 ```
 docker stop clamav
-curl -i http://localhost:8080/
+curl -i http://localhost:10080/ping
 ```
 ```
 HTTP/1.1 500 Internal Server Error
-Content-Type: application/json
-Vary: Origin
-Date: Thu, 02 May 2024 22:32:31 GMT
-Content-Length: 35
+Content-Type: text/plain; charset=utf-8
+X-Content-Type-Options: nosniff
+Date: Mon, 13 May 2024 13:38:36 GMT
+Content-Length: 21
 
-{"message":"Could not ping clamd"}
+Could not ping clamd
 ```
 
 ##### 2
 ```
-curl -i -F "name=README.md" -F "file=@./README.md" http://localhost:8080/scan
+curl -i -F "name=README.md" -F "file=@./README.md" http://localhost:10080/scan/stream
 ```
 ```
-HTTP/1.1 500 Internal Server Error
+HTTP/1.1 200 OK
 Content-Type: application/json
-Vary: Origin
-Date: Thu, 02 May 2024 22:33:15 GMT
-Content-Length: 131
+Date: Mon, 13 May 2024 13:41:09 GMT
+Content-Length: 5
 
-{"Raw":"Could not scan chunk","Description":"dial tcp 172.17.0.2:3310: i/o timeout","Path":"","Hash":"","Size":0,"Status":"ERROR"}
+null
 ```
 
 ##### 3
 ```
 docker start clamav
-curl -i -F "name=README.md" -F "file=@./README.md" http://localhost:8080/scan
+curl -i -F "name=README.md" -F "file=@./README.md" http://localhost:10080/scan/stream
 ```
 ```
 HTTP/1.1 200 OK
 Content-Type: application/json
-Vary: Origin
-Date: Thu, 02 May 2024 22:34:14 GMT
-Content-Length: 87
+Date: Mon, 13 May 2024 13:40:31 GMT
+Content-Length: 89
 
-{"Raw":"stream: OK","Description":"","Path":"stream","Hash":"","Size":0,"Status":"OK"}
+[{"Raw":"stream: OK","Description":"","Path":"stream","Hash":"","Size":0,"Status":"OK"}]
 ```
 
 ##### 4
 ```
 echo 'X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*' > clamav-eicar
-curl -i -F "name=clamav-eicar" -F "file=@./clamav-eicar" http://localhost:8080/scan
+curl -i -F "name=clamav-eicar" -F "file=@./clamav-eicar" http://localhost:10080/scan/stream
 ``` 
 ```
-HTTP/1.1 451 Unavailable For Legal Reasons
+HTTP/1.1 200 OK
 Content-Type: application/json
-Vary: Origin
-Date: Thu, 02 May 2024 22:37:23 GMT
-Content-Length: 124
+Date: Mon, 13 May 2024 13:42:02 GMT
+Content-Length: 89
 
-{"Raw":"stream: Eicar-Signature FOUND","Description":"Eicar-Signature","Path":"stream","Hash":"","Size":0,"Status":"FOUND"}
+[{"Raw":"stream: OK","Description":"","Path":"stream","Hash":"","Size":0,"Status":"OK"}]
 ```
