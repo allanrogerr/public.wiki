@@ -80,8 +80,9 @@ vi vault.key # on kes-vault
 ```
 
 #### Configure Vault Server
-vi vault-config.json
 ```
+vi vault-config.json
+
 # starts a single Vault server instance on port 9020
 {
   "api_addr": "https://127.0.0.1:9020",
@@ -104,7 +105,7 @@ vi vault-config.json
   },
   "disable_mlock": true
 }
-
+```
 #### Start vault server
 ```
 sudo setcap cap_ipc_lock=+ep $(readlink -f $(which vault))
