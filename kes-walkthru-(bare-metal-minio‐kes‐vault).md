@@ -317,6 +317,7 @@ role_id    ddb8bf00-cb6b-78a3-78cb-9a436d7a8f1d
 ```
 vault write -f auth/approle/role/kes-server/secret-id 
 ```
+```
 Key                   Value
 ---                   -----
 secret_id             e1828bff-ace5-adc1-20df-eb325f340f6d
