@@ -328,6 +328,7 @@ secret_id_ttl         0s
 ```
 vault write -f auth/approle/role/kes-server-readonly/secret-id 
 ```
+```
 Key                   Value
 ---                   -----
 secret_id             6fefec65-9ca4-7c8b-302b-e8253b73114a
