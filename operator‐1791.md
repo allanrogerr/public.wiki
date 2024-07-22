@@ -22,7 +22,7 @@ kubectl -n minio-operator delete pods -l app.kubernetes.io/name=operator
 kubectl -k examples/kustomization/tenant-lite
 ```
 
-#### Helm
+##### Helm
 ##### Uncomment `# certExpiryAlertThreshold: 1` from helm/tenant/values.yaml
 ```
 helm package ~/Projects/operator/helm/tenant
@@ -55,7 +55,7 @@ metadata:
 type: kubernetes.io/tls
 EOF
 
-k apply -f myminio-external-server-certificate-0-secret.yaml
+kubectl apply -f myminio-external-server-certificate-0-secret.yaml
 
 cat << EOF > myminio-external-server-certificate-1-secret.yaml
 apiVersion: v1
@@ -71,7 +71,7 @@ metadata:
 type: kubernetes.io/tls
 EOF
 
-k apply -f myminio-external-server-certificate-1-secret.yaml
+kubectl apply -f myminio-external-server-certificate-1-secret.yaml
 
 kubectl patch tenant -n tenant-lite-helm myminio --type='merge' -p  '{"spec":{"externalCertSecret": [{"name": "myminio-external-server-certificate-0","type": "kubernetes.io/tls"},{"name": "myminio-external-server-certificate-1","type": "kubernetes.io/tls"}] }}'
 ```
