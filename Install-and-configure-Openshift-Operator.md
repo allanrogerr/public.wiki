@@ -61,6 +61,7 @@ Using `mc` generate the necessary scrape configuration. Create a `prometheus.yml
 ```
 mc admin prometheus generate acme cluster
 ```
+```
 cat << EOF > prometheus.yml
 global:
   scrape_interval: 15s
