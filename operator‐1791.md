@@ -27,7 +27,7 @@ kubectl -k examples/kustomization/tenant-lite
 ```
 helm package ~/Projects/operator/helm/tenant
 kubectl delete ns tenant-lite-helm
-helm install --namespace tenant-lite-helm --create-namespace tenant-lite-helm ~/Downloads/tenant-6.0.0.tgz -f ~/Downloads/tenant/values.yaml
+helm install --namespace tenant-lite-helm --create-namespace tenant-lite-helm ~/Downloads/tenant-6.0.0.tgz
 ```
 
 #### Create expired and expiring certificates as in https://github.com/allanrogerr/public/wiki/Console%3A-add-time-left-to-certificates-%231130
