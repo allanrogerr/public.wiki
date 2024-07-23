@@ -85,4 +85,5 @@ kubectl patch tenant -n tenant-lite-helm myminio --type='merge' -p  '{"spec":{"c
 * if certExpiryAlertThreshold is not present then all certificate expiry events are reported
 * if the whole number of days left for a certificate to expire is less than certExpiryAlertThreshold then this certificate expiry events are reported
 * if the whole number of days left for a certificate to expire is greater than or equal to certExpiryAlertThreshold then this certificate expiry events are not reported
+* expired certificate events are always reported
 <img width="1157" alt="image" src="https://github.com/user-attachments/assets/f967e690-b359-4684-b16a-6435332896c0">
