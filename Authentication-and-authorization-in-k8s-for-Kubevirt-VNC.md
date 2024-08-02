@@ -1,3 +1,6 @@
+https://kubevirt.io/2018/KubeVirt-API-Access-Control.html
+https://hbayraktar.medium.com/how-to-create-a-user-in-a-kubernetes-cluster-and-grant-access-bfeed991a0ef
+
 #### Authentication
 
 Generate a Key Pair and Certificate Signing Request (CSR)
