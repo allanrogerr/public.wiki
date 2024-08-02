@@ -1,5 +1,6 @@
 https://kubevirt.io/2022/KubeVirt-installing_Microsoft_Windows_11_from_an_iso.html
 https://kubevirt.io/2020/KubeVirt-installing_Microsoft_Windows_from_an_iso.html
+https://techcommunity.microsoft.com/t5/windows-11/how-to-bypass-windows-11-system-requirements-during-installation/m-p/4060758
 
 ```
 export TAG=$(curl -s -w %{redirect_url} https://github.com/kubevirt/containerized-data-importer/releases/latest)
