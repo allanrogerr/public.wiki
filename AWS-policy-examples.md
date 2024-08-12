@@ -82,3 +82,51 @@ User can list memes/outgoing but it cannot list memes/incoming
     ]
 }
 ```
+
+User can get/put on a given prefix
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AllowBucketAccess",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetBucketLocation"
+            ],
+            "Resource": [
+                "arn:aws:s3:::test-bucket"
+            ]
+        },
+        {
+            "Sid": "AllowUploadToPrefix",
+            "Effect": "Allow",
+            "Action": [
+                "s3:PutObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::test-bucket/memes/*"
+            ]
+        },
+        {
+            "Sid": "AllowListingPrefix",
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Resource": [
+                "arn:aws:s3:::test-bucket"
+            ],
+            "Condition": {
+                "StringLike": {
+                    "s3:prefix": [
+                        "memes",
+                        "memes/*"
+                    ]
+                }
+            }
+        }
+    ]
+}
+
+```
