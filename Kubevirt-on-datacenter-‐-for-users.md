@@ -129,7 +129,7 @@ spec:
             user: ubuntu
             password: ubuntu
             chpasswd: { expire: False }
-            ssh_pwauth: True
+            ssh_pwauth: False
         name: cloudinitdisk
   dataVolumeTemplates:
   - metadata:
