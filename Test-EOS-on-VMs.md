@@ -128,7 +128,7 @@ service/eos-controller-hl created
 statefulset.apps/eos-controller created
 ```
 
-### Or to apply the latest code:
+### Or to apply the latest code, the recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-EOS-on-VMs#set-up-nodeport-to-expose-the-console-service)
 ```
 cd ~/github/eos-controller
 kubectl delete ns eos
