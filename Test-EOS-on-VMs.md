@@ -52,8 +52,8 @@ Follow the instructions on GitHub to create an SSH key and add it to your accoun
 Summary (for Linux or macOS):
 
 - `ssh-keygen -t ed25519 -C "your_email@example.com"`
-- eval "$(ssh-agent -s)"
-- ssh-add ~/.ssh/id_ed25519
+- `eval "$(ssh-agent -s)"`
+- `ssh-add ~/.ssh/id_ed25519`
 
 See the linked GitHub docs for additional details, such as using the Apple keychain.
 Make sure you can access the `miniohq` organization to clone repositories to the VM.
@@ -100,7 +100,7 @@ The following clones the `eos-controller` repo into a new directory and installs
 ```
 mkdir -p ~/github && cd ~/github
 git clone git@github.com:miniohq/eos-controller.git
-kubectl apply -k ~/github/eos-controller
+kubectl apply -k ~/github/eos-controller/resources/edge/
 ```
 
 Example output:
@@ -126,6 +126,14 @@ clusterrolebinding.rbac.authorization.k8s.io/eos-controller-sa-binding created
 service/eos-controller created
 service/eos-controller-hl created
 statefulset.apps/eos-controller created
+```
+
+### Or to apply the latest code:
+```
+cd ~/github/eos-controller
+kubectl delete ns eos
+git fetch
+kubectl apply -k ./resources/edge/
 ```
 
 ### Set up NodePort to expose the console service
