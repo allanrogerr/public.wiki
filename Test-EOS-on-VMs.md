@@ -147,11 +147,10 @@ kubectl patch service -n eos eos-controller -p '{"spec":{"ports":[{"name": "http
 ### Access the Route provided to connect to the console
 
 In a browser, go to your console URL to access the EOS console.
-
-Example:
-
 ```
-https://eos-myname-1-vm-images.apps.openshift.min.dev
+https://<vm-name>-vm-images.apps.openshift.min.dev
 ```
+
+Example, if your console terminal states `ubuntu@miniohq-allan-1`, then navigate to `https://miniohq-allan-1-vm-images.apps.openshift.min.dev`
 
 <img width="1722" alt="image" src="https://github.com/user-attachments/assets/5fa439af-aac5-4824-8cdb-a0b58ea3b395">
