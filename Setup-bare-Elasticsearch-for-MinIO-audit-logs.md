@@ -216,10 +216,6 @@ curl -X POST "${ES_URL}/${INDEX}/_doc" \
   -d '{"test1":"testD"}' \
   --cacert /tmp/ca.crt
 
-curl -X GET "${ES_URL}/${INDEX}/_doc/bE-PgJEBVqwKBTSEwaaO" \
--H 'Content-Type: application/json' \
---cacert /tmp/ca.crt
-
 curl -X GET "${ES_URL}/${INDEX}/_search?pretty" \
 -H "Content-Type: application/json" -d'
 {
