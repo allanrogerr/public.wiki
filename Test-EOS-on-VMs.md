@@ -1,7 +1,7 @@
 ## Obtain a VM.
 
 Provide your SSH public key (or GitHub key) to Allan.
-A`curl` command like the following returns a JSON object containing all your configured keys:
+A `curl` command like the following returns a JSON object containing all your configured keys:
 
 ```
 `curl https://api.github.com/users/myname/keys` 
@@ -62,10 +62,10 @@ You can use an existing key if you like, but these are temporary machines so a u
 
 ### Create a `kind` Kubernetes cluster
 
-Download the following configuration file from the private `eos-controller` repo:
+Download the following configuration file from the private `aistor` repo:
 
 ```
-https://github.com/miniohq/eos-controller/blob/master/testing/kind-config-x4.yaml
+https://github.com/miniohq/aistor/blob/master/testing/kind-config-x4.yaml
 ```
 
 Use the configuration file to create a cluster:
@@ -95,18 +95,18 @@ Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/
 
 ## Clone the repo and install EOS
 
-The following clones the `eos-controller` repo into a new directory and installs EOS:
+The following clones the `aistor` repo into a new directory and installs EOS:
 
 ```
 mkdir -p ~/github && cd ~/github
-git clone git@github.com:miniohq/eos-controller.git
-kubectl apply -k ~/github/eos-controller/resources/edge/
+git clone git@github.com:miniohq/aistor.git
+kubectl apply -k ~/github/aistor/resources/edge/
 ```
 
 Example output:
 
 ```
-Cloning into 'eos-controller'...
+Cloning into 'aistor'...
 The authenticity of host 'github.com (140.82.116.4)' can't be established.
 ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
 This key is not known by any other names.
@@ -120,17 +120,17 @@ Receiving objects: 100% (46111/46111), 54.99 MiB | 20.60 MiB/s, done.
 Resolving deltas: 100% (36161/36161), done.
 
 namespace/eos created
-serviceaccount/eos-controller-sa created
-clusterrole.rbac.authorization.k8s.io/eos-controller-sa-role created
-clusterrolebinding.rbac.authorization.k8s.io/eos-controller-sa-binding created
-service/eos-controller created
-service/eos-controller-hl created
-statefulset.apps/eos-controller created
+serviceaccount/aistor-sa created
+clusterrole.rbac.authorization.k8s.io/aistor-sa-role created
+clusterrolebinding.rbac.authorization.k8s.io/aistor-sa-binding created
+service/aistor created
+service/aistor-hl created
+statefulset.apps/aistor created
 ```
 
 ### Or to apply the latest code, the recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-EOS-on-VMs#set-up-nodeport-to-expose-the-console-service)
 ```
-cd ~/github/eos-controller
+cd ~/github/aistor
 kubectl delete ns eos
 git fetch
 kubectl apply -k ./resources/edge/
@@ -141,7 +141,7 @@ kubectl apply -k ./resources/edge/
 The following command configures a nodePort for accessing the console in a browser:
 
 ```
-kubectl patch service -n eos eos-controller -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30081}],"type": "NodePort"}}'
+kubectl patch service -n eos aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30081}],"type": "NodePort"}}'
 ```
 
 ### Access the Route provided to connect to the console
