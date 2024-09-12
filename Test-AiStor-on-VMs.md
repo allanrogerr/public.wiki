@@ -71,13 +71,13 @@ https://github.com/miniohq/aistor/blob/master/testing/kind-config-x4.yaml
 Use the configuration file to create a cluster:
 
 ```
-kind create cluster --config kind-config-x4.yaml --name eos
+kind create cluster --config kind-config-x4.yaml --name aistor
 ```
 
 Example output:
 
 ```
-Creating cluster "eos" ...
+Creating cluster "aistor" ...
  ✓ Ensuring node image (kindest/node:v1.30.0) 🖼 
  ✓ Preparing nodes 📦 📦 📦 📦 📦  
  ✓ Writing configuration 📜 
@@ -85,10 +85,10 @@ Creating cluster "eos" ...
  ✓ Installing CNI 🔌 
  ✓ Installing StorageClass 💾 
  ✓ Joining worker nodes 🚜 
-Set kubectl context to "kind-eos"
+Set kubectl context to "kind-aistor"
 You can now use your cluster with:
 
-kubectl cluster-info --context kind-eos
+kubectl cluster-info --context kind-aistor
 
 Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
 ```
@@ -131,7 +131,7 @@ statefulset.apps/aistor created
 ### Or to apply the latest code, the recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-EOS-on-VMs#set-up-nodeport-to-expose-the-console-service)
 ```
 cd ~/github/aistor
-kubectl delete ns eos
+kubectl delete ns aistor
 git fetch
 kubectl apply -k ./resources/edge/
 ```
@@ -141,7 +141,7 @@ kubectl apply -k ./resources/edge/
 The following command configures a nodePort for accessing the console in a browser:
 
 ```
-kubectl patch service -n eos aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30081}],"type": "NodePort"}}'
+kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30081}],"type": "NodePort"}}'
 ```
 
 ### Access the Route provided to connect to the console
