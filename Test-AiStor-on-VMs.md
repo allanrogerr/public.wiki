@@ -16,7 +16,7 @@ VM:
 ssh ubuntu@a.b.c.d -p 3xxxx
 ```
 
-EOS console (installation steps below)
+AiStore console (installation steps below)
 ```
 https://miniohq-myname-1-vm-images.apps.openshift.min.dev/setup
 ```
