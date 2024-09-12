@@ -7,7 +7,7 @@ A `curl` command like the following returns a JSON object containing all your co
 `curl https://api.github.com/users/myname/keys` 
 ```
 
-Allan will configure a unique VM with a NodePort, allowing you ssh access to the host and browser access to the EOS console.
+Allan will configure a unique VM with a NodePort, allowing you ssh access to the host and browser access to the AiStor console.
 
 For example:
 
@@ -93,9 +93,9 @@ kubectl cluster-info --context kind-aistor
 Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
 ```
 
-## Clone the repo and install EOS
+## Clone the repo and install AiStor
 
-The following clones the `aistor` repo into a new directory and installs EOS:
+The following clones the `aistor` repo into a new directory and installs AiStor:
 
 ```
 mkdir -p ~/github && cd ~/github
@@ -119,7 +119,7 @@ remote: Total 46111 (delta 4373), reused 5393 (delta 4116), pack-reused 40216 (f
 Receiving objects: 100% (46111/46111), 54.99 MiB | 20.60 MiB/s, done.
 Resolving deltas: 100% (36161/36161), done.
 
-namespace/eos created
+namespace/aistor created
 serviceaccount/aistor-sa created
 clusterrole.rbac.authorization.k8s.io/aistor-sa-role created
 clusterrolebinding.rbac.authorization.k8s.io/aistor-sa-binding created
@@ -128,7 +128,7 @@ service/aistor-hl created
 statefulset.apps/aistor created
 ```
 
-### Or to apply the latest code, the recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-EOS-on-VMs#set-up-nodeport-to-expose-the-console-service)
+### Or to apply the latest code, the recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodeport-to-expose-the-console-service)
 ```
 cd ~/github/aistor
 kubectl delete ns aistor
@@ -146,7 +146,7 @@ kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","po
 
 ### Access the Route provided to connect to the console
 
-In a browser, go to your console URL to access the EOS console.
+In a browser, go to your console URL to access the AiStor console.
 ```
 https://<vm-name>-vm-images.apps.openshift.min.dev
 ```
