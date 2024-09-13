@@ -153,4 +153,4 @@ https://<vm-name>-vm-images.apps.openshift.min.dev
 
 Example, if your console terminal states `ubuntu@miniohq-allan-1`, then navigate to `https://miniohq-allan-1-vm-images.apps.openshift.min.dev`
 
-<img width="1722" alt="image" src="https://github.com/user-attachments/assets/5fa439af-aac5-4824-8cdb-a0b58ea3b395">
+<img width="1728" alt="image" src="https://github.com/user-attachments/assets/2dbc860f-8fcc-450c-8826-808bd3969bbe">
