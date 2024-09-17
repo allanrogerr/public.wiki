@@ -130,3 +130,47 @@ User can get/put on a given prefix
 }
 
 ```
+
+Read only admin policy
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "admin:ListBatchJobs",
+                "admin:ListServiceAccounts",
+                "admin:GetGroup",
+                "admin:GetPolicy",
+                "admin:GetUser",
+                "admin:ListUserPolicies",
+                "admin:ServerInfo",
+                "admin:ServerTrace",
+                "admin:StorageInfo",
+                "admin:ConsoleLog",
+                "admin:GetBucketQuota",
+                "admin:ListGroups",
+                "admin:TopLocksInfo",
+                "admin:BandwidthMonitor",
+                "admin:DataUsageInfo",
+                "admin:KMSKeyStatus",
+                "admin:OBDInfo",
+                "admin:GetBucketTarget",
+                "admin:ListTier",
+                "admin:ListUsers"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:Get*",
+                "s3:List*"
+            ],
+            "Resource": [
+                "arn:aws:s3:::*"
+            ]
+        }
+    ]
+}
+```
