@@ -594,6 +594,35 @@ echo "Done population: $(($ended_total - $started_total))[s]" >&2
 chmod +x mydata1m.sh && nohup ./mydata1m.sh > out1m.log &
 ```
 
+### Setup unversioned mincat bucket with fuzzed patterns
+```
+mc mb mincat-source/bucket-1k-fuzz
+mc rb --force mincat-source/bucket-1k-fuzz
+mc rm -r --force mincat-source/bucket-1k-fuzz
+mc cp --recursive ~/fuzz_objects mincat-source/bucket-1k-fuzz/prefix1
+mc ls mincat-source/bucket-1k-fuzz/prefix1/fuzz_objects
+
+fuzz_objects.sh
+###
+#!/bin/bash
+suffix=
+for i in $(seq 1 1000)
+do
+    if (( i <= 250 )); then
+      suffix=?
+    elif (( i <= 500 )); then
+      suffix=*
+    elif (( i <= 750 )); then
+      suffix=[
+    else
+      suffix=]
+    fi
+    printf -v pad "%04d" $i
+    dd if=/dev/zero of=~/fuzz_objects/object-$pad-$suffix bs=1K count=$i 2>/dev/null
+done
+###
+```
+
 
 ### GraphQL
 Navigate to http://mincat.minio.training:10010
