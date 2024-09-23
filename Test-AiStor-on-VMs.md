@@ -98,7 +98,7 @@ Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/
 The following clones the `aistor` repo into a new directory and installs AiStor:
 
 ```
-mkdir -p ~/github && cd ~/github
+rm -rf ~/github/aistor && mkdir -p ~/github && cd ~/github
 git clone git@github.com:miniohq/aistor.git
 kubectl apply -k ~/github/aistor/resources/edge/
 ```
