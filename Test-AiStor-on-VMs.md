@@ -134,7 +134,8 @@ service/aistor-hl created
 statefulset.apps/aistor created
 ```
 
-### To reapply the latest code, run the following then recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodeport-to-expose-the-console-service)
+### To reapply the latest code, run the following then recreate the NodePort service 
+See https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodeport-to-expose-the-console-service
 ```
 cd ~/github/aistor
 kubectl delete ns aistor
