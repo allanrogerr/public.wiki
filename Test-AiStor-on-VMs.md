@@ -18,7 +18,11 @@ ssh ubuntu@a.b.c.d -p 3xxxx
 
 AiStore console (installation steps below)
 ```
-https://miniohq-myname-1-vm-images.apps.openshift.min.dev/setup
+https://<vm name>-vm-images.apps.openshift.min.dev/setup
+```
+e.g.
+```
+https://miniohq-allan-1-vm-images.apps.openshift.min.dev/setup
 ```
 
 ## VM setup
@@ -55,6 +59,8 @@ Summary (for Linux or macOS):
 - `eval "$(ssh-agent -s)"`
 - `ssh-add ~/.ssh/id_ed25519`
 
+Then [Adding a new SSH key to your account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-ssh-key-to-your-account)
+
 See the linked GitHub docs for additional details, such as using the Apple keychain.
 Make sure you can access the `miniohq` organization to clone repositories to the VM.
 
@@ -90,7 +96,7 @@ You can now use your cluster with:
 
 kubectl cluster-info --context kind-aistor
 
-Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
 ```
 
 ## Clone the repo and install AiStor
@@ -112,13 +118,12 @@ ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
-remote: Enumerating objects: 46111, done.
-remote: Counting objects: 100% (5895/5895), done.
-remote: Compressing objects: 100% (1657/1657), done.
-remote: Total 46111 (delta 4373), reused 5393 (delta 4116), pack-reused 40216 (from 1)
-Receiving objects: 100% (46111/46111), 54.99 MiB | 20.60 MiB/s, done.
-Resolving deltas: 100% (36161/36161), done.
-
+remote: Enumerating objects: 51928, done.
+remote: Counting objects: 100% (3324/3324), done.
+remote: Compressing objects: 100% (914/914), done.
+remote: Total 51928 (delta 2317), reused 3214 (delta 2297), pack-reused 48604 (from 1)
+Receiving objects: 100% (51928/51928), 58.87 MiB | 19.52 MiB/s, done.
+Resolving deltas: 100% (41195/41195), done.
 namespace/aistor created
 serviceaccount/aistor-sa created
 clusterrole.rbac.authorization.k8s.io/aistor-sa-role created
@@ -128,17 +133,17 @@ service/aistor-hl created
 statefulset.apps/aistor created
 ```
 
-### Or to apply the latest code, the recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodeport-to-expose-the-console-service)
+### To reapply the latest code, run the following then recreate the NodePort service (https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodeport-to-expose-the-console-service)
 ```
 cd ~/github/aistor
 kubectl delete ns aistor
-git fetch
+git pull
 kubectl apply -k ./resources/edge/
 ```
 
 ### Set up NodePort to expose the console service
 
-The following command configures a nodePort for accessing the console in a browser:
+The following command configures a NodePort for accessing the console in a browser:
 
 ```
 kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30081}],"type": "NodePort"}}'
@@ -148,9 +153,13 @@ kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","po
 
 In a browser, go to your console URL to access the AiStor console.
 ```
-https://<vm-name>-vm-images.apps.openshift.min.dev
+https://<vm name>-vm-images.apps.openshift.min.dev/setup
+```
+e.g.
+```
+https://miniohq-allan-1-vm-images.apps.openshift.min.dev/setup
 ```
 
-Example, if your console terminal states `ubuntu@miniohq-allan-1`, then navigate to `https://miniohq-allan-1-vm-images.apps.openshift.min.dev`
+Example, if your console terminal states `ubuntu@miniohq-allan-2`, then navigate to `https://miniohq-allan-2-vm-images.apps.openshift.min.dev`
 
-<img width="1728" alt="image" src="https://github.com/user-attachments/assets/2dbc860f-8fcc-450c-8826-808bd3969bbe">
+<img width="1728" alt="image" src="https://github.com/user-attachments/assets/5d9ed564-dc09-4ede-874e-8a42651d4357">
