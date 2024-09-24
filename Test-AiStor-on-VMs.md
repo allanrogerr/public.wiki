@@ -77,6 +77,7 @@ https://github.com/miniohq/aistor/blob/master/testing/kind-config-x4.yaml
 Use the configuration file to create a cluster:
 
 ```
+kind delete cluster --name aistor
 kind create cluster --config kind-config-x4.yaml --name aistor
 ```
 
