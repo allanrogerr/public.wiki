@@ -16,15 +16,6 @@ VM:
 ssh ubuntu@a.b.c.d -p 3xxxx
 ```
 
-AiStore console (installation steps below)
-```
-https://<vm name>-vm-images.apps.openshift.min.dev/setup
-```
-e.g.
-```
-https://miniohq-allan-1-vm-images.apps.openshift.min.dev/setup
-```
-
 ## VM setup
 
 On the VM, install the following tools:
