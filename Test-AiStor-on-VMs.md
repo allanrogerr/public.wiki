@@ -141,7 +141,7 @@ git pull
 kubectl apply -k ./resources/edge/
 ```
 
-### Set up NodePort to expose the console service
+### Set up NodePort to expose the console service. A NodePort is also available for MinIO API access.
 
 The following command configures a NodePort for accessing the console in a browser:
 
