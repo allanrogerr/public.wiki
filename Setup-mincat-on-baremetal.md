@@ -474,6 +474,8 @@ ended_total=$(date +%s)
 echo "Done population: $(($ended_total - $started_total))[s]" >&2
 ####
 
+chmod +x mydata1kvd.sh && nohup ./mydata1kvd.sh > out1kvd.log &
+
 --
 
 cd ~ && vi mydata10k.sh
@@ -621,6 +623,36 @@ echo "Done population: $(($ended_total - $started_total))[s]" >&2
 ####
 
 chmod +x mydata100kv.sh && nohup ./mydata100kv.sh > out100kv.log &
+
+--
+
+cd ~ && vi mydata100kvd.sh
+####
+#!/bin/bash
+ALIAS=mincat-source
+BUCKET=bucket-100kvd
+echo "Preparing minio..." >&2
+mc rb --force $ALIAS/$BUCKET
+mc mb $ALIAS/$BUCKET
+mc version enable $ALIAS/$BUCKET
+
+started_total=$(date +%s)
+echo "Starting population..." >&2
+for i in {1..10}; do
+  for j in {1..10}; do
+echo "Starting set i.$j..." >&2
+if [ $j -eq 1 ]; then
+(var= && started=$(date +%s) && var=$(mc cp --recursive --tags "set1=$i&&set2=$j" ~/source1k/ $ALIAS/$BUCKET/myprefix$i/myprefix$j | grep -o "Total.*") && ended=$(date +%s) && echo "Populated myprefix$i/myprefix$j: $(($ended - $started))[s] - $var" >&2)
+else
+(var= && started=$(date +%s) && var=$(mc cp --recursive ~/source1k/ $ALIAS/$BUCKET/myprefix$i/myprefix$j | grep -o "Total.*") && ended=$(date +%s) && echo "Populated myprefix$i/myprefix$j: $(($ended - $started))[s] - $var" >&2)
+fi
+  done
+done
+ended_total=$(date +%s)
+echo "Done population: $(($ended_total - $started_total))[s]" >&2
+####
+
+chmod +x mydata100kvd.sh && nohup ./mydata100kvd.sh > out100kvd.log &
 
 --
 
