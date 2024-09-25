@@ -77,19 +77,23 @@ kubectl apply -k ~/github/aistor/resources/edge/
 Example output:
 
 ```
+git clone git@github.com:miniohq/aistor.git
+kind delete cluster --name aistor
+kind create cluster --config ~/github/aistor/testing/kind-config-x4.yaml --name aistor
+kubectl apply -k ~/github/aistor/resources/edge/
 Cloning into 'aistor'...
-The authenticity of host 'github.com (140.82.116.4)' can't be established.
+The authenticity of host 'github.com (140.82.116.3)' can't be established.
 ED25519 key fingerprint is SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU.
 This key is not known by any other names.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
-remote: Enumerating objects: 51928, done.
-remote: Counting objects: 100% (3324/3324), done.
-remote: Compressing objects: 100% (914/914), done.
-remote: Total 51928 (delta 2317), reused 3214 (delta 2297), pack-reused 48604 (from 1)
-Receiving objects: 100% (51928/51928), 58.87 MiB | 19.52 MiB/s, done.
-Resolving deltas: 100% (41195/41195), done.
-
+remote: Enumerating objects: 52043, done.
+remote: Counting objects: 100% (3439/3439), done.
+remote: Compressing objects: 100% (989/989), done.
+remote: Total 52043 (delta 2397), reused 3272 (delta 2337), pack-reused 48604 (from 1)
+Receiving objects: 100% (52043/52043), 58.95 MiB | 19.49 MiB/s, done.
+Resolving deltas: 100% (41275/41275), done.
+Deleting cluster "aistor" ...
 Creating cluster "aistor" ...
  ✓ Ensuring node image (kindest/node:v1.30.0) 🖼 
  ✓ Preparing nodes 📦 📦 📦 📦 📦  
@@ -103,8 +107,7 @@ You can now use your cluster with:
 
 kubectl cluster-info --context kind-aistor
 
-Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
-
+Thanks for using kind! 😊
 namespace/aistor created
 serviceaccount/aistor-sa created
 clusterrole.rbac.authorization.k8s.io/aistor-sa-role created
