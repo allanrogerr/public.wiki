@@ -133,7 +133,7 @@ kubectl apply -k ./resources/edge/
 The following command configures a NodePort for accessing the console in a browser:
 
 ```
-kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30082}],"type": "NodePort"}}'
+kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080}],"type": "NodePort"}}'
 ```
 
 
