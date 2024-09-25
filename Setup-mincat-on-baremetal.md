@@ -702,3 +702,4 @@ mc mb mincat-target/bucket-100kv
 mc version enable mincat-target/bucket-100kv
 mc replicate add mincat-source/bucket-100kv --remote-bucket mincat-target/bucket-100kv --priority 1
 ```
+
