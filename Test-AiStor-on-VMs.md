@@ -16,6 +16,7 @@ VM:
 ssh ubuntu@a.b.c.d -p 3xxxx
 ```
 
+
 ## VM setup
 
 On the VM, install the following tools:
@@ -26,9 +27,11 @@ sudo curl -L "https://kind.sigs.k8s.io/dl/v0.23.0/kind-$(uname)-amd64" -o /usr/l
 curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh"  | bash
 sudo install -o root -g root -m 0755 kustomize /usr/local/bin/kustomize
 
+
 ### Kubectl
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
 
 ### Docker
 sudo apt-get update
@@ -37,6 +40,7 @@ sudo groupadd docker
 sudo usermod -aG docker ubuntu
 newgrp docker
 ```
+
 
 ### Create an SSH key
 
@@ -57,47 +61,16 @@ Make sure you can access the `miniohq` organization to clone repositories to the
 
 You can use an existing key if you like, but these are temporary machines so a unique one is better.
 
-### Create a `kind` Kubernetes cluster
 
-Download the following configuration file from the private `aistor` repo:
-
-```
-https://github.com/miniohq/aistor/blob/master/testing/kind-config-x4.yaml
-```
-
-Use the configuration file to create a cluster:
-
-```
-kind delete cluster --name aistor
-kind create cluster --config kind-config-x4.yaml --name aistor
-```
-
-Example output:
-
-```
-Creating cluster "aistor" ...
- ✓ Ensuring node image (kindest/node:v1.30.0) 🖼 
- ✓ Preparing nodes 📦 📦 📦 📦 📦  
- ✓ Writing configuration 📜 
- ✓ Starting control-plane 🕹️ 
- ✓ Installing CNI 🔌 
- ✓ Installing StorageClass 💾 
- ✓ Joining worker nodes 🚜 
-Set kubectl context to "kind-aistor"
-You can now use your cluster with:
-
-kubectl cluster-info --context kind-aistor
-
-Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
-```
-
-## Clone the repo and install AiStor
+## Clone the repo, create a Kind cluster and install AiStor
 
 The following clones the `aistor` repo into a new directory and installs AiStor:
 
 ```
 rm -rf ~/github/aistor && mkdir -p ~/github && cd ~/github
 git clone git@github.com:miniohq/aistor.git
+kind delete cluster --name aistor
+kind create cluster --config ~/github/aistor/testing/kind-config-x4.yaml --name aistor
 kubectl apply -k ~/github/aistor/resources/edge/
 ```
 
@@ -116,6 +89,22 @@ remote: Compressing objects: 100% (914/914), done.
 remote: Total 51928 (delta 2317), reused 3214 (delta 2297), pack-reused 48604 (from 1)
 Receiving objects: 100% (51928/51928), 58.87 MiB | 19.52 MiB/s, done.
 Resolving deltas: 100% (41195/41195), done.
+
+Creating cluster "aistor" ...
+ ✓ Ensuring node image (kindest/node:v1.30.0) 🖼 
+ ✓ Preparing nodes 📦 📦 📦 📦 📦  
+ ✓ Writing configuration 📜 
+ ✓ Starting control-plane 🕹️ 
+ ✓ Installing CNI 🔌 
+ ✓ Installing StorageClass 💾 
+ ✓ Joining worker nodes 🚜 
+Set kubectl context to "kind-aistor"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-aistor
+
+Not sure what to do next? 😅  Check out https://kind.sigs.k8s.io/docs/user/quick-start/
+
 namespace/aistor created
 serviceaccount/aistor-sa created
 clusterrole.rbac.authorization.k8s.io/aistor-sa-role created
@@ -124,6 +113,7 @@ service/aistor created
 service/aistor-hl created
 statefulset.apps/aistor created
 ```
+
 
 ### To reapply the latest code, run the following then recreate the NodePort service 
 See https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodeport-to-expose-the-console-service
@@ -134,6 +124,7 @@ git pull
 kubectl apply -k ./resources/edge/
 ```
 
+
 ### Set up NodePort to expose the console service. A NodePort is also available for MinIO API access.
 
 The following command configures a NodePort for accessing the console in a browser:
@@ -141,6 +132,7 @@ The following command configures a NodePort for accessing the console in a brows
 ```
 kubectl patch service -n aistor aistor -p '{"spec":{"ports":[{"name": "http","port": 8444,"targetPort": 8444,"protocol": "TCP","nodePort":30080},{"name": "control-plane","port": 7899,"targetPort": 7899,"protocol": "TCP","nodePort":30082}],"type": "NodePort"}}'
 ```
+
 
 ### Access the Route provided to connect to the console
 
