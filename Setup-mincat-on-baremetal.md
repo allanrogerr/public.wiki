@@ -448,6 +448,34 @@ chmod +x mydata1kv.sh && nohup ./mydata1kv.sh > out1kv.log &
 
 --
 
+cd ~ && vi mydata1kvd.sh
+####
+#!/bin/bash
+ALIAS=mincat-source
+BUCKET=bucket-1kvd
+echo "Preparing minio..." >&2
+mc rb --force $ALIAS/$BUCKET
+mc mb $ALIAS/$BUCKET
+mc version enable $ALIAS/$BUCKET
+
+started_total=$(date +%s)
+echo "Starting population..." >&2
+for i in {1..1}; do
+  for j in {1..1}; do
+echo "Starting set i.$j..." >&2
+if [ $j -eq 1 ]; then
+(var= && started=$(date +%s) && var=$(mc cp --recursive --tags "set1=$i&&set2=$j" ~/source1k/ $ALIAS/$BUCKET/myprefix$i/myprefix$j | grep -o "Total.*") && ended=$(date +%s) && echo "Populated myprefix$i/myprefix$j: $(($ended - $started))[s] - $var" >&2)
+else
+(var= && started=$(date +%s) && var=$(mc cp --recursive ~/source1k/ $ALIAS/$BUCKET/myprefix$i/myprefix$j | grep -o "Total.*") && ended=$(date +%s) && echo "Populated myprefix$i/myprefix$j: $(($ended - $started))[s] - $var" >&2)
+fi
+  done
+done
+ended_total=$(date +%s)
+echo "Done population: $(($ended_total - $started_total))[s]" >&2
+####
+
+--
+
 cd ~ && vi mydata10k.sh
 ####
 #!/bin/bash
@@ -504,6 +532,36 @@ echo "Done population: $(($ended_total - $started_total))[s]" >&2
 ####
 
 chmod +x mydata10kv.sh && nohup ./mydata10kv.sh > out10kv.log &
+
+--
+
+cd ~ && vi mydata10kvd.sh
+####
+#!/bin/bash
+ALIAS=mincat-source
+BUCKET=bucket-10kvd
+echo "Preparing minio..." >&2
+mc rb --force $ALIAS/$BUCKET
+mc mb $ALIAS/$BUCKET
+mc version enable $ALIAS/$BUCKET
+
+started_total=$(date +%s)
+echo "Starting population..." >&2
+for i in {1..1}; do
+  for j in {1..10}; do
+echo "Starting set i.$j..." >&2
+if [ $j -eq 1 ]; then
+(var= && started=$(date +%s) && var=$(mc cp --recursive --tags "set1=$i&&set2=$j" ~/source1k/ $ALIAS/$BUCKET/myprefix$i/myprefix$j | grep -o "Total.*") && ended=$(date +%s) && echo "Populated myprefix$i/myprefix$j: $(($ended - $started))[s] - $var" >&2)
+else
+(var= && started=$(date +%s) && var=$(mc cp --recursive ~/source1k/ $ALIAS/$BUCKET/myprefix$i/myprefix$j | grep -o "Total.*") && ended=$(date +%s) && echo "Populated myprefix$i/myprefix$j: $(($ended - $started))[s] - $var" >&2)
+fi
+  done
+done
+ended_total=$(date +%s)
+echo "Done population: $(($ended_total - $started_total))[s]" >&2
+####
+
+chmod +x mydata10kvd.sh && nohup ./mydata10kvd.sh > out10kvd.log &
 
 --
 
