@@ -1,4 +1,5 @@
 ### On `servers`, setup hperf in server mode using `clush`
+More `clush` details in https://github.com/allanrogerr/public/wiki/clush-(MacOS) or https://github.com/allanrogerr/public/wiki/clush-(Linux)
 ```
 ~/.local/bin/clush --conf /Users/allanreid/Documents/MinIO/clush/conf --hostfile /Users/allanreid/Documents/MinIO/clush/hosts-acme "sudo apt update -y && sudo apt upgrade -y && sudo apt install -y build-essentials && sudo apt install -y golang-go"
 
