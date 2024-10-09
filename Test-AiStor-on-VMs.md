@@ -42,26 +42,6 @@ newgrp docker
 ```
 
 
-### Create an SSH key
-
-Follow the instructions on GitHub to create an SSH key and add it to your account:
-
-[Generating a new SSH key and adding it to the ssh-agent](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
-
-Summary (for Linux or macOS):
-
-- `ssh-keygen -t ed25519 -C "your_email@example.com"`
-- `eval "$(ssh-agent -s)"`
-- `ssh-add ~/.ssh/id_ed25519`
-
-Then [Adding a new SSH key to your account](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account#adding-a-new-ssh-key-to-your-account)
-
-See the linked GitHub docs for additional details, such as using the Apple keychain.
-Make sure you can access the `miniohq` organization to clone repositories to the VM.
-
-You can use an existing key if you like, but these are temporary machines so a unique one is better.
-
-
 ## Clone the repo, create a Kind cluster and install AiStor
 
 The following clones the `aistor` repo into a new directory and installs AiStor:
