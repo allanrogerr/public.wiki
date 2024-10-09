@@ -174,3 +174,41 @@ Read only admin policy
     ]
 }
 ```
+
+Whitelist upload by filetype
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket",
+                "s3:DeleteObject",
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:GetObjectVersionTagging",
+                "s3:ListAllMyBuckets"
+            ],
+            "Resource": [
+                "arn:aws:s3:::mybucket/*"
+            ]
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:PutObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::mybucket/*.jpg",
+                "arn:aws:s3:::mybucket/anything/*",
+                "arn:aws:s3:::mybucket/jpg/*.jpg",
+                "arn:aws:s3:::mybucket/l1/l2/*.txt",
+                "arn:aws:s3:::mybucket/png/*.png",
+                "arn:aws:s3:::mybucket/txt/*.doc",
+                "arn:aws:s3:::mybucket/txt/*.txt"
+            ]
+        }
+    ]
+}
+```
