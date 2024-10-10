@@ -48,7 +48,7 @@ The following clones the `aistor` repo into a new directory and installs AiStor:
 
 ```
 rm -rf ~/github/aistor && mkdir -p ~/github && cd ~/github
-git clone git@github.com:miniohq/aistor.git
+git clone https://github.com/miniohq/aistor.git
 kind delete cluster --name aistor
 kind create cluster --config ~/github/aistor/testing/kind-config-x4.yaml --name aistor
 kubectl apply -k ~/github/aistor/resources/edge/
