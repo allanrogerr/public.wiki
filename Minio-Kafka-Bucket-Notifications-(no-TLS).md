@@ -7,9 +7,9 @@ ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountM
 
 #### Get Kafka
 ```
-wget https://dlcdn.apache.org/kafka/3.6.0/kafka_2.13-3.6.0.tgz
-tar -xzf kafka_2.13-3.6.0.tgz
-cd kafka_2.13-3.6.0
+wget https://dlcdn.apache.org/kafka/3.8.1/kafka_2.12-3.8.1.tgz
+tar -xzf kafka_2.12-3.8.1.tgz
+cd kafka_2.12-3.8.1
 ```
 
 #### Get Java
@@ -20,9 +20,9 @@ java -version
 ```
 Output
 ```
-openjdk version "17.0.8.1" 2023-08-24
-OpenJDK Runtime Environment (build 17.0.8.1+1-Ubuntu-0ubuntu123.04)
-OpenJDK 64-Bit Server VM (build 17.0.8.1+1-Ubuntu-0ubuntu123.04, mixed mode, sharing)
+openjdk version "21.0.4" 2024-07-16
+OpenJDK Runtime Environment (build 21.0.4+7-Ubuntu-1ubuntu224.04)
+OpenJDK 64-Bit Server VM (build 21.0.4+7-Ubuntu-1ubuntu224.04, mixed mode, sharing)
 ```
 
 #### Start the Kafka Environment
@@ -34,15 +34,15 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 New terminal
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd kafka_2.13-3.6.0
+cd kafka_2.12-3.8.1
 bin/kafka-server-start.sh config/server.properties
 ```
 
 #### Create a topic to store your events
-New terminal
+New terminal. Note that port 9092 was part of the output of the previous command
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd kafka_2.13-3.6.0
+cd kafka_2.12-3.8.1
 bin/kafka-topics.sh --create --topic quickstart-events --bootstrap-server localhost:9092
 ```
 Output
@@ -58,6 +58,9 @@ bin/kafka-topics.sh --describe --topic quickstart-events --bootstrap-server loca
 #### Write Some Events Into The Topic
 ```
 bin/kafka-console-producer.sh --topic quickstart-events --bootstrap-server localhost:9092
+```
+Input the following examples after the `>` prompt:
+```
 First event
 Second event
 Final event
@@ -74,11 +77,11 @@ First event
 Second event
 Final event
 ```
+Hit Ctrl-C
 
 ### Import/export Your Data As Streams Of Events With Kafka Connect
 ```
-vi config/connect-standalone.properties
-> echo "plugin.path=libs/connect-file-3.6.0.jar"
+echo "plugin.path=libs/connect-file-3.8.1.jar" >> config/connect-standalone.properties
 ```
 
 #### Create seed data
@@ -97,7 +100,7 @@ Verify data delivered
 New terminal
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd kafka_2.13-3.6.0
+cd kafka_2.12-3.8.1
 more test.sink.txt
 ```
 Output
@@ -114,22 +117,24 @@ Output
 ```
 {"schema":{"type":"string","optional":false},"payload":"foo"}
 {"schema":{"type":"string","optional":false},"payload":"bar"}
-^CProcessed a total of 2 messages
+Processed a total of 2 messages
 ```
 
 #### Observe delivery
 New terminal
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd kafka_2.13-3.6.0
+cd kafka_2.12-3.8.1
 echo Another line>> test.txt
-Output in consumer
+```
+Observe output in consumer (previous terminal)
+```
 {"schema":{"type":"string","optional":false},"payload":"foo"}
 {"schema":{"type":"string","optional":false},"payload":"bar"}
 {"schema":{"type":"string","optional":false},"payload":"Another line"}
 ```
 
-Stop all processes
+Stop Kafka processes in all terminals with Hit Ctrl-C
 
 
 ### Minio integration
@@ -137,20 +142,28 @@ Stop all processes
 Terminal 1
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd ~/kafka_2.13-3.6.0 && bin/zookeeper-server-start.sh config/zookeeper.properties
+cd ~/kafka_2.12-3.8.1 && bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
 Terminal 2
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd ~/kafka_2.13-3.6.0 && bin/kafka-server-start.sh config/server.properties
+cd ~/kafka_2.12-3.8.1 && bin/kafka-server-start.sh config/server.properties
 ```
 
 Create a topic
 Terminal 3
 ```
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
-cd ~/kafka_2.13-3.6.0 && bin/kafka-topics.sh --create --topic minio-events --bootstrap-server localhost:9092
+cd ~/kafka_2.12-3.8.1 && bin/kafka-topics.sh --create --topic minio-events --bootstrap-server localhost:9092
+```
+Output
+```
+Created topic minio-events.
+```
+```
+ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+cd ~/kafka_2.12-3.8.1 && bin/kafka-topics.sh --create --topic minio-audit --bootstrap-server localhost:9092
 ```
 Output
 ```
@@ -168,21 +181,11 @@ Terminal 3
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
 
-#### Make certs
-```
-mkdir -p $HOME/.minio/certs
-cd $HOME/.minio/certs
-wget https://github.com/minio/certgen/releases/latest/download/certgen-linux-amd64
-chmod +x certgen-linux-amd64
-./certgen-linux-amd64 -host "127.0.0.1"
-cd $HOME 
-```
-
 #### Install and run minio
 ```
 wget https://dl.min.io/server/minio/release/linux-amd64/minio
 chmod +x minio
-CI=on ./minio server /tmp/data --certs-dir $HOME/.minio/certs --address :9000 --console-address :9090
+CI=on ./minio server /tmp/data --address :10000 --console-address :10090
 ```
 
 #### Install mc and configure kafka
@@ -191,7 +194,7 @@ Terminal 4
 ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 mkdir ~/mc && cd ~/mc && wget https://dl.min.io/client/mc/release/linux-amd64/mc
 chmod +x mc
-./mc alias set minio-kafka https://kafka-demo.lab.min.dev:9000 minioadmin minioadmin
+./mc alias set minio-kafka http://127.0.0.1:10000 minioadmin minioadmin
 ```
 
 #### Add the Kafka Endpoint to MinIO
@@ -206,19 +209,20 @@ chmod +x mc
 
 #### Obtain ARN from minio startup or from `./mc admin info --json minio-kafka`
 ```
-SQS ARNs: arn:minio:sqs::PRIMARY:kafka 
-OR
-./mc admin info --json minio-kafka
+./mc admin info --json minio-kafka | grep sqsARN
+```
+```
+"sqsARN":["arn:minio:sqs::PRIMARY:kafka"]
 ```
 
-#### Create bucket in UI
+#### Create bucket
 ```
-kafka-demo
+./mc mb minio-kafka/kafka-demo-no-tls
 ```
 
 #### Configure bucket notifications
 ```
-./mc event add minio-kafka/kafka-demo-tls arn:minio:sqs::PRIMARY:kafka --event "put,delete,get,replica,ilm,scanner"
+./mc event add minio-kafka/kafka-demo-no-tls arn:minio:sqs::PRIMARY:kafka --event "put,delete,get,replica,ilm,scanner"
 ```
 Output
 ```
@@ -227,8 +231,29 @@ Successfully added arn:minio:sqs::PRIMARY:kafka
 OR in UI
 <img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/5e6c5cc3-b072-4d0d-9d70-82baa36eabc1">
 
-
-#### Modify bucket and observe events in Terminal 3 e.g.
+#### Configure audit
 ```
-{"EventName":"s3:ObjectCreated:Put","Key":"kafka-demo/pics/13831046844_5421608d78_o.jpg","Records":[{"eventVersion":"2.0","eventSource":"minio:s3","awsRegion":"","eventTime":"2023-11-08T05:27:31.037Z","eventName":"s3:ObjectCreated:Put","userIdentity":{"principalId":"minioadmin"},"requestParameters":{"principalId":"minioadmin","region":"","sourceIPAddress":"73.241.137.176"},"responseElements":{"x-amz-id-2":"dd9025bab4ad464b049177c95eb6ebf374d3b3fd1af9251148b658df7ac2e3e8","x-amz-request-id":"17958E9FB4CC6E6D","x-minio-deployment-id":"c0d5bf4f-8513-436d-a9ba-11cb11349220","x-minio-origin-endpoint":"https://10.212.97.192:9000"},"s3":{"s3SchemaVersion":"1.0","configurationId":"Config","bucket":{"name":"kafka-demo","ownerIdentity":{"principalId":"minioadmin"},"arn":"arn:aws:s3:::kafka-demo"},"object":{"key":"pics%2F13831046844_5421608d78_o.jpg","size":2339314,"eTag":"9072c72d7571ae7ebbeee27f005f8655","contentType":"image/jpeg","userMetadata":{"content-type":"image/jpeg"},"sequencer":"17958E9FB79C6220"}},"source":{"host":"73.241.137.176","port":"","userAgent":"MinIO (linux; amd64) minio-go/v7.0.64 MinIO Console/(dev)"}}]}
+./mc admin config set minio-kafka audit_kafka:KAFKA1 \
+  enable=on \
+  brokers=localhost:9092 \
+  topic=minio-audit \
+  queue_size=1000 \
+  queue_dir=/tmp/audit_queue
+
+
+./mc admin config get minio-kafka audit_kafka
+```
+
+#### Modify bucket and observe bucket events e.g.
+```
+ubuntu@kafka-no-tls:~/kafka_2.12-3.8.1$ bin/kafka-console-consumer.sh --topic minio-events --from-beginning --bootstrap-server localhost:9092
+{"EventName":"s3:ObjectAccessed:Head","Key":"kafka-demo-no-tls/text1","Records":[{"eventVersion":"2.0","eventSource":"minio:s3","awsRegion":"","eventTime":"2024-10-30T11:12:04.441Z","eventName":"s3:ObjectAccessed:Head","userIdentity":{"principalId":"minioadmin"},"requestParameters":{"principalId":"minioadmin","region":"","sourceIPAddress":"98.45.6.62"},"responseElements":{"content-length":"4","x-amz-id-2":"4583eb6562a9e7815e67b696a120c09f09901d3770caef92bcabadf9f989ca5c","x-amz-request-id":"1803369BC1D07053","x-minio-deployment-id":"21d6dc19-49f6-45d3-b9e1-66e7a5f15b3f","x-minio-origin-endpoint":"http://10.214.226.245:10000"},"s3":{"s3SchemaVersion":"1.0","configurationId":"Config","bucket":{"name":"kafka-demo-no-tls","ownerIdentity":{"principalId":"minioadmin"},"arn":"arn:aws:s3:::kafka-demo-no-tls"},"object":{"key":"text1","size":4,"eTag":"1cb251ec0d568de6a929b520c4aed8d1","contentType":"application/octet-stream","userMetadata":{"content-type":"application/octet-stream"},"sequencer":"18033660213701B1"}},"source":{"host":"98.45.6.62","port":"","userAgent":"MinIO (linux; amd64) minio-go/v7.0.77 MinIO Console/(dev)"}}]}
+{"EventName":"s3:ObjectRemoved:Delete","Key":"kafka-demo-no-tls/text1","Records":[{"eventVersion":"2.0","eventSource":"minio:s3","awsRegion":"","eventTime":"2024-10-30T11:12:08.377Z","eventName":"s3:ObjectRemoved:Delete","userIdentity":{"principalId":"minioadmin"},"requestParameters":{"principalId":"minioadmin","region":"","sourceIPAddress":"98.45.6.62"},"responseElements":{"content-length":"151","x-amz-id-2":"4583eb6562a9e7815e67b696a120c09f09901d3770caef92bcabadf9f989ca5c","x-amz-request-id":"1803369CAC4E281D","x-minio-deployment-id":"21d6dc19-49f6-45d3-b9e1-66e7a5f15b3f","x-minio-origin-endpoint":"http://10.214.226.245:10000"},"s3":{"s3SchemaVersion":"1.0","configurationId":"Config","bucket":{"name":"kafka-demo-no-tls","ownerIdentity":{"principalId":"minioadmin"},"arn":"arn:aws:s3:::kafka-demo-no-tls"},"object":{"key":"text1","sequencer":"1803369CAC82E135"}},"source":{"host":"98.45.6.62","port":"","userAgent":"MinIO (linux; amd64) minio-go/v7.0.77 MinIO Console/(dev)"}}]}
+```
+
+#### Modify bucket and observe audit events e.g.
+```
+ubuntu@kafka-no-tls:~/kafka_2.12-3.8.1$ bin/kafka-console-consumer.sh --topic minio-audit --from-beginning --bootstrap-server localhost:9092
+{"EventName":"s3:ObjectCreated:Put","Key":"kafka-demo-no-tls/text1","Records":[{"eventVersion":"2.0","eventSource":"minio:s3","awsRegion":"","eventTime":"2024-10-30T11:07:48.347Z","eventName":"s3:ObjectCreated:Put","userIdentity":{"principalId":"minioadmin"},"requestParameters":{"principalId":"minioadmin","region":"","sourceIPAddress":"98.45.6.62"},"responseElements":{"x-amz-id-2":"4583eb6562a9e7815e67b696a120c09f09901d3770caef92bcabadf9f989ca5c","x-amz-request-id":"18033660211A55DE","x-minio-deployment-id":"21d6dc19-49f6-45d3-b9e1-66e7a5f15b3f","x-minio-origin-endpoint":"http://10.214.226.245:10000"},"s3":{"s3SchemaVersion":"1.0","configurationId":"Config","bucket":{"name":"kafka-demo-no-tls","ownerIdentity":{"principalId":"minioadmin"},"arn":"arn:aws:s3:::kafka-demo-no-tls"},"object":{"key":"text1","size":4,"eTag":"1cb251ec0d568de6a929b520c4aed8d1","contentType":"application/octet-stream","userMetadata":{"content-type":"application/octet-stream"},"sequencer":"18033660213701B1"}},"source":{"host":"98.45.6.62","port":"","userAgent":"MinIO (linux; amd64) minio-go/v7.0.77 MinIO Console/(dev)"}}]}
+{"accessKey":"minioadmin","api":{"name":"SetConfigKV","rx":169,"status":"OK","statusCode":200,"timeToResponse":"114262852ns","timeToResponseInNS":"114262852","tx":0},"deploymentid":"21d6dc19-49f6-45d3-b9e1-66e7a5f15b3f","event":"","remotehost":"127.0.0.1","requestHeader":{"Accept-Encoding":"zstd,gzip","Authorization":"AWS4-HMAC-SHA256 Credential=minioadmin/20241030//s3/aws4_request, SignedHeaders=host;x-amz-content-sha256;x-amz-date, Signature=a1cb38b1e610dbb7f785be639cdbc083a2f35c0f513b5dc7df3bb128c3cb8929","Content-Length":"169","User-Agent":"MinIO (linux; amd64) madmin-go/3.0.70 mc/RELEASE.2024-10-08T09-37-26Z","X-Amz-Content-Sha256":"69c89c7f99a05e22fab7c1c61e5141595fb836c9b8b07d4d1278e3bbb0b4f98e","X-Amz-Date":"20241030T111118Z"},"requestHost":"127.0.0.1:10000","requestID":"18033691160CE252","requestPath":"/minio/admin/v3/set-config-kv","responseHeader":{"Accept-Ranges":"bytes","Content-Length":"0","Server":"MinIO","Strict-Transport-Security":"max-age=31536000; includeSubDomains","Vary":"Origin,Accept-Encoding","X-Amz-Id-2":"4583eb6562a9e7815e67b696a120c09f09901d3770caef92bcabadf9f989ca5c","X-Amz-Request-Id":"18033691160CE252","X-Content-Type-Options":"nosniff","X-Minio-Config-Applied":"true","X-Xss-Protection":"1; mode=block"},"tags":{"GetObject":"name=config/config.json,pool=1,set=1","PutObject":"name=config/history/bfdb8730-3d14-4245-8a9c-08298c03b862.kv,pool=1,set=1"},"time":"2024-10-30T11:11:18.722790228Z","trigger":"incoming","userAgent":"MinIO (linux; amd64) madmin-go/3.0.70 mc/RELEASE.2024-10-08T09-37-26Z","version":"1"}
 ```
