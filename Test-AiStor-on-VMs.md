@@ -104,7 +104,7 @@ See https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodepor
 cd ~/github/aistor
 kubectl delete ns aistor
 git pull
-kubectl apply -k ./resources/edge/
+kubectl apply -f http://ns-3.k1.min.dev/dev/aistor.yaml
 ```
 
 
