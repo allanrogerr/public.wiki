@@ -51,7 +51,7 @@ rm -rf ~/github/aistor && mkdir -p ~/github && cd ~/github
 git clone https://github.com/miniohq/aistor.git
 kind delete cluster --name aistor
 kind create cluster --config ~/github/aistor/testing/kind-config-x4.yaml --name aistor
-kubectl apply -f http://ns-3.k1.min.dev/dev/aistor.yaml
+kubectl apply -f http://ns-3.k1.min.dev/dev/crds.yaml && kubectl apply -f http://ns-3.k1.min.dev/dev/aistor.yaml
 ```
 
 Example output:
@@ -104,7 +104,7 @@ See https://github.com/allanrogerr/public/wiki/Test-AiStor-on-VMs#set-up-nodepor
 cd ~/github/aistor
 kubectl delete ns aistor
 git pull
-kubectl apply -f http://ns-3.k1.min.dev/dev/aistor.yaml
+kubectl apply -f http://ns-3.k1.min.dev/dev/crds.yaml && kubectl apply -f http://ns-3.k1.min.dev/dev/aistor.yaml
 ```
 
 
