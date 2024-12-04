@@ -1,5 +1,5 @@
 Connect to https://kes-k8s-minio.lab.min.dev/
-ssh -p 20050 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20050 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 
 Get token
 ```
@@ -126,7 +126,7 @@ Import kes key. No its very odd to first create a key (a random one that KES pic
 There is no point in doing this.
 Use plaintext key to encrypt a large file >32KB
 ```
-ssh -p 20050 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20050 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 kubectl exec -it ubuntu -- /bin/bash
 curl -o /tmp/shakespeare.txt https://ocw.mit.edu/ans7870/6/6.006/s08/lecturenotes/files/t8.shakespeare.txt
 
