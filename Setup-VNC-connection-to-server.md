@@ -76,7 +76,7 @@ server {
 
 #### Run on Local machine e.g. login with the password set before
 ```
-ssh -L 5901:127.0.0.1:5901 -N -f -l allan 65.49.37.21 -p 4492
+ssh -L 5901:127.0.0.1:5901 -N -f -l allan 1.2.3.4 -p 4492
 ```
 or another example
 ```
