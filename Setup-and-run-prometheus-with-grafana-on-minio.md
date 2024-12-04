@@ -2,10 +2,9 @@
 #### Using vm-broker or some other tool, create an ubuntu instance. Connect to it.
 #### e.g. on vm-broker
 ```
-ssh -p <ssh-port> ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p <ssh-port> ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 loginctl enable-linger ubuntu
 ```
-<img width="1727" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/d194807d-3bdf-4c55-a5f9-4e224eab030a">
 
 
 
