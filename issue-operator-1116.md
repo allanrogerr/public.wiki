@@ -3,7 +3,7 @@
 #### Create a vm broker instance, `operator-1116`
 #### SSH in
 ```
-ssh -p 20055 ubuntu@65.49.37.23 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20055 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
 
 #### Persist sessions after logout
