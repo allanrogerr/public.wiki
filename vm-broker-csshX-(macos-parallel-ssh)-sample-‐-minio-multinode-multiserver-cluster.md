@@ -56,13 +56,11 @@ ubuntu@1.2.3.4:20037 \
 ubuntu@1.2.3.4:20015 \
 ubuntu@1.2.3.4:20064
 ```
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/21ff0b98-55a3-40ff-b1cc-06866fefbca5">
 
 #### Run from the macos terminal
 ```
 ./multi-node.sh https minio-demo lab.min.dev minio-demo4.lab.min.dev,minio-demo5.lab.min.dev,minio-demo6.lab.min.dev,minio-demo7.lab.min.dev 4 4
 ```
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/114cdbe7-c741-4600-9aa7-7e66117de6a6">
 
 
 #### Access the cluster at https://minio-demo4.lab.min.dev:9090/browser
