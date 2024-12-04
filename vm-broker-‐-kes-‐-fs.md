@@ -1,5 +1,5 @@
 ### On kes-server
-ssh -p 20070 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20070 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 #### In kes config_fs.yml modify keystore
 ```
 address: 0.0.0.0:9073 # Listen on all network interfaces on port 9073
