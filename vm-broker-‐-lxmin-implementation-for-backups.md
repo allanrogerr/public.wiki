@@ -129,7 +129,7 @@ mkdir -p $HOME/.minio/certs/CA
 wget https://github.com/minio/certgen/releases/latest/download/certgen-linux-amd64
 mv certgen-linux-amd64 certgen
 chmod +x certgen 
-./certgen -host "127.0.0.1,localhost,65.49.37.20,65.49.37.21,65.49.37.22,65.49.37.23"
+./certgen -host "127.0.0.1,localhost,1.2.3.4,1.2.3.4,1.2.3.4,1.2.3.4"
 mv public.crt $HOME/.minio/certs/public.crt
 mv private.key $HOME/.minio/certs/private.key
 cat $HOME/.minio/certs/public.crt | openssl x509 -text -noout
@@ -202,7 +202,7 @@ MINIO_CI_CD=1
 # (default 9000)
 
 MINIO_VOLUMES="https://node{4...7}.lab.min.dev:19000/home/allan/disk{0...1}/minio"
-#MINIO_VOLUMES="https://65.49.37.{20...23}:19000/home/allan/disk{0...1}/minio"
+#MINIO_VOLUMES="https://1.2.3.{4...4}:19000/home/allan/disk{0...1}/minio"
 
 # Set all MinIO server options
 #
