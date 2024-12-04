@@ -483,7 +483,7 @@ sudo vi /etc/resolv.conf
 
 ### On minio box (kafka-minio.lab.min.dev), install mc and configure kafka
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 mkdir ~/mc && cd ~/mc && wget https://dl.min.io/client/mc/release/linux-amd64/mc
 chmod +x mc
 ./mc alias set minio-kafka https://kafka-demo.lab.min.dev:9000 minioadmin minioadmin
