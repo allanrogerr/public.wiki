@@ -59,7 +59,7 @@ sudo usermod --shell /bin/bash eco
 
 #### Validate
 ```
-ssh eco@65.49.37.17 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -p 4492 -o PubkeyAuthentication=no
+ssh eco@1.2.3.4 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -p 4492 -o PubkeyAuthentication=no
 ```
 
 #### May need to unlock user
