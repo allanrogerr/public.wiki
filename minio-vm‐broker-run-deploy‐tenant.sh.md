@@ -6,16 +6,15 @@ Note: First, create an instance using steps in https://github.com/allanrogerr/pu
 ***
 
 ### From the Instance > Summary page, obtain the ssh command, access the instance, set `linger` to preserve long running sessions and reboot
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/13da364d-8aff-428a-ab10-5f7c9a59ed1a">
 
 e.g.
 ```
-ssh -p 30086 ubuntu@65.49.37.22 
+ssh -p 30086 ubuntu@1.2.3.4
 loginctl enable-linger ubuntu
 sudo reboot -h now
 ```
 
-### 1. Login and install and verify k3s. e.g. `ssh -p 30086 ubuntu@65.49.37.22`
+### 1. Login and install and verify k3s. e.g. `ssh -p 30086 ubuntu@1.2.3.4`
 ```
 sudo touch /dev/kmsg
 curl -sfL https://get.k3s.io | K3S_KUBECONFIG_MODE="644" sh -s - --snapshotter=fuse-overlayfs
