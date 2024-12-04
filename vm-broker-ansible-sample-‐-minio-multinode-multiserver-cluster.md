@@ -2,9 +2,8 @@
 #### Create and ansible instance
 Create an instance to run ansible e.g. `ansible-allan`. Connect to it.
 ```
-ssh -p 20089 ubuntu@65.49.37.23 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20089 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
-<img width="815" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/77cc4c97-367e-48b0-a58d-d2428dfd4c01">
 
 
 #### Generate keys
@@ -40,7 +39,6 @@ While creating them, grant them each the public key of the ansible instance.
 
 #### Generate Ansible Hosts
 Once ready, select them and hit **Generate Ansible Hosts**. In the resulting prompt, input the private key path provided from the previous step. e.g. `/home/ubuntu/.ssh/id-ecdsa`
-<img width="1725" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a5f25d60-efca-4aa3-a5e9-74acc1c1ed65">
 
 
 #### Create ansible config yml
@@ -50,28 +48,28 @@ cat << EOF > config.yml
 webservers:
   hosts:
     minio-demo0.minio.training:
-      ansible_host: 65.49.37.22
+      ansible_host: 1.2.3.4
       ansible_port: 20008
       ansible_connection: ssh
       ansible_user: ubuntu
       ansible_ssh_user: ubuntu
       ansible_ssh_private_key_file: /home/ubuntu/.ssh/id-ecdsa
     minio-demo1.minio.training:
-      ansible_host: 65.49.37.22
+      ansible_host: 1.2.3.4
       ansible_port: 20030
       ansible_connection: ssh
       ansible_user: ubuntu
       ansible_ssh_user: ubuntu
       ansible_ssh_private_key_file: /home/ubuntu/.ssh/id-ecdsa
     minio-demo2.minio.training:
-      ansible_host: 65.49.37.22
+      ansible_host: 1.2.3.4
       ansible_port: 20003
       ansible_connection: ssh
       ansible_user: ubuntu
       ansible_ssh_user: ubuntu
       ansible_ssh_private_key_file: /home/ubuntu/.ssh/id-ecdsa
     minio-demo3.minio.training:
-      ansible_host: 65.49.37.22
+      ansible_host: 1.2.3.4
       ansible_port: 20032
       ansible_connection: ssh
       ansible_user: ubuntu
