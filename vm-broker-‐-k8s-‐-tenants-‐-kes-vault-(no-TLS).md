@@ -4,7 +4,7 @@
 ### Vault setup
 #### On the k8s enabled vm broker instance, https://kes-k8s-minio.lab.min.dev/, deploy a non-TLS Hashicorp vault pod
 ```
-ssh -p 20050 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20050 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 loginctl enable-linger ubuntu
 mkdir ~/github/operator && cd ~/github && git clone https://github.com/minio/operator.git && cd ~
 kubectl apply -f ~/github/operator/examples/vault/deployment.yaml
