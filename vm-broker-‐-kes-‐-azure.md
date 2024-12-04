@@ -52,7 +52,7 @@ The value of the newly created secret value. QtE8Q~G8le~ixTO4ovynfO8r1yQyz4kmFkv
 <img width="1527" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/c2aff471-1716-4250-8a9b-bc5179815fca">
 
 ### On kes-server
-ssh -p 20070 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20070 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 #### In kes config_azure.yml modify keystore
 ```
 address: 0.0.0.0:9073 # Listen on all network interfaces on port 9073
@@ -92,7 +92,7 @@ keystore:
 
 #### Connect to `kes-minio`
 ```
-ssh -p 20044 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20044 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 loginctl enable-linger ubuntu 
 ```
 
