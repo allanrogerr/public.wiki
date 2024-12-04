@@ -85,7 +85,7 @@ Client: ✔
 
 ENDPOINT                         	TX       	 
 https://acme-0-0.lab.min.dev:9000	306 MiB/s		
-mc: Uploaded performance report to SUBNET successfully
+mc: Uploaded performance report to NET successfully
 ```
 
 #### 4.- Support Locks
@@ -103,7 +103,7 @@ Since                 Type    Owner                 Resource
 ```
 ```
 mc: Profiling 'acme' for 10 seconds... 
-mc: Profiling data uploaded to SUBNET successfully
+mc: Profiling data uploaded to NET successfully
 ```
 
 Grafana
