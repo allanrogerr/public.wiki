@@ -4,7 +4,7 @@ See https://github.com/minio/kes/wiki/MinIO-Object-Storage
 
 ### 2.- Connect to `kes-server`
 ```
-ssh -p 20243 ubuntu@65.49.37.21 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
+ssh -p 20243 ubuntu@1.2.3.4 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
 ```
 Install and validate kes
 ```
@@ -24,7 +24,7 @@ Copyright  2015-2024 MinIO Inc.   https://min.io
 
 ### 3.- Connect to `kes-vault`
 ```
-ssh -p 20721 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20721 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
 Install Vault
 ```
@@ -150,7 +150,7 @@ Administrative Namespace:
 
 ### 6.- In new terminal session to `kes-vault`
 ```
-ssh -p 20721 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20721 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
 
 #### Set VAULT_ADDR endpoint
@@ -340,7 +340,7 @@ secret_id_ttl         0s
 
 ### 7.- In new terminal session to `kes-server`
 ```
-ssh -p 20243 ubuntu@65.49.37.21 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
+ssh -p 20243 ubuntu@1.2.3.4 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
 ```
 #### Generate KES Server Private Key & Certificate with its own IP
 ```
@@ -487,7 +487,7 @@ minio-key-1
 
 ### 8.- Connect to `kes-minio`
 ```
-ssh -p 20806 ubuntu@65.49.37.21 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
+ssh -p 20806 ubuntu@1.2.3.4 -o ServerAliveInterval=5 -o "ServerAliveCountMax 100000" -o "StrictHostKeyChecking=off"
 loginctl enable-linger ubuntu 
 ```
 
