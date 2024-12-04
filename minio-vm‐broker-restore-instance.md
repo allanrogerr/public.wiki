@@ -31,7 +31,7 @@ In this case an old backup, before any change was made, was chosen
 Note: Access to the instance may be required and may be added using Instances > Access
 Observe that the previously made change is absent (see https://github.com/allanrogerr/public/wiki/minio-vm%E2%80%90broker-backup-instance)
 ```
-ssh -p 30055 ubuntu@65.49.37.20
+ssh -p 30055 ubuntu@1.2.3.4
 cat test.out
 cat: test.out: No such file or directory
 ```
@@ -45,16 +45,14 @@ cat: test.out: No such file or directory
 ***
 
 ### Restore the latest backup
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/a940b294-3396-45c8-a3f1-f4d380f208fe">
 
 ***
 
 ### Navigate to Instances and ssh into the restored instance.
 Observe that the previously made change is present (see https://github.com/allanrogerr/public/wiki/minio-vm%E2%80%90broker-backup-instance)
 ```
-ssh -p 30055 ubuntu@65.49.37.20
+ssh -p 30055 ubuntu@1.2.3.4
 cat test.out
 Hello World!
 ```
-<img width="554" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/e642fe8f-f35e-4f65-b33d-0f98e87f2616">
 
