@@ -16,12 +16,11 @@
 ### Optional:
 ssh into the instance and make a change. e.g.
 ```
-ssh -p 30055 ubuntu@65.49.37.20
+ssh -p 30055 ubuntu@1.2.3.4
 cat > test.out << EOF
 > Hello World!
 > EOF
 ```
-<img width="549" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/28bf0ab7-fca9-4ec1-afb5-6f83d8398eaf">
 
 ***
 
