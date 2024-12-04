@@ -2,7 +2,7 @@ https://kafka.apache.org/documentation/#quickstart
 
 ### Run on kafka-demo vm-broker instance
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
 
 #### Get Kafka
@@ -33,7 +33,7 @@ bin/zookeeper-server-start.sh config/zookeeper.properties
 
 New terminal
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd kafka_2.12-3.8.1
 bin/kafka-server-start.sh config/server.properties
 ```
@@ -41,7 +41,7 @@ bin/kafka-server-start.sh config/server.properties
 #### Create a topic to store your events
 New terminal. Note that port 9092 was part of the output of the previous command
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd kafka_2.12-3.8.1
 bin/kafka-topics.sh --create --topic quickstart-events --bootstrap-server localhost:9092
 ```
@@ -99,7 +99,7 @@ config/connect-file-sink.properties
 Verify data delivered
 New terminal
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd kafka_2.12-3.8.1
 more test.sink.txt
 ```
@@ -123,7 +123,7 @@ Processed a total of 2 messages
 #### Observe delivery
 New terminal
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd kafka_2.12-3.8.1
 echo Another line>> test.txt
 ```
@@ -141,20 +141,20 @@ Stop Kafka processes in all terminals with Hit Ctrl-C
 #### Start kafka with ZooKeeper
 Terminal 1
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd ~/kafka_2.12-3.8.1 && bin/zookeeper-server-start.sh config/zookeeper.properties
 ```
 
 Terminal 2
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd ~/kafka_2.12-3.8.1 && bin/kafka-server-start.sh config/server.properties
 ```
 
 Create a topic
 Terminal 3
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd ~/kafka_2.12-3.8.1 && bin/kafka-topics.sh --create --topic minio-events --bootstrap-server localhost:9092
 ```
 Output
@@ -162,7 +162,7 @@ Output
 Created topic minio-events.
 ```
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 cd ~/kafka_2.12-3.8.1 && bin/kafka-topics.sh --create --topic minio-audit --bootstrap-server localhost:9092
 ```
 Output
@@ -178,7 +178,7 @@ bin/kafka-console-consumer.sh --topic minio-events --from-beginning --bootstrap-
 ### Minio Integration
 Terminal 3
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 ```
 
 #### Install and run minio
@@ -191,7 +191,7 @@ CI=on ./minio server /tmp/data --address :10000 --console-address :10090
 #### Install mc and configure kafka
 Terminal 4
 ```
-ssh -p 20058 ubuntu@65.49.37.22 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20058 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 mkdir ~/mc && cd ~/mc && wget https://dl.min.io/client/mc/release/linux-amd64/mc
 chmod +x mc
 ./mc alias set minio-kafka http://127.0.0.1:10000 minioadmin minioadmin
