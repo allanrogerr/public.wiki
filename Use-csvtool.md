@@ -2,9 +2,9 @@ csvtool
 
 #### Go to linux instance, copy sample file
 ```
-scp -P 20521 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off" /Users/allanreid/Documents/MinIO/comcast/On_demand_report_2024-04-25T19_01_58.641Z_4a98a610-0336-11ef-9e0d-a197b12ff748.csv ubuntu@65.49.37.21:/home/ubuntu/On_demand_report_2024-04-25T19_01_58.641Z_4a98a610-0336-11ef-9e0d-a197b12ff748.csv
+scp -P 20521 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off" /Users/allanreid/Documents/MinIO/comcast/On_demand_report_2024-04-25T19_01_58.641Z_4a98a610-0336-11ef-9e0d-a197b12ff748.csv ubuntu@1.2.3.4:/home/ubuntu/On_demand_report_2024-04-25T19_01_58.641Z_4a98a610-0336-11ef-9e0d-a197b12ff748.csv
 
-ssh -p 20521 ubuntu@65.49.37.21
+ssh -p 20521 ubuntu@1.2.3.4
 
 sudo apt install csvtool -y
 ```
