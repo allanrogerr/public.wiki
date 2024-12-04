@@ -35,7 +35,7 @@ Click Add Key > Create Key > Choose JSON > Click Create
 <img width="1334" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/9afa866a-da4f-4f71-8e0d-155fc2915808">
 
 ### On kes-server
-ssh -p 20070 ubuntu@65.49.37.21 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20070 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 #### In kes config_gcp.yml modify keystore
 ```
 address: 0.0.0.0:9073 # Listen on all network interfaces on port 9073
