@@ -5,11 +5,10 @@ Note: First, create an instance using steps in https://github.com/allanrogerr/pu
 ***
 
 ### From the Instance > Summary page, obtain the ssh command, access the instance, set `linger` and reboot
-<img width="1728" alt="image" src="https://github.com/allanrogerr/public/assets/16472240/13da364d-8aff-428a-ab10-5f7c9a59ed1a">
 
 e.g.
 ```
-ssh -p 30086 ubuntu@65.49.37.22 
+ssh -p 30086 ubuntu@1.2.3.4
 loginctl enable-linger ubuntu
 sudo reboot -h now
 ```
@@ -158,7 +157,7 @@ Handling connection for 9091
 ***
 
 ### Use jwt to access operator (see above `echo $SA_TOKEN`)
-https://subnet-8657.lab.min.dev:9091/login
+https://net-8657.lab.min.dev:9091/login
 
 ***
 
