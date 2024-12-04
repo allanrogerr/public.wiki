@@ -1,6 +1,6 @@
 #### Set linger and reboot
 ```
-ssh -p 20694 ubuntu@65.49.37.17 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
+ssh -p 20694 ubuntu@1.2.3.4 -o "ServerAliveInterval=5" -o "ServerAliveCountMax=100000" -o "StrictHostKeyChecking=off"
 loginctl enable-linger ubuntu
 ```
 
