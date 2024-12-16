@@ -1,3 +1,5 @@
+# Note: PutObject on a prefix does not use a trailing `/*`
+
 User can list memes/outgoing but it cannot list memes/incoming
 ```
 {
@@ -20,7 +22,7 @@ User can list memes/outgoing but it cannot list memes/incoming
                 "s3:PutObject"
             ],
             "Resource": [
-                "arn:aws:s3:::memes/incoming/*"
+                "arn:aws:s3:::memes/incoming"
             ]
         },
         {
@@ -58,7 +60,7 @@ User can list memes/outgoing but it cannot list memes/incoming
                 "s3:PutObject"
             ],
             "Resource": [
-                "arn:aws:s3:::memes/outgoing/*"
+                "arn:aws:s3:::memes/outgoing"
             ]
         },
         {
@@ -105,7 +107,7 @@ User can get/put on a given prefix
                 "s3:PutObject"
             ],
             "Resource": [
-                "arn:aws:s3:::test-bucket/memes/*"
+                "arn:aws:s3:::test-bucket/memes"
             ]
         },
         {
