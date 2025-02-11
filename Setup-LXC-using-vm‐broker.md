@@ -135,3 +135,12 @@ config:
 
 #### Setup the node
 <img width="1728" alt="image" src="https://github.com/user-attachments/assets/a1043df2-3857-4308-a06c-8f655a5a79d7" />
+
+#### Create an image and wait for it to download (refresh the page)
+<img width="1728" alt="image" src="https://github.com/user-attachments/assets/19f8f064-2ccf-41db-8cd0-32ba3e68d923" />
+
+#### Create a proxy. Wait about 5 minutes for it to be setup.
+<img width="1728" alt="image" src="https://github.com/user-attachments/assets/9b9ca036-aee8-4611-be6e-b9aac24e03fc" />
+
+#### Create LXC instances
+<img width="1728" alt="image" src="https://github.com/user-attachments/assets/0ee1eb49-9d1f-4e12-a1ce-bbbe718498fa" />
