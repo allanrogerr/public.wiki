@@ -9,7 +9,7 @@ scrape_configs:
   metrics_path: /minio/v2/metrics/cluster
   scheme: https
   static_configs:
-  - targets: [<minio-target>:9000]
+  - targets: [play.min.io:9000]
 alerting:
   alertmanagers:
   - static_configs:
