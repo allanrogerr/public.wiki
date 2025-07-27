@@ -1,4 +1,5 @@
 #### Start jaeger, https://www.jaegertracing.io/docs/2.6/getting-started/
+#### This sets up Jaeger for access from http://127.0.0.1:16686/search
 ```
 docker run --rm --name jaeger \
   -p 16686:16686 \
@@ -10,16 +11,18 @@ docker run --rm --name jaeger \
 ```
 
 #### Start eos
-MINIO_LICENSE=minoi.license ./minio server --address :9000 --console-address :9090 /tmp/telemetry
+```
+MINIO_LICENSE=minio.license ./minio server --address :9000 --console-address :9090 /tmp/telemetry
+```
 
 #### Compile ec, set alias
 ```
-./mc alias set local http://127.0.0.1:9000 minioadmin minioadmin
+ec alias set local http://127.0.0.1:9000 minioadmin minioadmin
 ```
 
 #### Record telemetry
 ```
-./mc support telemetry record local --unencrypted --func="s3.PutObject"   
+ec support telemetry record local --unencrypted --func="s3.PutObject"   
 ```
 ```
 Saving unencrypted.
@@ -32,17 +35,22 @@ To upload the capture to SUBNET use...
 ```
 #### In parallel, create traffic
 ```
-./mc cp README.md local/test
+ec mb local/test
+echo "test" | ec pipe local/test/test.out
+```
+or
+```
+ec put --disable-multipart /etc/hosts local/test/test.out
 ```
 
 #### Replay metrics, view in UI
 ```
-./mc support telemetry replay metrics-2025-05-19_22-24-59.bin http://127.0.0.1:4318
+ec support telemetry replay metrics-2025-05-19_22-24-59.bin http://127.0.0.1:4318
 ```
 ![image](https://github.com/user-attachments/assets/8eec78f2-e09a-40e1-8a94-a6138ddf30ec)
 
 
-#### Alternatively, instead of recording, directly proxy to jaegar; create traffic
+#### Alternatively, instead of recording, directly proxy to jaegar; create traffic and analyse as above
 ```
-./mc support telemetry proxy local http://127.0.0.1:4318
+ec support telemetry proxy local http://127.0.0.1:4318
 ```
