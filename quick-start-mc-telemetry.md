@@ -52,5 +52,5 @@ ec support telemetry replay metrics-2025-05-19_22-24-59.bin http://127.0.0.1:431
 
 #### Alternatively, instead of recording, directly proxy to jaegar; create traffic and analyse as above
 ```
-ec support telemetry proxy local http://127.0.0.1:4318
+ec support telemetry proxy <alias> http://127.0.0.1:4318
 ```
