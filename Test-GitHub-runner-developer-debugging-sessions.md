@@ -35,7 +35,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 ===================================================================
 diff --git a/.github/workflows/builds.yml b/.github/workflows/builds.yml
 --- a/.github/workflows/builds.yml	(revision 4b8d58ce261942e106d796aff63f951978b74fa7)
-+++ b/.github/workflows/builds.yml	(revision f6c2d33c04c8b504a404db2a1bf2d1d78c40b887)
++++ b/.github/workflows/builds.yml	(revision d9fb1104417188c0667d88ecdd5d03e2c2f6f1ee)
 @@ -2,8 +2,7 @@
  
  name: Integration Tests
@@ -120,7 +120,7 @@ Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
 ===================================================================
 diff --git a/.github/workflows/tests-integration.yml b/.github/workflows/tests-integration.yml
 --- a/.github/workflows/tests-integration.yml	(revision 4b8d58ce261942e106d796aff63f951978b74fa7)
-+++ b/.github/workflows/tests-integration.yml	(revision f6c2d33c04c8b504a404db2a1bf2d1d78c40b887)
++++ b/.github/workflows/tests-integration.yml	(revision d9fb1104417188c0667d88ecdd5d03e2c2f6f1ee)
 @@ -27,12 +27,49 @@
      timeout-minutes: 30
      strategy:
@@ -136,42 +136,42 @@ diff --git a/.github/workflows/tests-integration.yml b/.github/workflows/tests-i
 +            runner: self-hosted-dev-1-1
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +          - tests: TestHelmKMSWithNoHSMsInKind
 +            runner: self-hosted-dev-1-2
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +          - tests: TestHelmAddStaticKeyHSMLaterInKind
 +            runner: self-hosted-dev-1-3
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +          - tests: TestHelmAddMinKMSasHSMLaterInKind
 +            runner: self-hosted-dev-1-4
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +          - tests: TestHelmVaultasHSMWithExternalCAInKind
 +            runner: self-hosted-dev-2-1
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +          - tests: TestHelmKMSSetCustomAPIKeyInKind
 +            runner: self-hosted-dev-2-2
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +          - tests: TestHelmKMSAPIKeyDerivedFromSoftHSMInKind
 +            runner: self-hosted-dev-2-3
 +            go-version: 1.24.0
 +            os: self-hosted
-+            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++            kind-node-ver: 1.32
 +#          - tests: XYZ # Uncomment and add more tests as needed
 +#            runner: self-hosted-dev-2-4
 +#            go-version: 1.24.0
 +#            os: self-hosted
-+#            kind-node-ver: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && fromJson('[1.29, 1.30, 1.31, 1.32]') || fromJson('[1.32]') }}
++#            kind-node-ver: 1.32
 +      max-parallel: 16
      steps:
        - name: Checkout source
