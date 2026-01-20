@@ -214,3 +214,24 @@ Whitelist upload by filetype
     ]
 }
 ```
+
+Deny
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyUploads",
+      "Effect": "Deny",
+      "Principal": "*",
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::mybucket/*.exe",
+        "arn:aws:s3:::mybucket/*.bat",
+        "arn:aws:s3:::mybucket/*.sh",
+        "arn:aws:s3:::mybucket/*.zip"
+      ]
+    }
+  ]
+}
+```
